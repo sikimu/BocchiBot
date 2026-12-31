@@ -117,7 +117,10 @@ def model_bytes(p,alphabet):
     flat=np.concatenate([a.ravel() for a in p]).astype('<f4')
     if not np.isfinite(flat).all():
         raise FloatingPointError('Non-finite model weights')
-    header=json.dumps(dict(chars=alphabet,h=tf.D,context=tf.T),ensure_ascii=False).encode()
+    meta=dict(chars=alphabet,h=p[0].shape[1],context=tf.T)
+    if len(p)!=6:
+        meta['layers']=(len(p)-2)//4
+    header=json.dumps(meta,ensure_ascii=False).encode()
     return b'TRF2'+struct.pack('<I',len(header))+header+flat.tobytes()
 
 if __name__=='__main__':

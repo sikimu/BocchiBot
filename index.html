@@ -29,7 +29,7 @@ output{display:block;min-height:110px;font-size:20px;overflow-wrap:anywhere}
 footer{margin-top:28px;border-top:1px solid #d4dfd7;padding-top:12px}
 </style>
 <main>
-<h1>ボッチボット <small>v11</small></h1>
+<h1>ボッチボット <small>v11.1</small></h1>
 <p>ひとりで、ずっと、しゃべってる。</p>
 <div class="card">
 <label for="seed">最初のひとこと（ひらがな・ー。、）</label>
@@ -39,7 +39,7 @@ footer{margin-top:28px;border-top:1px solid #d4dfd7;padding-top:12px}
 <output id="spoken" aria-label="読み上げ中の文章"><span id="before"></span><span id="now"></span><span id="after"></span></output>
 </div>
 <p>声は mio。<a href="https://github.com/simulacra-inc/chibi-tts">chibi-tts</a> と <a href="https://huggingface.co/sizumita/lexibit-yomi">LexiBit-Yomi</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>） で端末内合成します。初回の音声データは約6.7 MBです。</p>
-<p>青空文庫の1,944作品をひらがなに直し、20周学習した小さなAIです。ときどき言葉が崩れます。</p>
+<p>青空文庫の1,944作品をひらがなに直し、20周学習した小さなAIです。直前の言葉とよく一緒に使われる表現を手がかりに続きを選びます。ときどき言葉が崩れます。</p>
 <p id="offline"></p>
 <p id="msg" role="status">読み込み中…</p>
 <input hidden id="voiceFiles" type="file" multiple accept=".wasm,.gguf,.lyx,.lbq" aria-label="音声ファイル6点">
@@ -59,19 +59,18 @@ $('bench').onclick=async()=>{
   const sample=Array.from({length:256},(_,i)=>i%end);
   $('speed').textContent='計測中…';
   try{
-    const times=[];
+    const times=[],count=model.layers===2?64:20;
     for(let run=0;run<6;run++){
       await new Promise(resolve=>setTimeout(resolve,10));
       const start=performance.now();
-      for(let i=0;i<20;i++){
+      for(let i=0;i<count;i++){
         const z=predict(sample);
-        sample.shift();
-        sample.push(z.indexOf(Math.max(...z.subarray(0,end))));
+        model.append(sample,z.indexOf(Math.max(...z.subarray(0,end))));
       }
       if(run)times.push(performance.now()-start);
     }
     const ms=times.sort((a,b)=>a-b)[2];
-    $('speed').textContent='20文字の予測に約'+ms.toFixed(1)+'ミリ秒（5回の中央値、音声合成を除く）';
+    $('speed').textContent=count+'文字の予測に約'+ms.toFixed(1)+'ミリ秒（5回の中央値、音声合成を除く）';
   }finally{
     $('bench').disabled=false;
     $('play').disabled=!canSpeak||!$('voiceFiles').hidden;
@@ -84,7 +83,7 @@ function load(buffer){
   ({predict,ids,end}=model);
   $('bench').disabled=false;
   ready=true;$('play').disabled=!canSpeak;$('file').hidden=true;
-  $('info').textContent='辞書 '+end+'文字　／　'+buffer.byteLength.toLocaleString()+' バイト　／　端末内で生成';
+  $('info').textContent=model.layers+'層　／　辞書 '+end+'文字　／　'+buffer.byteLength.toLocaleString()+' バイト　／　端末内で生成';
   $('msg').textContent='';
   if(location.protocol==='file:'){
     $('play').disabled=true;
@@ -111,13 +110,22 @@ $('voiceFiles').onchange=()=>{
   $('play').disabled=!canSpeak;
   $('msg').textContent='';
 };
-function getEngine(){
-  if(!enginePromise)enginePromise=new Promise((resolve,reject)=>{
+function loadScript(src){
+  return new Promise((resolve,reject)=>{
     const tag=document.createElement('script');
-    tag.src='./voice/voice.js?v=10.1';
-    tag.onload=()=>window.prepareVoice(localVoice).then(resolve,reject);
+    tag.src=src;
+    tag.onload=resolve;
     tag.onerror=reject;
     document.head.appendChild(tag);
+  });
+}
+let guide;
+function getEngine(){
+  if(!enginePromise)enginePromise=Promise.all([
+    loadScript('./voice/voice.js?v=10.1'),loadScript('./bunsetsu.js'),loadScript('./bunsetsu-data.js')
+  ]).then(()=>{
+    guide=readBunsetsu(self.kanaPhrases);
+    return window.prepareVoice(localVoice);
   }).catch(err=>{enginePromise=null;throw err});
   return enginePromise;
 }
@@ -244,7 +252,7 @@ $('play').onclick=async()=>{
     if(location.protocol==='file:'||!window.Worker){
       await getEngine();
       if(current!==session)return;
-      const next=narrator(model,text);
+      const next=narrator(model,text,guide);
       session.request=()=>{session.timer=setTimeout(()=>{
         if(current!==session)return;
         try{accept(session,next())}catch{stopSolo('音声を作れませんでした。')}

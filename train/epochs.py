@@ -2,7 +2,6 @@
 import argparse
 import hashlib
 import json
-import math
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -45,6 +44,27 @@ def order_for(size, epoch):
     return np.random.default_rng([train.SEED, epoch]).permutation(size)
 
 
+def batch_plan(counts, epoch, batch_size, bucket):
+    """Return shuffled row IDs, batch boundaries and padded sequence lengths."""
+    order = order_for(len(counts), epoch)
+    if not bucket:
+        bounds = np.append(np.arange(0, len(order), batch_size), len(order))
+        return order, bounds, np.full(len(bounds)-1, tf.T)
+
+    # Keep approximately the same number of tokens per update. Shuffle both
+    # within each bin and between batches so the optimizer sees mixed lengths.
+    bins = (counts[order]-1)//32
+    batches = []
+    for group in np.unique(bins):
+        length = 32 * (int(group)+1)
+        size = batch_size * tf.T // length
+        ids = order[bins == group]
+        batches.extend((ids[i:i+size], length) for i in range(0, len(ids), size))
+    np.random.default_rng([train.SEED, epoch, 1]).shuffle(batches)
+    rows, lengths = zip(*batches)
+    return np.concatenate(rows), np.cumsum([0]+list(map(len, rows))), np.asarray(lengths)
+
+
 def save(path, data):
     tmp = path.with_suffix(path.suffix + '.tmp')
     tmp.write_bytes(data)
@@ -56,7 +76,8 @@ def write_json(path, obj):
 
 
 def evaluate(torch, weights, pos, rows, pad):
-    # Same sample from the training corpus every time. This is not a held-out test.
+    # Fixed sample of the supplied rows. Normal epochs use training rows,
+    # compare.py supplies separate validation books.
     sample = np.random.default_rng(101).choice(len(rows), min(len(rows), 1024), replace=False)
     correct = total = 0
     loss_sum = 0.
@@ -74,23 +95,30 @@ def evaluate(torch, weights, pos, rows, pad):
     return dict(sample_loss=loss_sum/total, sample_accuracy=correct/total, sample_targets=total)
 
 
-def run(tokens, bounds, alphabet, root, epochs, resume=False, *, stop_step=None):
+def run(tokens, bounds, alphabet, root, epochs, resume=False, *, stop_step=None,
+        layers=1, width=tf.D, batch_size=BATCH, bucket=False):
+    if layers not in (1, 2) or width not in (192, 256) or batch_size < 1:
+        raise ValueError('Invalid training configuration')
     torch = cuda_train.require_cuda()
     pad = len(alphabet)
     rows, counts = chunks(tokens, bounds, pad)
-    steps = math.ceil(len(rows)/BATCH)
+    plan = batch_plan(counts, 1, batch_size, bucket)
+    steps = len(plan[2])
     pairs = int(counts.sum())
     digest = hashlib.sha256(tokens)
     digest.update(bounds.tobytes())
     config = dict(version=1, alphabet=alphabet, dataset=digest.hexdigest(), context=tf.T,
-                  width=tf.D, seed=train.SEED, batch=BATCH, lr=LR, steps=steps, targets=pairs,
+                  width=width, seed=train.SEED, batch=batch_size, lr=LR, steps=steps, targets=pairs,
                   chunks=len(rows), torch=str(torch.__version__), numpy=np.__version__)
+    if layers != 1 or bucket:
+        config.update(version=2, layers=layers, bucket=bucket)
     state_path = root / 'latest.pt'
     root.mkdir(parents=True, exist_ok=True)
     if not resume and any(root.iterdir()):
         raise FileExistsError(f'Use --resume or choose a new output directory: {root}')
-    pos = torch.as_tensor(tf.pos, device='cuda')
-    weights = [torch.tensor(w, device='cuda', requires_grad=True) for w in tf.init(pad, train.SEED)]
+    pos = torch.as_tensor(tf.positions(width), device='cuda')
+    weights = [torch.tensor(w, device='cuda', requires_grad=True)
+               for w in tf.init(pad, train.SEED, layers=layers, width=width)]
     optimizer = torch.optim.Adam(weights, lr=LR, fused=True)
     epoch, cursor, seen, loss_sum, history = 1, 0, 0, 0., []
     if resume:
@@ -117,20 +145,22 @@ def run(tokens, bounds, alphabet, root, epochs, resume=False, *, stop_step=None)
     started = perf_counter()
     initial_step = (epoch-1)*steps + cursor
     while epoch <= epochs:
-        order = order_for(len(rows), epoch)
-        if seen != counts[order[:cursor*BATCH]].sum():
+        order, offsets, lengths = plan if epoch == 1 else batch_plan(counts, epoch, batch_size, bucket)
+        if seen != counts[order[:offsets[cursor]]].sum():
             raise ValueError('Checkpoint target count mismatch')
+        batch_counts = np.add.reduceat(counts[order], offsets[:-1])
         losses = []
         sizes = []
         for step in range(cursor + 1, steps + 1):
-            indices = order[(step-1)*BATCH:step*BATCH]
-            batch = torch.from_numpy(rows[indices].T).to('cuda', dtype=torch.long, non_blocking=True)
+            indices = order[offsets[step-1]:offsets[step]]
+            batch = torch.from_numpy(rows[indices, :lengths[step-1]+1].T).to(
+                'cuda', dtype=torch.long, non_blocking=True)
             optimizer.zero_grad(set_to_none=True)
             loss = cuda_train.objective(weights, batch, pos)
             loss.backward()
             optimizer.step()
             losses.append(loss.detach())
-            sizes.append(counts[indices].sum())
+            sizes.append(batch_counts[step-1])
             global_step = (epoch-1)*steps + step
             done = step == steps
             if not (done or step % SAVE_STEPS == 0 or global_step in (100, stop_step)):
@@ -179,7 +209,12 @@ if __name__ == '__main__':
     parser.add_argument('--epochs', required=True, type=int, help='Total desired epochs, including completed epochs')
     parser.add_argument('--out', required=True, type=Path)
     parser.add_argument('--resume', action='store_true')
+    parser.add_argument('--layers', type=int, choices=(1, 2), default=1)
+    parser.add_argument('--width', type=int, choices=(192, 256), default=tf.D)
+    parser.add_argument('--batch-size', type=int, default=BATCH)
+    parser.add_argument('--bucket', action='store_true', help='Group rows by length in 32-character bins')
     args = parser.parse_args()
     if args.epochs < 1:
         parser.error('--epochs must be positive')
-    run(*ndl.dataset(), args.out, args.epochs, args.resume)
+    run(*ndl.dataset(), args.out, args.epochs, args.resume, layers=args.layers,
+        width=args.width, batch_size=args.batch_size, bucket=args.bucket)

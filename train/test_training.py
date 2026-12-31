@@ -2,6 +2,8 @@
 import json
 from pathlib import Path
 import struct
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -20,6 +22,77 @@ except ImportError:
 
 
 class TrainingTest(unittest.TestCase):
+    def test_batch_plan(self):
+        counts = np.tile(np.arange(1, 257), 5)
+        for bucket in (False, True):
+            order, offsets, lengths = epochs.batch_plan(counts, 2, 4, bucket)
+            np.testing.assert_array_equal(np.sort(order), np.arange(len(counts)))
+            self.assertEqual(offsets[0], 0)
+            self.assertEqual(offsets[-1], len(counts))
+            self.assertTrue(np.all(np.diff(offsets)>0))
+            self.assertTrue(np.all(np.diff(offsets)*lengths <= 4*tf.T))
+            self.assertTrue(np.all(np.maximum.reduceat(counts[order], offsets[:-1]) <= lengths))
+            if not bucket:
+                np.testing.assert_array_equal(order, epochs.order_for(len(counts), 2))
+            for a, b in zip((order, offsets, lengths), epochs.batch_plan(counts, 2, 4, bucket)):
+                np.testing.assert_array_equal(a, b)
+
+    @unittest.skipUnless(torch is not None and shutil.which('node'), 'Requires PyTorch and Node')
+    def test_browser_predictions(self):
+        # Compare every output logit after appending, replacing a prefix,
+        # shortening and advancing the sliding window.
+        js = """
+        const fs=require('fs'),document={};
+        const read=eval(fs.readFileSync('transformer.js','utf8')+'\\n'+
+                        fs.readFileSync('story.js','utf8')+'\\nreadModel');
+        const {predict,append}=read(Uint8Array.from(fs.readFileSync(process.argv[1])).buffer);
+        const ids=Array.from({length:256},(_,i)=>i%3);
+        const inputs=[ids.slice(0,4),ids.slice(0,5),[1,0,2],[1],ids.slice()];
+        append(ids,1);
+        inputs.push(ids);
+        console.log(JSON.stringify(inputs.map(x=>[x,Array.from(predict(x))])));
+        """
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/'model.bin'
+            for layers, width in [(1,256),(2,192),(2,256)]:
+                params = tf.init(3, 42, layers=layers, width=width)
+                path.write_bytes(train.model_bytes(params, 'あいう'))
+                predictions = json.loads(subprocess.check_output(
+                    ['node', '-e', js, str(path)], cwd=train.ROOT))
+                self.assertEqual(len(predictions[-1][0]), 193 if layers==2 else 256)
+                for ids, logits in predictions:
+                    batch = torch.tensor(ids+[0])[:,None]
+                    expected = epochs.cuda_train.logits_for(
+                        list(map(torch.from_numpy, params)), batch, torch.from_numpy(tf.positions(width)))
+                    np.testing.assert_allclose(logits, expected[0,-1].numpy(), atol=1e-5)
+
+    @unittest.skipUnless(torch is not None and torch.cuda.is_available(), 'CUDA unavailable')
+    def test_bucket_resume(self):
+        ids, bounds = ndl.encode_docs(['あいう'*n for n in range(1, 100)], 'あいう')
+        options = dict(layers=2, width=192, bucket=True)
+        with tempfile.TemporaryDirectory() as tmp:
+            full, resumed = Path(tmp)/'full', Path(tmp)/'resumed'
+            epochs.run(ids, bounds, 'あいう', full, 2, **options)
+            epochs.run(ids, bounds, 'あいう', resumed, 2, stop_step=3, **options)
+            with self.assertRaises(ValueError):
+                epochs.run(ids, bounds, 'あいう', resumed, 2, resume=True)
+            epochs.run(ids, bounds, 'あいう', resumed, 2, resume=True, **options)
+            # CUDA reductions may differ by a few float32 rounding errors.
+            a, b = [torch.load(path/'latest.pt', map_location='cpu', weights_only=True)
+                    for path in (full, resumed)]
+            self.assertEqual((a['epoch'],a['cursor']), (3,0))
+            for key in ('config','epoch','cursor','seen'):
+                self.assertEqual(a[key], b[key])
+            for x, y in zip(a['history'], b['history'], strict=True):
+                for key in ('step','sample_targets','sample_accuracy'):
+                    self.assertEqual(x[key], y[key])
+                for key in ('train_loss','sample_loss'):
+                    self.assertAlmostEqual(x[key], y[key], delta=1e-6)
+            for x, y in zip(a['weights'], b['weights'], strict=True):
+                torch.testing.assert_close(x, y, rtol=1e-5, atol=1e-6)
+            for i, state in a['adam']['state'].items():
+                self.assertEqual(state['step'].item(), b['adam']['state'][i]['step'].item())
+
     def test_epoch_coverage(self):
         docs = ['あい', 'いうあ' * 85 + 'あい', 'うあい' * 86, 'あいう' * 200]
         ids, bounds = ndl.encode_docs(docs, 'あいう')

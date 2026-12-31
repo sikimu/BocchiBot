@@ -3,16 +3,22 @@ import numpy as np
 
 D=256
 T=256
-phase=np.arange(T)[:,None]/10000**(np.arange(0,D,2)/D)
-pos=np.stack([np.sin(phase),np.cos(phase)],axis=-1).reshape(T,D).astype('f')
+def positions(width):
+    phase=np.arange(T)[:,None]/10000**(np.arange(0,width,2)/width)
+    return np.stack([np.sin(phase),np.cos(phase)],axis=-1).reshape(T,width).astype('f')
+
+pos=positions(D)
 future=np.triu(np.ones((T,T),dtype=bool),1)
 
-def init(vocab,seed):
+def init(vocab,seed,*,layers=1,width=D):
     rng=np.random.default_rng(seed)
     def weight(m,n):
         return rng.normal(0,m**-.5,(m,n)).astype('f')
-    return [rng.normal(0,.5,(vocab+1,D)).astype('f'),
-            weight(D,3*D),weight(D,D),weight(D,4*D),weight(4*D,D),weight(D,vocab+1)]
+    params=[rng.normal(0,.5,(vocab+1,width)).astype('f')]
+    for _ in range(layers):
+        params.extend([weight(width,3*width),weight(width,width),
+                       weight(width,4*width),weight(4*width,width)])
+    return params+[weight(width,vocab+1)]
 
 def norm(x):
     scale=np.sqrt((x*x).mean(-1,keepdims=True)+1e-5)
@@ -36,6 +42,8 @@ def outer(x,y):
     return x.reshape(-1,x.shape[-1]).T @ y.reshape(-1,y.shape[-1])
 
 def gradient(params,x,targets,active):
+    if len(params)!=6 or params[0].shape[1]!=D:
+        raise ValueError('NumPy training supports the original 1-layer model only')
     E,QKV,O,A,B,U=params
     tokens=x.T
     h=E[tokens]+pos[:len(x)]

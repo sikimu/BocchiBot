@@ -15,20 +15,22 @@ def require_cuda():
 
 def logits_for(params, batch, position):
     import torch.nn.functional as F
-    embedding, qkv, projection, up, down, output = params
+    width = (position.shape[-1],)
     # batch is [time+1, batch]; the last class remains in the softmax
     # denominator, but targets equal to that padding ID contribute no loss.
     tokens = batch.T
-    h = F.embedding(tokens[:, :-1], embedding) + position[:len(batch)-1]
-    a = F.rms_norm(h, (tf.D,), eps=1e-5)
-    q, k, v = (a @ qkv).chunk(3, dim=-1)
-    mixed = F.scaled_dot_product_attention(
-        q.unsqueeze(1), k.unsqueeze(1), v.unsqueeze(1), is_causal=True
-    ).squeeze(1)
-    h = h + mixed @ projection
-    b = F.rms_norm(h, (tf.D,), eps=1e-5)
-    h = h + F.relu(b @ up) @ down
-    return F.rms_norm(h, (tf.D,), eps=1e-5) @ output
+    h = F.embedding(tokens[:, :-1], params[0]) + position[:len(batch)-1]
+    for i in range(1, len(params)-1, 4):
+        qkv, projection, up, down = params[i:i+4]
+        a = F.rms_norm(h, width, eps=1e-5)
+        q, k, v = (a @ qkv).chunk(3, dim=-1)
+        mixed = F.scaled_dot_product_attention(
+            q.unsqueeze(1), k.unsqueeze(1), v.unsqueeze(1), is_causal=True
+        ).squeeze(1)
+        h = h + mixed @ projection
+        b = F.rms_norm(h, width, eps=1e-5)
+        h = h + F.relu(b @ up) @ down
+    return F.rms_norm(h, width, eps=1e-5) @ params[-1]
 
 
 def objective(params, batch, position):
