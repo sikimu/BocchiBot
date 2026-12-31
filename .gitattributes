@@ -1,0 +1,6 @@
+*.jsonl -text
+*.json -text
+*.md text eol=lf
+*.py text eol=lf
+STOP -text
+.gitattributes text eol=lf
