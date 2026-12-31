@@ -1,5 +1,5 @@
 """BocchiBot character RNN. Run from any directory with Python + NumPy."""
-import os
+import os, argparse
 os.environ["OPENBLAS_NUM_THREADS"]="1"
 from pathlib import Path
 from time import perf_counter
@@ -15,11 +15,17 @@ if not book.strip():
     raise SystemExit('data/book.txt に学習する本文を追加してください。')
 if not re.fullmatch('[ぁ-ゖー。、]+',book):
     raise SystemExit('本文はひらがなと「ー。、」だけにしてください。')
+parser=argparse.ArgumentParser()
+parser.add_argument('--transformer',action='store_true')
+parser.add_argument('--compare',action='store_true')
+args=parser.parse_args() if __name__=='__main__' else parser.parse_args([])
+if args.compare:
+    cut=int(.9*len(book))
+    book,test=book[:cut],book[cut:]
 ABC=''.join(sorted(set(book)))
 ids={c:i for i,c in enumerate(ABC)}
 EOS,TEXT=len(ABC),len(ABC)+3  # RNN2 の予約領域を維持
 H,SEED=64,42
-rng=np.random.default_rng(SEED)
 def encode(s):
     return [ids.get(c,TEXT) for c in s]
 
@@ -29,7 +35,7 @@ def init():
         return rng.normal(0, 1/np.sqrt(H), (m,n)).astype('f')
     return [rand(TEXT+1,H), rand(H,H), np.zeros(H,'f'), rand(H,EOS+1), np.zeros(EOS+1,'f')]
 
-def gradient(params, x, targets, active):
+def gradient(params, x, targets, active, evaluate=False):
     W, R, b, U, c = params
     h = np.zeros((len(x)+1, x.shape[1], H), 'f')
     for t, token in enumerate(x):
@@ -40,6 +46,8 @@ def gradient(params, x, targets, active):
     p /= p.sum(axis=1, keepdims=True)
     rows = np.arange(len(targets))
     loss = -np.log(p[rows,targets]).mean()
+    if evaluate:
+        return loss,z
     p[rows,targets] -= 1
     p /= len(targets)
     dh = np.zeros_like(h)
@@ -64,7 +72,8 @@ def chunks(s):
     active=x[1:]<EOS
     return x[:-1],x[1:][active],active
 
-def fit(p,steps,lr):
+def fit(p,steps,lr,gradient=gradient):
+    rng=np.random.default_rng(SEED)
     m,v=[list(map(np.zeros_like,p)) for _ in range(2)]
     for step in range(1,steps+1):
         start=int(rng.integers(min(len(book),32)))
@@ -82,16 +91,23 @@ def fit(p,steps,lr):
             p[j]-=lr*(m[j]/(1-.9**step))/(np.sqrt(v[j]/(1-.999**step))+1e-8)
 
 if __name__=='__main__':
-    start=perf_counter()
-    p=init()
-    held=chunks(read('holdout.txt'))
-    for step in (0,140):
-        fit(p,step,.005)
-        if len(held[1]):
-            print('holdout',len(held[1]),gradient(p,*held)[0])
-    flat=np.concatenate([a.ravel() for a in p]).astype('<f4')
-    assert np.isfinite(flat).all()
-    header=json.dumps(dict(chars=ABC,h=H),ensure_ascii=False).encode()
-    raw=b'RNN2'+struct.pack('<I',len(header))+header+flat.tobytes()
-    (ROOT/'weights.bin').write_bytes(raw)
-    print(len(ABC),len(flat),len(raw),perf_counter()-start)
+    import transformer as tf
+    for use_tf in ([False,True] if args.compare else [args.transformer]):
+        start=perf_counter()
+        p=tf.init(EOS,SEED) if use_tf else init()
+        grad=tf.gradient if use_tf else gradient
+        name='transformer.bin' if use_tf else 'weights.bin'
+        fit(p,140,.005,grad)
+        x,y,mask=chunks(test if args.compare else read('holdout.txt'))
+        if len(y):
+            loss,z=grad(p,x,y,mask,evaluate=True)
+            print(name,'holdout',len(y),'correct',sum(z.argmax(1)==y),'loss',loss)
+        if args.compare:
+            continue
+        flat=np.concatenate([a.ravel() for a in p]).astype('<f4')
+        assert np.isfinite(flat).all()
+        header=json.dumps(dict(chars=ABC,h=tf.D if use_tf else H),ensure_ascii=False).encode()
+        magic=b'TRF1' if use_tf else b'RNN2'
+        raw=magic+struct.pack('<I',len(header))+header+flat.tobytes()
+        (ROOT/name).write_bytes(raw)
+        print(name,len(ABC),len(flat),len(raw),perf_counter()-start)

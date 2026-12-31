@@ -29,6 +29,11 @@ footer{margin-top:28px;border-top:1px solid #d4dfd7;padding-top:12px}
 <h1>ボッチボット</h1>
 <p>ひとりで、ずっと、しゃべってる。</p>
 <div class="card">
+<label for="model">生成モデル</label>
+<select id="model" style="font:inherit;color:inherit;padding:8px;margin-bottom:14px;width:100%;border:1px solid #cadad1;border-radius:10px;background:white">
+<option value="weights.bin">RNN</option>
+<option value="transformer.bin">Transformer</option>
+</select>
 <label for="seed">最初のひとこと（ひらがな・ー。、）</label>
 <input id="seed" maxlength="128" value="ふたりのわかいしんし" autocomplete="off">
 <div class="row"><button class="primary" id="play" disabled>読み上げ開始</button><button id="stop" disabled>停止</button></div>
@@ -42,19 +47,22 @@ footer{margin-top:28px;border-top:1px solid #d4dfd7;padding-top:12px}
 <input hidden id="file" type="file" accept=".bin" aria-label="weights.bin">
 <footer id="info"></footer>
 </main>
+<script src="./transformer.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-let chars,ids,H,W,R,U,b,c,end,ready=false;
+let predict,chars,ids,H,W,R,U,b,c,end,ready=false;
 function load(buffer){
   const view=new DataView(buffer),decode=(pos,len)=>new TextDecoder().decode(new Uint8Array(buffer,pos,len));
-  if(decode(0,4)!=='RNN2')throw Error();
+  const useTF=$('model').value==='transformer.bin';
+  if(decode(0,4)!==(useTF?'TRF1':'RNN2'))throw Error();
   const n=view.getUint32(4,true),meta=JSON.parse(decode(8,n));
   chars=[...meta.chars];H=meta.h;end=chars.length;
   ids=new Map(chars.map((ch,i)=>[ch,i]));
   let offset=8+n;
   if(!Number.isInteger(H)||H<=0||!end||!/^[ぁ-ゖー。、]+$/u.test(meta.chars)||ids.size!==end||
-    offset+4*((end+4)*H+H*H+H+H*(end+1)+end+1)!==buffer.byteLength)throw Error();
+    (useTF&&H!==30)||
+    offset+4*(useTF?2*(end+1)*H+12*H*H:(end+4)*H+H*H+H+H*(end+1)+end+1)!==buffer.byteLength)throw Error();
   function take(size){
     return Float32Array.from({length:size},()=>{
       const x=view.getFloat32(offset,true);offset+=4;
@@ -62,25 +70,28 @@ function load(buffer){
       return x;
     });
   }
-  W=take((end+4)*H);R=take(H*H);b=take(H);U=take(H*(end+1));c=take(end+1);
+  predict=useTF?transformer(H,end,take):null;
+  if(!useTF){W=take((end+4)*H);R=take(H*H);b=take(H);U=take(H*(end+1));c=take(end+1);}
   ready=true;$('play').disabled=!canSpeak;$('file').hidden=true;
   $('info').textContent='辞書 '+end+'文字　／　'+buffer.byteLength.toLocaleString()+' バイト　／　端末内で生成';
   $('msg').textContent='';
 }
 function generate(text){
   let h=new Float32Array(H);
+  const tokens=[];
   function feed(id){
+    if(predict){tokens.push(id);return}
     h=h.map((_,j)=>{
       let x=b[j]+W[id*H+j];
       for(let i=0;i<H;i++)x+=h[i]*R[i*H+j];
       return Math.tanh(x);
     });
   }
-  feed(end+3);
+  if(!predict)feed(end+3);
   for(const ch of text)feed(ids.get(ch));
   let result='';
   for(let k=0;k<20;k++){
-    const scores=c.map((v,j)=>{
+    const scores=predict?predict(tokens):c.map((v,j)=>{
       for(let i=0;i<H;i++)v+=h[i]*U[i*c.length+j];
       return v;
     });
@@ -185,10 +196,27 @@ $('play').onclick=async()=>{
 $('stop').onclick=()=>stopSolo();
 window.addEventListener('pagehide',()=>stopSolo());
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.isComposing)stopSolo()});
-function manual(){$('file').hidden=false;$('msg').textContent='学習後に生成した weights.bin を選択してください。'}
-$('file').onchange=async()=>{try{load(await $('file').files[0].arrayBuffer())}catch{manual()}};
-if(location.protocol==='file:')manual();
-else fetch('./weights.bin',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.arrayBuffer()}).then(load).catch(manual);
+let request=0;
+function manual(){$('file').hidden=false;$('msg').textContent=$('model').value+' を選択してください。'}
+async function changeModel(file){
+  const id=++request;
+  stopSolo();
+  ready=false;
+  $('play').disabled=true;
+  $('file').hidden=true;
+  $('spoken').textContent=$('info').textContent='';
+  $('msg').textContent='読み込み中…';
+  if(!file&&location.protocol==='file:')return manual();
+  try{
+    const response=file||await fetch('./'+$('model').value,{cache:'no-store'});
+    if(!file&&!response.ok)throw Error();
+    const data=await response.arrayBuffer();
+    if(id===request)load(data);
+  }catch{if(id===request)manual()}
+}
+$('file').onchange=()=>changeModel($('file').files[0]);
+$('model').onchange=()=>{ $('file').value=''; changeModel(); };
+changeModel();
 if(location.protocol!=='file:' && 'serviceWorker' in navigator){
   navigator.serviceWorker.register('./sw.js')
     .then(()=>navigator.serviceWorker.ready)
