@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ボッチボット</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg">
+<meta name="theme-color" content="#17634f">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f2;color:#193e36;font:16px/1.65 system-ui,sans-serif}
+main{max-width:640px;margin:8vh auto;padding:0 18px}
+h1{font-size:1.55rem;letter-spacing:.06em;margin:0 0 24px}
+button,input{font:inherit;color:inherit;min-width:0}
+button{border:none;border-radius:10px;padding:10px 16px;background:#e2ebe5;cursor:pointer;font-weight:550}
+#seed{width:100%;padding:10px;border:1px solid #cadad1;border-radius:10px}
+#spoken{white-space:pre-wrap}
+.primary{color:white;background:#17634f}
+button:disabled{opacity:.45;cursor:default}
+.card{background:white;border:1px solid #d4dfd7;border-radius:18px;padding:18px}
+.card:focus-within{border-color:#398974}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.row button{flex:1;padding:10px 6px}
+p,footer{font-size:14px;color:#536d65}
+output{display:block;min-height:110px;font-size:20px;overflow-wrap:anywhere}
+footer{margin-top:28px;border-top:1px solid #d4dfd7;padding-top:12px}
+</style>
+<main>
+<h1>ボッチボット</h1>
+<p>ひとりで、ずっと、しゃべってる。</p>
+<div class="card">
+<label for="seed">最初のひとこと</label>
+<input id="seed" maxlength="128" value="二人の若い紳士" autocomplete="off">
+<div class="row"><button class="primary" id="play" disabled>読み上げ開始</button><button id="stop" disabled>停止</button></div>
+<p id="phase">直前に読んだ部分だけを使い、続きを語り続けます。</p>
+<output id="spoken" aria-label="読み上げ中の文章"></output>
+</div>
+<p><a href="https://github.com/fixtan/hitokoe">hitokoe</a> で声を端末内合成します。漢字は作品用の簡易辞書で読むため、誤読があります。</p>
+<p>宮沢賢治『注文の多い料理店』だけで学習した小さなAIです。ときどき言葉が崩れます。</p>
+<p id="offline"></p>
+<p id="msg" role="status">読み込み中…</p>
+<input hidden id="file" type="file" accept=".bin" aria-label="weights.bin">
+<footer id="info"></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let chars,ids,H,W,R,U,b,c,end,ready=false;
+function load(buffer){
+  const view=new DataView(buffer),decode=(pos,len)=>new TextDecoder().decode(new Uint8Array(buffer,pos,len));
+  if(decode(0,4)!=='RNN2')throw Error();
+  const n=view.getUint32(4,true),meta=JSON.parse(decode(8,n));
+  chars=[...meta.chars];H=meta.h;end=chars.length;
+  ids=new Map(chars.map((ch,i)=>[ch,i]));
+  let offset=8+n;
+  if(!Number.isInteger(H)||H<=0||!end||ids.size!==end||
+    offset+4*((end+4)*H+H*H+H+H*(end+1)+end+1)!==buffer.byteLength)throw Error();
+  function take(size){
+    return Float32Array.from({length:size},()=>{
+      const x=view.getFloat32(offset,true);offset+=4;
+      if(!Number.isFinite(x))throw Error();
+      return x;
+    });
+  }
+  W=take((end+4)*H);R=take(H*H);b=take(H);U=take(H*(end+1));c=take(end+1);
+  ready=true;$('play').disabled=!canSpeak;$('file').hidden=true;
+  $('info').textContent='辞書 '+end+'文字　／　'+buffer.byteLength.toLocaleString()+' バイト　／　端末内で生成';
+  $('msg').textContent='';
+}
+function generate(text){
+  let h=new Float32Array(H);
+  function feed(id){
+    h=h.map((_,j)=>{
+      let x=b[j]+W[id*H+j];
+      for(let i=0;i<H;i++)x+=h[i]*R[i*H+j];
+      return Math.tanh(x);
+    });
+  }
+  feed(end+3);
+  for(const ch of text)feed(ids.get(ch));
+  let result='';
+  for(let k=0;k<20;k++){
+    const scores=c.map((v,j)=>{
+      for(let i=0;i<H;i++)v+=h[i]*U[i*c.length+j];
+      return v;
+    });
+    let best=-Infinity,id=end;
+    for(let i=0;i<scores.length;i++){
+      if(k===0&&(i===end||!/[\p{L}\p{N}]/u.test(chars[i])))continue;
+      const value=scores[i]-0.72*Math.log(-Math.log(Math.random()));
+      if(value>best){best=value;id=i}
+    }
+    if(id===end)break;
+    result+=chars[id];feed(id);
+    if(/[。！？.!?]/u.test(chars[id]))break;
+  }
+  return result;
+}
+function valid(text){
+  const unknown=[...new Set([...text].filter(ch=>!ids.has(ch)))];
+  $('msg').textContent=unknown.length?'辞書にない文字があります。'+JSON.stringify(unknown.slice(0,6).join('')):'';
+  return !unknown.length;
+}
+const AudioEngine=window.AudioContext||window.webkitAudioContext;
+const canSpeak=!!AudioEngine;
+if(!canSpeak)$('phase').textContent='この端末では音声を再生できません。';
+let audio,current=null,enginePromise;
+function getEngine(){
+  if(!enginePromise)enginePromise=new Promise((resolve,reject)=>{
+    const tag=document.createElement('script');
+    tag.src='./voice/voice.js?v=3';
+    tag.onload=()=>window.kanaWave?resolve():reject();
+    tag.onerror=reject;
+    document.head.appendChild(tag);
+  }).catch(err=>{enginePromise=null;throw err});
+  return enginePromise;
+}
+function stopSolo(reason='停止しました。'){
+  const session=current;
+  if(!session)return;
+  current=null;
+  clearTimeout(session.timer);
+  if(session.src){
+    session.src.onended=null;
+    session.src.stop();
+    session.src.disconnect();
+  }
+  $('seed').readOnly=false;
+  $('play').disabled=false;
+  $('stop').disabled=true;
+  $('phase').textContent=reason;
+}
+function speakPart(session,part,number){
+  if(current!==session)return;
+  try{
+    const reading=window.readKana(part);
+    const {wave,rate}=window.kanaWave(reading);
+    if(!wave.some(x=>Math.abs(x)>.001)){
+      stopSolo('読み上げられる言葉を入力してください。');return;
+    }
+    const buf=audio.createBuffer(1,wave.length,rate);
+    buf.copyToChannel(wave,0);
+    const src=audio.createBufferSource();
+    src.buffer=buf;
+    src.connect(audio.destination);
+    src.onended=()=>{
+      src.disconnect();
+      if(current!==session||session.src!==src)return;
+      session.src=null;
+      session.timer=setTimeout(()=>{
+        if(current!==session)return;
+        // Only the finished fragment, in its original orthography, is context.
+        for(let i=0;i<10;i++){
+          const next=generate(part);
+          if(/[あ-ちつ-もやゆよら-ろわんア-チツ-モヤユヨラ-ロワン]/u.test(window.readKana(next))&&(next!==part||i===9)){
+            speakPart(session,next,number+1);
+            return;
+          }
+        }
+        stopSolo('読み上げられる続きが見つかりませんでした。');
+      },120);
+    };
+    src.start();session.src=src;
+    $('phase').textContent=number?'読み上げ中　続き '+number:'入力文を読み上げ中';
+    $('spoken').textContent=part;
+  }catch{stopSolo('音声を作れませんでした。もう一度お試しください。')}
+}
+$('play').onclick=async()=>{
+  if(!ready||current||!canSpeak)return;
+  const text=$('seed').value.normalize('NFC').trim();
+  if(!text){$('msg').textContent='最初のひとことを入力してください。';return}
+  if(!valid(text))return;
+  if([...text].length>128){$('msg').textContent='最初のひとことは128文字以内で入力してください。';return}
+  const session=current={};
+  $('seed').readOnly=true;
+  $('play').disabled=true;
+  $('stop').disabled=false;
+  $('spoken').textContent='';
+  $('phase').textContent='音声を準備中…';
+  try{
+    if(!audio||audio.state==='closed')audio=new AudioEngine();
+    await Promise.all([audio.resume(),getEngine()]);
+    speakPart(session,text,0);
+  }catch{if(session===current)stopSolo('音声を準備できませんでした。再読み込みしてください。')}
+};
+$('stop').onclick=()=>stopSolo();
+window.addEventListener('pagehide',()=>stopSolo());
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.isComposing)stopSolo()});
+function manual(){$('file').hidden=false;$('msg').textContent='学習後に生成した weights.bin を選択してください。'}
+$('file').onchange=async()=>{try{load(await $('file').files[0].arrayBuffer())}catch{manual()}};
+if(location.protocol==='file:')manual();
+else fetch('./weights.bin',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.arrayBuffer()}).then(load).catch(manual);
+if(location.protocol!=='file:' && 'serviceWorker' in navigator){
+  navigator.serviceWorker.register('./sw.js')
+    .then(()=>navigator.serviceWorker.ready)
+    .then(()=>{$('offline').textContent='オフラインでも起動できます。'})
+    .catch(()=>{$('offline').textContent='オフライン保存は利用できません。'});
+}
+</script>
+</html>
