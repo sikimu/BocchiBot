@@ -1,9 +1,10 @@
 """One causal head, pre-RMSNorm, ReLU FFN. Matrices are input x output."""
 import numpy as np
 
-D=30
-phase=np.arange(32)[:,None]/10000**(np.arange(0,D,2)/D)
-pos=np.stack([np.sin(phase),np.cos(phase)],axis=-1).reshape(32,D).astype('f')
+D=256
+T=256
+phase=np.arange(T)[:,None]/10000**(np.arange(0,D,2)/D)
+pos=np.stack([np.sin(phase),np.cos(phase)],axis=-1).reshape(T,D).astype('f')
 
 def init(vocab,seed):
     rng=np.random.default_rng(seed)

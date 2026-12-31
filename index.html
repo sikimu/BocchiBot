@@ -30,9 +30,9 @@ footer{margin-top:28px;border-top:1px solid #d4dfd7;padding-top:12px}
 <p>ひとりで、ずっと、しゃべってる。</p>
 <div class="card">
 <label for="seed">最初のひとこと（ひらがな・ー。、）</label>
-<input id="seed" maxlength="128" value="ふたりのわかいしんし" autocomplete="off">
+<input id="seed" maxlength="256" value="ふたりのわかいしんし" autocomplete="off">
 <div class="row"><button class="primary" id="play" disabled>読み上げ開始</button><button id="stop" disabled>停止</button></div>
-<p id="phase">直前に読んだ部分だけを使い、続きを語り続けます。</p>
+<p id="phase">直近256文字までを使い、続きを語り続けます。</p>
 <output id="spoken" aria-label="読み上げ中の文章"></output>
 </div>
 <p><a href="https://github.com/fixtan/hitokoe">hitokoe</a> で声を端末内合成します。助詞の「は」など、発音が不自然なことがあります。</p>
@@ -40,21 +40,47 @@ footer{margin-top:28px;border-top:1px solid #d4dfd7;padding-top:12px}
 <p id="offline"></p>
 <p id="msg" role="status">読み込み中…</p>
 <input hidden id="file" type="file" accept=".bin" aria-label="transformer.bin">
+<button id="bench" disabled>256文字で速度を測る</button>
+<p id="speed" role="status"></p>
 <footer id="info"></footer>
 </main>
 <script src="./transformer.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
+$('bench').onclick=async()=>{
+  $('bench').disabled=true;
+  $('play').disabled=true;
+  const sample=Array.from({length:256},(_,i)=>i%end);
+  $('speed').textContent='計測中…';
+  try{
+    const times=[];
+    for(let run=0;run<6;run++){
+      await new Promise(resolve=>setTimeout(resolve,10));
+      const start=performance.now();
+      for(let i=0;i<20;i++){
+        const z=predict(sample);
+        sample.shift();
+        sample.push(z.indexOf(Math.max(...z.subarray(0,end))));
+      }
+      if(run)times.push(performance.now()-start);
+    }
+    const ms=times.sort((a,b)=>a-b)[2];
+    $('speed').textContent='20文字の予測に約'+ms.toFixed(1)+'ミリ秒（5回の中央値、音声合成を除く）';
+  }finally{
+    $('bench').disabled=false;
+    $('play').disabled=!canSpeak;
+  }
+};
 let predict,chars,ids,end,ready=false;
 function load(buffer){
   const view=new DataView(buffer),decode=(pos,len)=>new TextDecoder().decode(new Uint8Array(buffer,pos,len));
-  if(decode(0,4)!=='TRF1')throw Error();
+  if(decode(0,4)!=='TRF2')throw Error();
   const n=view.getUint32(4,true),meta=JSON.parse(decode(8,n));
   chars=[...meta.chars];const H=meta.h;end=chars.length;
   ids=new Map(chars.map((ch,i)=>[ch,i]));
   let offset=8+n;
-  if(!Number.isInteger(H)||H<=0||!end||!/^[ぁ-ゖー。、]+$/u.test(meta.chars)||ids.size!==end||
+  if(!Number.isInteger(H)||H!==256||meta.context!==256||!end||!/^[ぁ-ゖー。、]+$/u.test(meta.chars)||ids.size!==end||
     offset+4*(2*(end+1)*H+12*H*H)!==buffer.byteLength)throw Error();
   function take(size){
     return Float32Array.from({length:size},()=>{
@@ -63,7 +89,8 @@ function load(buffer){
       return x;
     });
   }
-  predict=transformer(H,end,take);
+  predict=transformer(H,end,take,meta.context);
+  $('bench').disabled=false;
   ready=true;$('play').disabled=!canSpeak;$('file').hidden=true;
   $('info').textContent='辞書 '+end+'文字　／　'+buffer.byteLength.toLocaleString()+' バイト　／　端末内で生成';
   $('msg').textContent='';
@@ -108,6 +135,7 @@ function stopSolo(reason='停止しました。'){
   const session=current;
   if(!session)return;
   current=null;
+  $('bench').disabled=false;
   clearTimeout(session.timer);
   if(session.src){
     session.src.onended=null;
@@ -137,10 +165,10 @@ function speakPart(session,part,number){
       session.src=null;
       session.timer=setTimeout(()=>{
         if(current!==session)return;
-        // Only the finished fragment, in its original orthography, is context.
         for(let i=0;i<10;i++){
-          const next=generate(part);
+          const next=generate(session.history);
           if(/[あ-ちつ-もやゆよら-ろわん]/u.test(next)&&(next!==part||i===9)){
+            session.history=(session.history+next).slice(-256);
             speakPart(session,next,number+1);
             return;
           }
@@ -158,8 +186,9 @@ $('play').onclick=async()=>{
   const text=$('seed').value.normalize('NFC').trim();
   if(!text){$('msg').textContent='最初のひとことを入力してください。';return}
   if(!valid(text))return;
-  if([...text].length>128){$('msg').textContent='最初のひとことは128文字以内で入力してください。';return}
-  const session=current={};
+  if([...text].length>256){$('msg').textContent='最初のひとことは256文字以内で入力してください。';return}
+  const session=current={history:text};
+  $('bench').disabled=true;
   $('seed').readOnly=true;
   $('play').disabled=true;
   $('stop').disabled=false;

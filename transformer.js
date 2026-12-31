@@ -1,6 +1,6 @@
 'use strict';
-// TRF1: one causal attention head. Only the last query needs an output.
-function transformer(d,vocab,take){
+// TRF2: one causal attention head. Only the last query needs an output.
+function transformer(d,vocab,take,limit){
   const E=take((vocab+1)*d),QKV=take(d*3*d),O=take(d*d);
   const A=take(d*4*d),B=take(4*d*d),U=take(d*(vocab+1));
   function linear(x,w){
@@ -14,25 +14,43 @@ function transformer(d,vocab,take){
     return x.map(a=>a/rms);
   }
   const add=(x,y)=>x.map((a,i)=>a+y[i]);
+  // Linear projection distributes over token + position. Reuse both terms
+  // even when the window slides and the same token changes position.
+  const embedding=Array.from({length:vocab},(_,i)=>E.subarray(i*d,(i+1)*d));
+  const pos=Array.from({length:limit},(_,t)=>Float64Array.from({length:d},(_,j)=>{
+    const angle=t/10000**(2*Math.floor(j/2)/d);
+    return j%2?Math.cos(angle):Math.sin(angle);
+  }));
+  const tokenProj=embedding.map(x=>linear(x,QKV));
+  const posProj=pos.map(x=>linear(x,QKV));
+  const inv=embedding.map(x=>Float64Array.from(pos,p=>{
+    let sum=0;
+    for(let i=0;i<d;i++)sum+=(x[i]+p[i])**2;
+    return 1/Math.sqrt(sum/d+1e-5);
+  }));
   return tokens=>{
-    const context=[vocab,...tokens.slice(-31)];
-    let h;
-    const rows=context.map((id,t)=>{
-      h=Float64Array.from({length:d},(_,j)=>{
-        const angle=t/10000**(2*Math.floor(j/2)/d);
-        return E[id*d+j]+(j%2?Math.cos(angle):Math.sin(angle));
-      });
-      return linear(norm(h),QKV);
-    });
-    const q=rows[rows.length-1].subarray(0,d);
-    const scores=rows.map(row=>q.reduce((s,a,i)=>s+a*row[d+i],0)/Math.sqrt(d));
-    const max=Math.max(...scores);
-    const weights=scores.map(s=>Math.exp(s-max));
-    const total=weights.reduce((a,b)=>a+b,0);
+    const ids=tokens.slice(-limit),last=ids.length-1,id=ids[last];
+    let h=add(pos[last],embedding[id]);
+    const q=posProj[last].slice(0,d);
+    for(let i=0;i<d;i++)q[i]=(q[i]+tokenProj[id][i])*inv[id][last];
+    const scores=new Float64Array(ids.length);
+    let max=-Infinity;
+    for(let t=0;t<ids.length;t++){
+      const k=tokenProj[ids[t]],p=posProj[t];
+      let sum=0;
+      for(let i=0;i<d;i++)sum+=q[i]*(k[d+i]+p[d+i]);
+      scores[t]=sum*inv[ids[t]][t]/Math.sqrt(d);
+      max=Math.max(max,scores[t]);
+    }
     const mix=new Float64Array(d);
-    rows.forEach((row,t)=>{
-      for(let i=0;i<d;i++)mix[i]+=weights[t]/total*row[2*d+i];
-    });
+    let total=0;
+    for(let t=0;t<ids.length;t++){
+      const v=tokenProj[ids[t]],p=posProj[t],a=Math.exp(scores[t]-max);
+      total+=a;
+      const scale=a*inv[ids[t]][t];
+      for(let i=0;i<d;i++)mix[i]+=scale*(v[2*d+i]+p[2*d+i]);
+    }
+    for(let i=0;i<d;i++)mix[i]/=total;
     h=add(h,linear(mix,O));
     const ff=linear(norm(h),A).map(x=>Math.max(0,x));
     return linear(norm(add(h,linear(ff,B))),U);
