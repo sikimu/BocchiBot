@@ -18,6 +18,12 @@ HTTPS または localhost で「オフラインでも起動できます」と表
 配信ファイルを変更するときは sw.js の version を更新し、オンラインで開いて更新後に全タブを閉じて開き直してください。
 直接 index.html を開く場合はtransformer.bin を選択し、次に voice/ 内の .wasm、.gguf、.lyx、.lbq を計6個まとめて選択します。
 
+## 1,944作品の学習データ
+
+次回の学習用に、国立国会図書館の振り仮名注釈コーパスから作成した[ひらがな本文のZIP](raw/ndl-bocchi/BocchiBot-NDL-kana.zip)（58,765,272文字）を収録しています。[出典と変換手順](raw/ndl-bocchi/README.md)と[集計結果](raw/ndl-bocchi/summary.json)も参照できます。
+
+配信中のモデルは従来の30作品で学習したものです。1,944作品で学習する場合は、ZIPを別の空フォルダに展開して、その中で `python train/train.py` を実行します。リポジトリのルートでは `node raw/ndl-bocchi/test-readings.cjs` で読みの規則を、`python raw/ndl-bocchi/verify.py` でZIPの整合性と学習プログラムでの読み込みを検証できます。
+
 ## 同じモデルを作る
 
 [作品一覧と変換履歴](data/README.md) ／ [出典とハッシュ](data/sources.json)
