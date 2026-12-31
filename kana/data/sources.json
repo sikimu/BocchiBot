@@ -1012,5 +1012,26 @@
     "chars": 2705,
     "kana_sha256": "f58afaf86dca1e34e7e8810d5f7e61e629f4f988f704e37f43f22f16ca4be5ca",
     "conversion": "kana/ruby"
+  },
+  {
+    "id": 43754,
+    "title": "注文の多い料理店",
+    "author": "宮沢賢治",
+    "card": "https://www.aozora.gr.jp/cards/000081/card43754.html",
+    "url": "https://www.aozora.gr.jp/cards/000081/files/43754_17659.html",
+    "作品著作権フラグ": "なし",
+    "人物著作権フラグ": "なし",
+    "役割フラグ": "著者",
+    "文字遣い種別": "新字新仮名",
+    "底本名1": "注文の多い料理店",
+    "入力者": "土屋隆",
+    "校正者": "noriko saito",
+    "公開日": "2005-02-26",
+    "最終更新日": "2014-09-18",
+    "html_sha256": "bdcd423d8e0702fa49d9e9a14d9d2e7970e4e4dec87692ad1fab4e41d8ed88a7",
+    "credits": "底本：「注文の多い料理店」新潮文庫、新潮社\n1990（平成2）年5月25日発行\n1997（平成9）年5月10日17刷\n初出：「イーハトヴ童話　注文の多い料理店」盛岡市杜陵出版部・東京光原社\n1924（大正13）年12月1日\n入力：土屋隆\n校正：noriko saito\n2005年1月26日作成\n青空文庫作成ファイル：\nこのファイルは、インターネットの図書館、\n青空文庫（http://www.aozora.gr.jp/）\nで作られました。入力、校正、制作にあたったのは、ボランティアの皆さんです。",
+    "chars": 5896,
+    "kana_sha256": "fc69de859afe3e7928dff60fd4ada8c4c34ca9617e8f159194dfc311b15be66c",
+    "conversion": "jasmine-yomi-4b-Q8_0"
   }
 ]

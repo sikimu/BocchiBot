@@ -10,7 +10,7 @@
 
 ### 作品単位での再開
 
-Node.js 24 と Python 3.12 を使用。完了済みの作品は再処理せず、未完の作品は先頭から再開します。モデルと raw/ はローカル限定です。
+Node.js 24 と Python 3.12 を使用。完了済みの本文は照合専用です。未完の作品は先頭から再開します。モデルと raw/ はローカル限定です。
 
 ```sh
 python -m pip install beautifulsoup4==4.15.0
@@ -21,11 +21,12 @@ node train/jasmine.mjs
 python train/assemble.py
 ```
 
-モデルのハッシュは起動時に確認します。raw/review.json の要確認箇所を原文と照合し、作品ID・原文をキーに train/corrections.json を補正してから、別の作業コピー上で `python train/assemble.py --apply` を実行します。全件確認できるまで書き換えません。途中の変換を再開するには同じ場所で `node train/jasmine.mjs` を再実行します。
+モデルのハッシュは起動時に確認します。raw/review.json の要確認箇所を原文と照合し、作品ID・原文をキーに train/corrections.json を補正してから、検査済みの新規作品だけを追加してください。既存の完了行は変換来歴を含めそのまま保持します。`snapshot.py` は既存の来歴を上書きし、`assemble.py --apply` 単独では checkpoint.json を更新しないため、どちらも保存には使いません。新規本文の SHA-256 と文字数を data/sources.json に追加し、checkpoint.json の集計・辞書・完了 ID と未完 ID を同時に更新して照合します。途中の変換を再開するには同じ場所で `node train/jasmine.mjs` を再実行します。
 
-## 停止時点
+## 保存状況
 
-- 完了45作品、81,268文字、辞書80文字。22作品にJasmineを適用し、23作品は元のかなとルビだけで完結しました。
-- 現在の130作品のうち未完85作品。クラウドで1,101件の変換結果を記録したところで停止しました。未完本文と途中の変換キャッシュは収録せず、未完作品はローカルで最初から変換します。
+- 完了46作品、87,164文字、辞書81文字。Jasmine 適用23作品、かなとルビのみ23作品。
+- 130作品のうち未完84作品。次の ID は 43752。途中キャッシュはローカル限定です。
+- 今回の追加分は Windows、Node.js 24.19、Python 3.13、PARALLEL=1 で処理しました。MSI では PowerShell で `$env:GGML_VK_VISIBLE_DEVICES="1"`、`$env:JASMINE_GPU="auto"`、`$env:PARALLEL="1"` を設定し、NVIDIA を単独で使います。デバイス番号は環境により異なります。
 - [公式目録](https://www.aozora.gr.jp/index_pages/list_person_all_extended_utf8.zip) の SHA-256 は a615fa6ddb6ef3e0ad598337f5d08f1570c3d2aa51cc5d43a62998ca904905be。data/fiction.jsonl はNDCの物語分類と全関係者の権利フラグで抽出した6,713件です。alternate_of の285件と本文なしの1件を除き、6,427作品が対象。remaining.json は未処理の6,297件のIDを示します。batch.json は現在の130作品の原典情報です。原典には[一括テキスト](https://aozorahack.org/aozorabunko_text/)も利用しました。
-- 変換環境は Linux x86_64、CPU、Node.js 24.24.0、Python 3.12、node-llama-cpp 3.22.5。チャット形式は使わず末尾に <sep>、temperature 0。RAMが不足する場合は並列数を `PARALLEL=1` に下げます。対応GPUを試す場合は `JASMINE_GPU=auto node train/jasmine.mjs`（PowerShellでは先に `$env:JASMINE_GPU="auto"`）。GPUモードは未検証です。
+- 初回45作品の変換環境は Linux x86_64、CPU、Node.js 24.24.0、Python 3.12、node-llama-cpp 3.22.5。チャット形式は使わず末尾に <sep>、temperature 0。RAMが不足する場合は並列数を `PARALLEL=1` に下げます。対応GPUを試す場合は `JASMINE_GPU=auto node train/jasmine.mjs`（PowerShellでは先に `$env:JASMINE_GPU="auto"`）。
