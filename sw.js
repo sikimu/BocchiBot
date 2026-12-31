@@ -1,8 +1,8 @@
 // 配信ファイルを変更したらindex.html の表示と下のバージョンを一緒に更新する。
 const prefix = 'BocchiBot-' + self.registration.scope + '-';
-const version = prefix + '9';
-const files = ['./', './index.html', './transformer.js', './story.js', './transformer.bin', './voice/voice.js?v=5',
-               './voice/tts.wasm','./voice/yomi.wasm','./voice/tts.gguf','./voice/yomi.gguf',
+const version = prefix + '10';
+const files = ['./', './index.html', './transformer.js', './story.js', './transformer.bin', './voice/voice.js?v=10',
+               './voice/tts.wasm','./voice/relaxed.wasm','./voice/tts.gguf','./voice/lexibit.wasm','./voice/dictionary.lyx','./voice/lexibit-yomi-standard.lbq',
                './manifest.webmanifest', './icon.svg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(version).then(cache =>

@@ -16,7 +16,7 @@ http://127.0.0.1:8000/ を開きます。GitHub Pages では main の / (root) �
 HTTPS または localhost で「オフラインでも起動できます」と表示されたら、同じブラウザーで同じURLを再度開けます。
 初回にTransformerモデルと音声を含めて保存します。キャッシュが消えたら再取得が必要です。生成中は入力文を送信しません。
 配信ファイルを変更するときは sw.js の version を更新し、オンラインで開いて更新後に全タブを閉じて開き直してください。
-直接 index.html を開く場合はtransformer.bin を選択し、次に voice/ 内の .wasm と .gguf を計4個まとめて選択します。
+直接 index.html を開く場合はtransformer.bin を選択し、次に voice/ 内の .wasm、.gguf、.lyx、.lbq を計6個まとめて選択します。
 
 ## 同じモデルを作る
 
@@ -62,22 +62,22 @@ HTTP(S)では Web Worker で次の一文だけを先に準備します。直接�
 
 ## 音声
 
-[Simulacra](https://github.com/simulacra-inc) の chibi-runtime 0.6.0、chibi-tts と chibi-yomi を使用。コードと重みは [Apache-2.0](voice/LICENSE) です。
-公式のブラウザ用 int4 モデルをそのまま配信します。文章生成用の Transformer は float32 のままです。
-音声2種類は同じファイルに含まれ、アプリは mio のみを指定します。かな専用のため英単語辞書は不要です。WebAssembly SIMD 対応ブラウザで動作します。
-音声関連の初回取得は約10.32 MBです。音声モデルも同じサイトから取得してキャッシュし、文章を外部に送信しません。
+音声は [chibi-tts](https://huggingface.co/simulacra-inc/chibi-tts) の mio（24 kHz）。読みと抑揚は [sizumita / LexiBit-Yomi Standard](https://huggingface.co/sizumita/lexibit-yomi) が推定します。音声関連の初回取得は約6.69 MBです。オフライン用に両方のWASMを保存し、対応環境ではRelaxed SIMD、それ以外では標準SIMDを使います。外部に文章を送信しません。
+
+chibi-runtime 0.6.0、chibi-tts、chibi-runtime-lexibit 0.1.1のコード・実行ファイルは[Apache-2.0](voice/LICENSE)。JSは必要な部分をまとめて圧縮し、BocchiBotの読み込み処理を追加しました。LexiBitの辞書とモデルは[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)で変更せず同梱しています。[出典・権利表示](voice/NOTICE.txt)
 
 ### 音声ファイルの再構築
 
-リポジトリのルートで以下を実行します。通常の利用には不要です。JSは配布元のコードをアダプターと一緒にバンドルして圧縮し、WASMは公式の標準SIMD版を使用します。
-
 ```sh
-npm install --no-save --package-lock=false chibi-runtime@0.6.0 esbuild@0.25.12
+npm install --no-save --package-lock=false chibi-runtime@0.6.0 chibi-runtime-lexibit@0.1.1 esbuild@0.25.12
+./node_modules/.bin/esbuild voice/main.js --bundle --format=iife --minify --target=es2020 --define:import.meta.url=undefined --banner:js='/*! chibi-runtime 0.6.0 and chibi-runtime-lexibit 0.1.1 | Apache-2.0 | bundled and minified for BocchiBot, see LICENSE and NOTICE.txt */' --outfile=voice/voice.js
 cd voice
-../node_modules/.bin/esbuild main.js --bundle --format=iife --minify --target=es2020 --define:import.meta.url=undefined --banner:js='/*! chibi-runtime 0.6.0 | Apache-2.0 | bundled and minified for BocchiBot, see LICENSE */' --outfile=voice.js
-for n in yomi tts; do
-  cp ../node_modules/chibi-runtime/dist/$n/web/simd/chibi_${n}_bg.wasm "$n.wasm"
-done
+cp ../node_modules/chibi-runtime/dist/tts/web/simd/chibi_tts_bg.wasm tts.wasm
+cp ../node_modules/chibi-runtime/dist/tts/web/relaxed/chibi_tts_bg.wasm relaxed.wasm
+cp ../node_modules/chibi-runtime-lexibit/runtime/lexibit.wasm .
+cp ../node_modules/chibi-runtime-lexibit/NOTICE.txt .
+url=https://huggingface.co/sizumita/lexibit-yomi/resolve/914dcb443df73823dca5252a6bb9c82f0a2f37f8
+curl -fsSLO "$url/dictionary.lyx"
+curl -fsSLO "$url/lexibit-runtime/lexibit-yomi-standard.lbq"
 curl -fsSL https://huggingface.co/simulacra-inc/chibi-tts/resolve/f1d97065f3bd87586e2af41aef24e9acc8569c95/chibi-runtime/chibi-tts-int4.gguf -o tts.gguf
-curl -fsSL https://huggingface.co/simulacra-inc/chibi-yomi/resolve/d76d99c3c193db5bdd3086cb1723e80fb70749fd/chibi-runtime/chibi-yomi-int4.gguf -o yomi.gguf
 ```

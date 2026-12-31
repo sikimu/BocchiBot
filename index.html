@@ -29,7 +29,7 @@ output{display:block;min-height:110px;font-size:20px;overflow-wrap:anywhere}
 footer{margin-top:28px;border-top:1px solid #d4dfd7;padding-top:12px}
 </style>
 <main>
-<h1>ボッチボット <small>v9</small></h1>
+<h1>ボッチボット <small>v10</small></h1>
 <p>ひとりで、ずっと、しゃべってる。</p>
 <div class="card">
 <label for="seed">最初のひとこと（ひらがな・ー。、）</label>
@@ -38,11 +38,11 @@ footer{margin-top:28px;border-top:1px solid #d4dfd7;padding-top:12px}
 <p id="phase">直近256文字までを使い、続きを語り続けます。</p>
 <output id="spoken" aria-label="読み上げ中の文章"><span id="before"></span><span id="now"></span><span id="after"></span></output>
 </div>
-<p>声は mio。<a href="https://github.com/simulacra-inc/chibi-tts">chibi-tts</a> と chibi-yomi で端末内合成します。初回の音声データは約10.3 MBです。</p>
+<p>声は mio。<a href="https://github.com/simulacra-inc/chibi-tts">chibi-tts</a> と <a href="https://huggingface.co/sizumita/lexibit-yomi">LexiBit-Yomi</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>） で端末内合成します。初回の音声データは約6.7 MBです。</p>
 <p>青空文庫の童話など30作品をひらがなに直して学習した小さなAIです。ときどき言葉が崩れます。</p>
 <p id="offline"></p>
 <p id="msg" role="status">読み込み中…</p>
-<input hidden id="voiceFiles" type="file" multiple accept=".wasm,.gguf" aria-label="音声ファイル4点">
+<input hidden id="voiceFiles" type="file" multiple accept=".wasm,.gguf,.lyx,.lbq" aria-label="音声ファイル6点">
 <input hidden id="file" type="file" accept=".bin" aria-label="transformer.bin">
 <button id="bench" disabled>256文字で速度を測る</button>
 <p id="speed" role="status"></p>
@@ -89,7 +89,7 @@ function load(buffer){
   if(location.protocol==='file:'){
     $('play').disabled=true;
     $('voiceFiles').hidden=false;
-    $('msg').textContent='voice 内の .wasm と .gguf を計4個選んでください。';
+    $('msg').textContent='voice 内の .wasm、.gguf、.lyx、.lbq を計6個選んでください。';
   }
 }
 function valid(text){
@@ -103,8 +103,8 @@ if(!canSpeak)$('phase').textContent='この端末では音声を再生できま�
 let audio,current=null,enginePromise,localVoice;
 $('voiceFiles').onchange=()=>{
   localVoice=Object.fromEntries([...$('voiceFiles').files].map(f=>[f.name,f]));
-  if(['tts.wasm','tts.gguf','yomi.wasm','yomi.gguf'].some(name=>!localVoice[name])){
-    $('msg').textContent='voice 内の .wasm と .gguf を計4個選んでください。';
+  if(["tts.wasm","relaxed.wasm","tts.gguf","lexibit.wasm","dictionary.lyx","lexibit-yomi-standard.lbq"].some(name=>!localVoice[name])){
+    $('msg').textContent='voice 内の .wasm、.gguf、.lyx、.lbq を計6個選んでください。';
     return;
   }
   $('voiceFiles').hidden=true;
@@ -114,7 +114,7 @@ $('voiceFiles').onchange=()=>{
 function getEngine(){
   if(!enginePromise)enginePromise=new Promise((resolve,reject)=>{
     const tag=document.createElement('script');
-    tag.src='./voice/voice.js?v=5';
+    tag.src='./voice/voice.js?v=10';
     tag.onload=()=>window.prepareVoice(localVoice).then(resolve,reject);
     tag.onerror=reject;
     document.head.appendChild(tag);

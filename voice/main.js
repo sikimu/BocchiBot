@@ -1,9 +1,10 @@
-// Browser adapter for chibi-runtime 0.6.0 (Apache-2.0, see LICENSE).
-import { Speaker } from 'chibi-runtime/tts';
-import { place } from '../node_modules/chibi-runtime/js/load.mjs';
-import * as tts from '../node_modules/chibi-runtime/dist/tts/web/simd/chibi_tts.js';
-import * as yomi from '../node_modules/chibi-runtime/dist/yomi/web/simd/chibi_yomi.js';
-
+// chibi-runtime 0.6.0 and chibi-runtime-lexibit 0.1.1, Apache-2.0
+import { Speaker,layer1 } from 'chibi-runtime/tts';
+import { place,relaxed } from '../node_modules/chibi-runtime/js/load.mjs';
+import * as normal from '../node_modules/chibi-runtime/dist/tts/web/simd/chibi_tts.js';
+import * as fast from '../node_modules/chibi-runtime/dist/tts/web/relaxed/chibi_tts.js';
+import {createYomi} from '../node_modules/chibi-runtime-lexibit/runtime/lexibit.mjs';
+import {lexibitToLayer1} from '../node_modules/chibi-runtime-lexibit/runtime/bridge.mjs';
 let engine;
 self.prepareVoice=async files=>{
   if(engine)return;
@@ -14,11 +15,20 @@ self.prepareVoice=async files=>{
     return new Uint8Array(await response.arrayBuffer());
   }
   async function start(module,name){
-    await module.default({module_or_path:await bytes(name+'.wasm')});
-    place(module,await bytes(name+'.gguf'));
+    await module.default({module_or_path:await bytes(name)});
+    return module;
   }
-  await Promise.all([start(tts,'tts'),start(yomi,'yomi')]);
-  engine=new Speaker(tts.Synthesizer.from_reserved(),yomi.Reader.from_reserved());
+  const [tts,weights,wasm,dictionary,model]=await Promise.all([
+    relaxed?start(fast,'relaxed.wasm').catch(()=>start(normal,'tts.wasm')):start(normal,'tts.wasm'),
+    bytes('tts.gguf'),bytes('lexibit.wasm'),bytes('dictionary.lyx'),bytes('lexibit-yomi-standard.lbq')
+  ]);
+  place(tts,weights);
+  const yomi=await createYomi({wasm,dictionary,model});
+  const reader={read_layer1(sentence){
+    const {symbols,pitch}=lexibitToLayer1(yomi.read(sentence),sentence,layer1);
+    return symbols?.length?{symbols,pitch}:{symbols:[],pitch:[]};
+  }};
+  engine=new Speaker(tts.Synthesizer.from_reserved(),reader);
   if(!engine.voices.includes('mio'))throw Error('mio');
 };
 
