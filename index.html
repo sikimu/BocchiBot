@@ -29,7 +29,7 @@ output{display:block;min-height:110px;font-size:20px;overflow-wrap:anywhere}
 footer{margin-top:28px;border-top:1px solid #d4dfd7;padding-top:12px}
 </style>
 <main>
-<h1>ボッチボット <small>v11.1</small></h1>
+<h1>ボッチボット <small>v12</small></h1>
 <p>ひとりで、ずっと、しゃべってる。</p>
 <div class="card">
 <label for="seed">最初のひとこと（ひらがな・ー。、）</label>
@@ -280,7 +280,7 @@ $('file').onchange=async()=>{
   try{load(await file.arrayBuffer())}catch{manual()}
 };
 if(location.protocol==='file:')manual();
-else fetch('./transformer.bin?v=11',{cache:'no-store'}).then(response=>{
+else fetch('./transformer.bin?v=12',{cache:'no-store'}).then(response=>{
   if(!response.ok)throw Error();
   return response.arrayBuffer();
 }).then(load).catch(manual);
