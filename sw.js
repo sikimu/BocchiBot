@@ -1,7 +1,7 @@
 // 配信ファイルを変更したらバージョンも更新する。
 const prefix = 'BocchiBot-' + self.registration.scope + '-';
-const version = prefix + '5';
-const files = ['./', './index.html', './transformer.js', './transformer.bin', './voice/voice.js?v=4',
+const version = prefix + '6';
+const files = ['./', './index.html', './transformer.js', './story.js', './transformer.bin', './voice/voice.js?v=4',
                './manifest.webmanifest', './icon.svg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(version).then(cache =>
