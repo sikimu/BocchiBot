@@ -61,7 +61,7 @@ with ZipFile(result.with_suffix('.part'), 'w', allowZip64=True) as z, (base/'sec
     report('data/omitted.json', dump(duplicates))
     report('data/books.json', dump(list(inventory.values())))
     put(z,'data/sources.json','[\n'+',\n'.join(json.dumps(i,ensure_ascii=False,separators=(',',':')) for i in manifest)+'\n]\n')
-    for name in ['train/train.py','train/transformer.py']:
+    for name in ['train/train.py','train/transformer.py','train/training_cli.py','train/cuda_train.py']:
         put(z,name,(repo/name).read_bytes())
     for name in ['prepare.cjs','common.cjs','readings.cjs','readings.csv','vowels.cjs','vowels.csv','particles.cjs','particles.csv','test-readings.cjs','package.py','counts.json','dictionary.csv','pending.csv','excluded.tsv']:
         put(z,'audit/'+name,(base/name).read_bytes())

@@ -1,0 +1,116 @@
+"""Run directly with Python. CUDA comparisons are skipped on CPU-only hosts."""
+import json
+from pathlib import Path
+import struct
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import train
+import transformer as tf
+import ndl
+import epochs
+import numpy as np
+
+try:
+    import torch
+except ImportError:
+    torch = None
+
+
+class TrainingTest(unittest.TestCase):
+    def test_epoch_coverage(self):
+        docs = ['あい', 'いうあ' * 85 + 'あい', 'うあい' * 86, 'あいう' * 200]
+        ids, bounds = ndl.encode_docs(docs, 'あいう')
+        rows, counts = epochs.chunks(ids, bounds, 3)
+        np.testing.assert_array_equal(counts, [1, 256, 256, 1, 256, 256, 87])
+        pairs = [(x, y) for row in rows for x, y in zip(row, row[1:]) if y != 3]
+        expected = []
+        for start, end in zip(bounds, bounds[1:]):
+            segment = ids[start:end]
+            expected.extend(zip(segment, segment[1:]))
+        self.assertEqual(pairs, expected)
+        order = epochs.order_for(len(rows), 2)
+        np.testing.assert_array_equal(np.sort(order), np.arange(len(rows)))
+        np.testing.assert_array_equal(order, epochs.order_for(len(rows), 2))
+
+    @unittest.skipUnless(torch is not None and torch.cuda.is_available(), 'CUDA unavailable')
+    def test_resume_and_extend(self):
+        ids, bounds = ndl.encode_docs(['あいう' * 780, 'あい'], 'あいう')
+        with tempfile.TemporaryDirectory() as tmp:
+            full, resumed = Path(tmp) / 'full', Path(tmp) / 'resumed'
+            epochs.run(ids, bounds, 'あいう', full, 2)
+            epochs.run(ids, bounds, 'あいう', resumed, 1, stop_step=2)
+            epochs.run(ids, bounds, 'あいう', resumed, 1, resume=True)
+            epochs.run(ids, bounds, 'あいう', resumed, 2, resume=True)
+            for filename in ('epoch-001.bin', 'epoch-002.bin'):
+                self.assertEqual((full / filename).read_bytes(), (resumed / filename).read_bytes())
+
+    def test_segments(self):
+        ids, bounds = ndl.encode_docs(['あい', 'う' * 258], 'あいう')
+        self.assertEqual(ids.dtype, np.uint8)
+        np.testing.assert_array_equal(bounds, [0, 2, 260])
+        docs = [ids[i:j] for i, j in zip(bounds[:-1], bounds[1:])]
+        batch = next(train.batches(docs, 3, 1))
+        self.assertEqual(batch.shape, (257, 4))
+        self.assertTrue((batch[0] == 0).any())
+        for column in batch.T:
+            if column[0] == 0:
+                np.testing.assert_array_equal(column[:2], [0, 1])
+                self.assertTrue((column[2:] == 3).all())
+            else:
+                self.assertTrue((column == 2).all())
+
+    def test_adam(self):
+        # Original update order, including repeated IDs and a short document.
+        docs = [np.array([1, 0, 1, 2], dtype=np.uint8)]
+        expected = tf.init(3, 42)
+        m, v = [list(map(np.zeros_like, expected)) for _ in range(2)]
+        for step, batch in enumerate(train.batches(docs, 3, 2), 1):
+            active = batch[1:] < 3
+            _, grads = tf.gradient(expected, batch[:-1], batch[1:][active], active)
+            for j, g in enumerate(grads):
+                m[j] = .9*m[j] + .1*g
+                v[j] = .999*v[j] + .001*g*g
+                expected[j] -= .001*(m[j]/(1-.9**step))/(np.sqrt(v[j]/(1-.999**step))+1e-8)
+        actual = tf.init(3, 42)
+        train.fit(actual, 2, .001, docs, 3)
+        for x, y in zip(expected, actual):
+            np.testing.assert_array_equal(x, y)
+
+    def test_export(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'model.bin'
+            train.train_model([np.array([0, 1, 2])], 'あいう', path, 1)
+            data = path.read_bytes()
+            self.assertEqual(data[:4], b'TRF2')
+            end = 8 + struct.unpack_from('<I', data, 4)[0]
+            self.assertEqual(json.loads(data[8:end]), dict(chars='あいう', h=tf.D, context=tf.T))
+            weights = np.frombuffer(data[end:], dtype='<f4')
+            self.assertTrue(np.isfinite(weights).all())
+            self.assertEqual(weights.size, sum(w.size for w in tf.init(3, 42)))
+
+    @unittest.skipUnless(torch is not None and torch.cuda.is_available(), 'CUDA unavailable')
+    def test_cuda(self):
+        import cuda_train
+        rng = np.random.default_rng(42)
+        params = tf.init(84, 42)
+        pos = torch.as_tensor(tf.pos, device='cuda')
+        for padded in (False, True):
+            batch = rng.integers(0, 84, size=(tf.T+1, 4), dtype=np.int64)
+            if padded:
+                batch[2:, 0] = 84
+                batch[80:, 2] = 84
+            active = batch[1:] < 84
+            loss, grads = tf.gradient(params, batch[:-1], batch[1:][active], active)
+            weights = [torch.tensor(x, device='cuda', requires_grad=True) for x in params]
+            gpu_loss = cuda_train.objective(weights, torch.as_tensor(batch, device='cuda'), pos)
+            gpu_loss.backward()
+            self.assertAlmostEqual(gpu_loss.item(), float(loss), delta=1e-5)
+            for w, g in zip(weights, grads):
+                np.testing.assert_allclose(w.grad.cpu().numpy(), g, atol=1e-6, rtol=1e-4)
+
+
+if __name__ == '__main__':
+    unittest.main()

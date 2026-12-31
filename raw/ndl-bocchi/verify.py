@@ -13,7 +13,13 @@ digest=hashlib.sha256((base/name).read_bytes()).hexdigest()
 assert digest==(base/(name+'.sha256')).read_text().split()[0]
 with zipfile.ZipFile(base/name) as z:
     assert len(z.namelist())==len(set(z.namelist()))
-    for f in ('train/train.py','train/transformer.py'):
+    # The original archive contains the earlier, standalone NumPy trainer.
+    if digest=='b29c82010d23c285b098e9f920d2e50bf44bb65dd552c8410c1ba056a354a5d1':
+        assert {'train/train.py','train/transformer.py'} <= set(z.namelist())
+        trainer_files=[]
+    else:
+        trainer_files=['train/train.py','train/transformer.py','train/training_cli.py','train/cuda_train.py']
+    for f in trainer_files:
         # Git checkouts can use LF or CRLF. Compare the trainer source as text.
         assert z.read(f).decode('utf-8').replace('\r\n','\n')==(repo/f).read_text(encoding='utf-8')
     summary=json.loads(z.read('data/summary.json'))
@@ -28,8 +34,7 @@ with zipfile.ZipFile(base/name) as z:
     for f in z.namelist():
         if not f.startswith('data/train/'): z.read(f)
     print('manifest OK',len(md),'documents',len(ends),'works',flush=True)
-    train.ROOT=zipfile.Path(z)
-    books=train.corpus()
+    books=train.corpus(zipfile.Path(z))
     print('train.corpus OK',len(books),flush=True)
     assert sum(map(len,books))==summary['chars']
     abc=''.join(sorted(set(''.join(books))))
