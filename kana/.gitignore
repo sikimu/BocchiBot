@@ -1,0 +1,6 @@
+raw/
+*.gguf
+node_modules/
+__pycache__/
+*.bin
+*.zip
