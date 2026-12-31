@@ -37,10 +37,11 @@ footer{margin-top:28px;border-top:1px solid #d4dfd7;padding-top:12px}
 <p id="phase">直近256文字までを使い、続きを語り続けます。</p>
 <output id="spoken" aria-label="読み上げ中の文章"><span id="before"></span><span id="now"></span><span id="after"></span></output>
 </div>
-<p><a href="https://github.com/fixtan/hitokoe">hitokoe</a> で声を端末内合成します。助詞の「は」など、発音が不自然なことがあります。</p>
+<p>声は mio。<a href="https://github.com/simulacra-inc/chibi-tts">chibi-tts</a> と chibi-yomi で端末内合成します。初回の音声データは約10.3 MBです。</p>
 <p>宮沢賢治『注文の多い料理店』をひらがなに直して学習した小さなAIです。ときどき言葉が崩れます。</p>
 <p id="offline"></p>
 <p id="msg" role="status">読み込み中…</p>
+<input hidden id="voiceFiles" type="file" multiple accept=".wasm,.gguf" aria-label="音声ファイル4点">
 <input hidden id="file" type="file" accept=".bin" aria-label="transformer.bin">
 <button id="bench" disabled>256文字で速度を測る</button>
 <p id="speed" role="status"></p>
@@ -72,7 +73,7 @@ $('bench').onclick=async()=>{
     $('speed').textContent='20文字の予測に約'+ms.toFixed(1)+'ミリ秒（5回の中央値、音声合成を除く）';
   }finally{
     $('bench').disabled=false;
-    $('play').disabled=!canSpeak;
+    $('play').disabled=!canSpeak||!$('voiceFiles').hidden;
   }
 };
 let model,modelBytes,predict,ids,end,ready=false;
@@ -84,6 +85,11 @@ function load(buffer){
   ready=true;$('play').disabled=!canSpeak;$('file').hidden=true;
   $('info').textContent='辞書 '+end+'文字　／　'+buffer.byteLength.toLocaleString()+' バイト　／　端末内で生成';
   $('msg').textContent='';
+  if(location.protocol==='file:'){
+    $('play').disabled=true;
+    $('voiceFiles').hidden=false;
+    $('msg').textContent='voice 内の .wasm と .gguf を計4個選んでください。';
+  }
 }
 function valid(text){
   const unknown=[...new Set([...text].filter(ch=>!ids.has(ch)))];
@@ -93,12 +99,22 @@ function valid(text){
 const AudioEngine=window.AudioContext||window.webkitAudioContext;
 const canSpeak=!!AudioEngine;
 if(!canSpeak)$('phase').textContent='この端末では音声を再生できません。';
-let audio,current=null,enginePromise;
+let audio,current=null,enginePromise,localVoice;
+$('voiceFiles').onchange=()=>{
+  localVoice=Object.fromEntries([...$('voiceFiles').files].map(f=>[f.name,f]));
+  if(['tts.wasm','tts.gguf','yomi.wasm','yomi.gguf'].some(name=>!localVoice[name])){
+    $('msg').textContent='voice 内の .wasm と .gguf を計4個選んでください。';
+    return;
+  }
+  $('voiceFiles').hidden=true;
+  $('play').disabled=!canSpeak;
+  $('msg').textContent='';
+};
 function getEngine(){
   if(!enginePromise)enginePromise=new Promise((resolve,reject)=>{
     const tag=document.createElement('script');
-    tag.src='./voice/voice.js?v=4';
-    tag.onload=()=>window.kanaWave?resolve():reject();
+    tag.src='./voice/voice.js?v=5';
+    tag.onload=()=>window.prepareVoice(localVoice).then(resolve,reject);
     tag.onerror=reject;
     document.head.appendChild(tag);
   }).catch(err=>{enginePromise=null;throw err});
@@ -189,8 +205,7 @@ function playPart(session,part){
     }else $('phase').textContent='続きを準備中…';
   };
   src.start();
-  $('phase').textContent=session.count?'読み上げ中　続き '+session.count:'入力文を読み上げ中';
-  session.count++;
+  $('phase').textContent=part.seed?'入力文を読み上げ中':'読み上げ中　続き '+(++session.count);
   refresh();
   session.request();
 }

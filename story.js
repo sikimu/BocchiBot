@@ -20,17 +20,9 @@ function readModel(buffer){
   return {chars,ids,predict,end};
 }
 
-// carry was already generated. It is already represented in the 256-character context.
-function sentence(carry,draw){
-  let text=carry;
-  while(text.length<1000&&!text.endsWith('。'))text+=draw(!text);
-  if(text.endsWith('。'))return [text,''];
-  const cut=text.lastIndexOf('、')+1||1000;
-  return [text.slice(0,cut),text.slice(cut)];
-}
 function narrator({chars,ids,predict},seed){
   const tokens=[...seed].map(ch=>ids.get(ch));
-  let carry='',first=true;
+  let carry='',input=seed;
   function draw(start){
     const scores=predict(tokens);
     let best=-Infinity,id=0;
@@ -44,33 +36,32 @@ function narrator({chars,ids,predict},seed){
     return chars[id];
   }
   return ()=>{
-    let text=seed;
-    if(!first)[text,carry]=sentence(carry,draw);
-    first=false;
-    const reading=text.replace(/ゎ/g,'わ');
-    const {wave,rate,plan}=self.kanaWave(reading);
-    if(!wave.some(x=>Math.abs(x)>.001))throw Error('silent');
-    // Match the synthesizer's mora timing to the original spelling.
-    const marks=[];
-    let i=0;
-    for(const {k,t0} of plan.moras){
-      while(i<text.length&&!reading.startsWith(k,i)&&
-        !(k==='わ'&&text[i]==='は')&&!(k==='え'&&text[i]==='へ'))i++;
-      if(i>=text.length)break;
-      marks.push([i,t0]);
-      i+=k.length;
+    if(input){
+      const part=self.voicePart(input);
+      input=input.slice(part.text.length);
+      return {...part,seed:true};
     }
-    return {text,wave,rate,marks};
+    // Already drawn carry is in tokens. Never feed it a second time.
+    while(!carry.endsWith('。')){
+      if(carry.length>=224&&carry.length%32===0&&!self.fitsVoice(carry))break;
+      carry+=draw(!carry);
+      if(carry.length>=1000)break; // fail-safe for unreadable sequences
+    }
+    const part=self.voicePart(carry);
+    carry=carry.slice(part.text.length);
+    return part;
   };
 }
 
 if(typeof document==='undefined'){
-  self.window=self;
-  importScripts('./transformer.js','./voice/voice.js?v=4');
+  importScripts('./transformer.js','./voice/voice.js?v=5');
   let next;
-  self.onmessage=({data})=>{
+  self.onmessage=async({data})=>{
     try{
-      if(data)next=narrator(readModel(data.buffer),data.seed);
+      if(data){
+        await self.prepareVoice();
+        next=narrator(readModel(data.buffer),data.seed);
+      }
       const part=next();
       self.postMessage(part,[part.wave.buffer]);
     }catch(error){self.postMessage({error:error.message})}

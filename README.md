@@ -16,7 +16,7 @@ http://127.0.0.1:8000/ を開きます。GitHub Pages では main の / (root) �
 HTTPS または localhost で「オフラインでも起動できます」と表示されたら、同じブラウザーで同じURLを再度開けます。
 初回にTransformerモデルと音声を含めて保存します。キャッシュが消えたら再取得が必要です。生成中は入力文を送信しません。
 配信ファイルを変更するときは sw.js の version を更新し、オンラインで開いて更新後に全タブを閉じて開き直してください。
-直接 index.html を開く場合はtransformer.bin を選択します。
+直接 index.html を開く場合はtransformer.bin を選択し、次に voice/ 内の .wasm と .gguf を計4個まとめて選択します。
 
 ## 同じモデルを作る
 [青空文庫 図書カード43754](https://www.aozora.gr.jp/cards/000081/card43754.html) の新字新仮名版。
@@ -43,22 +43,32 @@ transformer.bin は826,368パラメータ、3,305,750バイト。TRF2、JSON長�
 E・QKV・O・A・B・U の順に行優先のfloat32 LEを格納します。量子化なし。推論は transformer.js で実行します。
 
 ## 一人語り
-声は標準の少女（やわらか）だけを使用します。最初のひとこと（256文字以内）を読み上げ、その間に次の一文を準備します。
-生成は「。」まで続け、一文をまとめて音声にします。1,000文字までに「。」が出ない場合は最後の「、」で区切り、生成済みの残りを次の冒頭に引き継ぎます。「、」もなければ1,000文字で区切ります。
-画面には発話中の行とその前後の行を表示します。切り替えには音声合成時に得た拍ごとの開始時刻を使います。
+声は mio を使用します。最初のひとこと（256文字以内）を読み上げ、その間に次の一文を準備します。
+原則「。」まで生成します。音声モデルの上限（512トークンのうち12を予約、最大3,000フレーム＝32秒）を超える場合は、収まる範囲の最後の「、」を優先し、なければ途中で区切ります。残りは次の冒頭に引き継ぎます。読みが取れない文字列への安全策として生成を1,000文字で一旦区切ります。
+画面には発話中の行とその前後の行を表示します。切り替えには音声合成時に得た音素の長さから各行の開始時刻を推定します。読み替えなどにより字幕が前後する場合があります。
 HTTP(S)では Web Worker で次の一文だけを先に準備します。直接ファイルを開いた場合はメインスレッドで処理するため、長文の処理中に表示や停止が遅れることがあります。
 直近256文字を読み上げの区切りをまたいで引き継ぎ、古い文字から捨てます。停止すると履歴を破棄します。
 「256文字で速度を測る」は256文字の入力で次の20文字を予測する所要時間を表示します。準備運転後5回の中央値で、音声合成と初期化を含みません。
 停止、Esc、ページ離脱で終了します。文字の選択は確率的です。
 
-[hitokoe](https://github.com/fixtan/hitokoe/tree/069115098eede253795b7ba4fc8d2e418cacc6ba) のフォルマント合成を使用。
-MITライセンスは [voice/LICENSE](voice/LICENSE) に収録。録音や外部音声サービスは不要です。
-開始時に voice/voice.js を読み、Web Audioで波形を再生します。
-漢字の読み辞書は同梱しません。助詞の「は」などは発音が不自然になることがあります。
+## 音声
 
-再ビルドするには voice ディレクトリで以下を実行します。通常の利用には不要です。
+[Simulacra](https://github.com/simulacra-inc) の chibi-runtime 0.6.0、chibi-tts と chibi-yomi を使用。コードと重みは [Apache-2.0](voice/LICENSE) です。
+公式のブラウザ用 int4 モデルをそのまま配信します。文章生成用の Transformer は float32 のままです。
+音声2種類は同じファイルに含まれ、アプリは mio のみを指定します。かな専用のため英単語辞書は不要です。WebAssembly SIMD 対応ブラウザで動作します。
+音声関連の初回取得は約10.32 MBです。音声モデルも同じサイトから取得してキャッシュし、文章を外部に送信しません。
+
+### 音声ファイルの再構築
+
+リポジトリのルートで以下を実行します。通常の利用には不要です。JSは配布元のコードをアダプターと一緒にバンドルして圧縮し、WASMは公式の標準SIMD版を使用します。
+
 ```sh
-curl -fLO https://raw.githubusercontent.com/fixtan/hitokoe/069115098eede253795b7ba4fc8d2e418cacc6ba/hitokoe.js
-sed '/^export const PEOPLE = {/,/^};/d; /^export const person =/c\export const person = () => ({ ...BASE });' hitokoe.js > single.js
-npx --yes esbuild@0.25.12 main.js --charset=utf8 --bundle --minify --outfile=voice.js --banner:js='/*! hitokoe MIT (c) 2026 Lain (fixtan), see LICENSE */'
+npm install --no-save --package-lock=false chibi-runtime@0.6.0 esbuild@0.25.12
+cd voice
+../node_modules/.bin/esbuild main.js --bundle --format=iife --minify --target=es2020 --define:import.meta.url=undefined --banner:js='/*! chibi-runtime 0.6.0 | Apache-2.0 | bundled and minified for BocchiBot, see LICENSE */' --outfile=voice.js
+for n in yomi tts; do
+  cp ../node_modules/chibi-runtime/dist/$n/web/simd/chibi_${n}_bg.wasm "$n.wasm"
+done
+curl -fsSL https://huggingface.co/simulacra-inc/chibi-tts/resolve/f1d97065f3bd87586e2af41aef24e9acc8569c95/chibi-runtime/chibi-tts-int4.gguf -o tts.gguf
+curl -fsSL https://huggingface.co/simulacra-inc/chibi-yomi/resolve/d76d99c3c193db5bdd3086cb1723e80fb70749fd/chibi-runtime/chibi-yomi-int4.gguf -o yomi.gguf
 ```

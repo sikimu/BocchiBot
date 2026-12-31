@@ -1,2 +1,104 @@
-import {speak} from './single.js';
-window.kanaWave=text=>speak(text);
+// Browser adapter for chibi-runtime 0.6.0 (Apache-2.0, see LICENSE).
+import { Speaker } from 'chibi-runtime/tts';
+import { place } from '../node_modules/chibi-runtime/js/load.mjs';
+import * as tts from '../node_modules/chibi-runtime/dist/tts/web/simd/chibi_tts.js';
+import * as yomi from '../node_modules/chibi-runtime/dist/yomi/web/simd/chibi_yomi.js';
+
+let engine;
+self.prepareVoice=async files=>{
+  if(engine)return;
+  async function bytes(name){
+    if(files)return new Uint8Array(await files[name].arrayBuffer());
+    const response=await fetch('./voice/'+name);
+    if(!response.ok)throw Error(name);
+    return new Uint8Array(await response.arrayBuffer());
+  }
+  async function start(module,name){
+    await module.default({module_or_path:await bytes(name+'.wasm')});
+    place(module,await bytes(name+'.gguf'));
+  }
+  await Promise.all([start(tts,'tts'),start(yomi,'yomi')]);
+  engine=new Speaker(tts.Synthesizer.from_reserved(),yomi.Reader.from_reserved());
+  if(!engine.voices.includes('mio'))throw Error('mio');
+};
+
+function synthesize(text){
+  if(!/[ぁ-ゖ]/.test(text))throw Error('silent');
+  let offset=0,elapsed=0;
+  const marks=[];
+  const {audio:wave,sampleRate:rate}=engine.speak(text,{
+    voice:'mio',
+    durations({sentence,symbols,frames}){
+      // Time each mora from its first phone, including the pauses before it.
+      const starts=[];
+      let start=null;
+      for(let i=0;i<symbols.length;i++){
+        const s=symbols[i];
+        if(!['<bos>','<eos>','<sp>','_','?','!'].includes(s)){
+          start??=elapsed;
+          if(/^(?:[aeiouAEIOU]|N|cl)$/.test(s)){
+            starts.push(start);
+            start=null;
+          }
+        }
+        elapsed+=frames[i]*engine.frameMs/1000;
+      }
+      const kana=[...sentence.matchAll(/[ぁ-ゖー][ゃゅょぁぃぅぇぉ]?/gu)];
+      // Yomi can normalize a spelling, so match positions within each utterance.
+      for(let i=0;i<kana.length&&starts.length;i++){
+        marks.push([offset+kana[i].index,starts[Math.floor(i*starts.length/kana.length)]]);
+      }
+      offset+=sentence.length;
+      return frames;
+    }
+  });
+  return {wave,rate,marks};
+};
+
+// The pinned GGUF allows 512 tokens (runtime reserves 12) and 3000 frames.
+// Inspect the unsplit phoneme stream. Cache the most recent reading across
+// generation and playback checks. Avoid the runtime's recursive auto-split.
+let checked='',size=0;
+function tokenCount(text){
+  if(text===checked)return size;
+  const s=text.replace(/ゎ/g,'わ');
+  let layer=engine.reader.read_layer1(/[。、]$/.test(s)?s:s+'。');
+  if(typeof layer==='string')layer=JSON.parse(layer);
+  checked=text;
+  size=layer.too_long?Infinity:layer.symbols.length;
+  return size;
+}
+self.fitsVoice=text=>tokenCount(text)<=engine.maxTokens-12;
+self.voicePart=text=>{
+  let end=text.length;
+  while(end>0){
+    // In this kana-only input each character gives at most a few symbols.
+    // For longer inputs, estimate a fitting prefix, then verify before speaking.
+    if(end>=128){
+      const count=tokenCount(text.slice(0,end));
+      if(count>engine.maxTokens-12){
+        end=Number.isFinite(count)?Math.floor(end*(engine.maxTokens-12)/count):Math.floor(end/2);
+        const comma=text.lastIndexOf('、',end-1);
+        if(comma>0)end=comma+1;
+        continue;
+      }
+    }
+    if(end<text.length){
+      const comma=text.lastIndexOf('、',end-1);
+      if(comma>0)end=comma+1;
+      while(end>1&&/[ゃゅょっーゎ。、]/.test(text[end]))end--;
+    }
+    const part=text.slice(0,end);
+    try{
+      const result=synthesize(part.replace(/ゎ/g,'わ'));
+      if(!result.wave.some(x=>Math.abs(x)>.001))throw Error('silent');
+      return {...result,text:part};
+    }catch(e){
+      if(end<=1||!/max_frames|too long|split the text/i.test(e.message))throw e;
+      // Duration is predicted from the actual reading, not character count.
+      const comma=text.lastIndexOf('、',end-2);
+      end=comma>0?comma+1:Math.floor(end*.85);
+    }
+  }
+  throw Error('silent');
+};

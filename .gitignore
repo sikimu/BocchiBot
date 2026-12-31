@@ -4,5 +4,4 @@ __pycache__/
 /data/*
 !/data/.gitkeep
 
-/voice/hitokoe.js
-/voice/single.js
+node_modules/
