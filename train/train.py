@@ -3,7 +3,7 @@ import os
 os.environ["OPENBLAS_NUM_THREADS"]="1"
 from pathlib import Path
 from time import perf_counter
-import json, struct, unicodedata
+import re, json, struct, unicodedata
 import numpy as np
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -13,6 +13,8 @@ def read(name):
 book=read('book.txt')
 if not book.strip():
     raise SystemExit('data/book.txt に学習する本文を追加してください。')
+if not re.fullmatch('[ぁ-ゖー。、]+',book):
+    raise SystemExit('本文はひらがなと「ー。、」だけにしてください。')
 ABC=''.join(sorted(set(book)))
 ids={c:i for i,c in enumerate(ABC)}
 EOS,TEXT=len(ABC),len(ABC)+3  # RNN2 の予約領域を維持
