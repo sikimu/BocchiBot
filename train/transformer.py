@@ -28,8 +28,7 @@ def outer(x,y):
 
 def gradient(params,x,targets,active,evaluate=False):
     E,QKV,O,A,B,U=params
-    # Input comes from the RNN batcher. Map TEXT and padding to the start row.
-    tokens=np.minimum(x.T,len(E)-1)
+    tokens=x.T
     h=E[tokens]+pos[:len(x)]
     a,da=norm(h)
     q,k,v=np.split(a@QKV,3,axis=-1)
