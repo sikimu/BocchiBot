@@ -29,7 +29,7 @@ output{display:block;min-height:110px;font-size:20px;overflow-wrap:anywhere}
 footer{margin-top:28px;border-top:1px solid #d4dfd7;padding-top:12px}
 </style>
 <main>
-<h1>ボッチボット <small>v10</small></h1>
+<h1>ボッチボット <small>v10.1</small></h1>
 <p>ひとりで、ずっと、しゃべってる。</p>
 <div class="card">
 <label for="seed">最初のひとこと（ひらがな・ー。、）</label>
@@ -114,7 +114,7 @@ $('voiceFiles').onchange=()=>{
 function getEngine(){
   if(!enginePromise)enginePromise=new Promise((resolve,reject)=>{
     const tag=document.createElement('script');
-    tag.src='./voice/voice.js?v=10';
+    tag.src='./voice/voice.js?v=10.1';
     tag.onload=()=>window.prepareVoice(localVoice).then(resolve,reject);
     tag.onerror=reject;
     document.head.appendChild(tag);

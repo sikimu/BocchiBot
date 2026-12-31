@@ -10,7 +10,7 @@ self.prepareVoice=async files=>{
   if(engine)return;
   async function bytes(name){
     if(files)return new Uint8Array(await files[name].arrayBuffer());
-    const response=await fetch('./voice/'+name);
+    const response=await fetch('./voice/'+name+(['dictionary.lyx','lexibit-yomi-standard.lbq'].includes(name)?'?v=10.1':''));
     if(!response.ok)throw Error(name);
     return new Uint8Array(await response.arrayBuffer());
   }

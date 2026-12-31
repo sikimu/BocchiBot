@@ -54,7 +54,7 @@ function narrator({chars,ids,predict},seed){
 }
 
 if(typeof document==='undefined'){
-  importScripts('./transformer.js','./voice/voice.js?v=10');
+  importScripts('./transformer.js','./voice/voice.js?v=10.1');
   let next;
   self.onmessage=async({data})=>{
     try{
