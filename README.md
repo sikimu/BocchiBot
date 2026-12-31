@@ -4,7 +4,7 @@
 
 [sikimuAI](https://github.com/sikimu/sikimuAI/tree/f95a606f230de99df52d7a26c1d472af86cb1488) から独立した一人語り専用の文字生成AIです。
 「ふたりのわかいしんし」のまま「読み上げ開始」を押すと始まります。学習したひらがなと「ー。、」の範囲で書き換えられます。
-宮沢賢治『注文の多い料理店』一作だけで学習したため、話の筋や文法はよく崩れます。
+宮沢賢治、新美南吉、小川未明、楠山正雄、夢野久作の30作品で学習しました。話の筋や文法が崩れることがあります。
 
 ## 試す
 
@@ -19,27 +19,36 @@ HTTPS または localhost で「オフラインでも起動できます」と表
 直接 index.html を開く場合はtransformer.bin を選択し、次に voice/ 内の .wasm と .gguf を計4個まとめて選択します。
 
 ## 同じモデルを作る
-[青空文庫 図書カード43754](https://www.aozora.gr.jp/cards/000081/card43754.html) の新字新仮名版。
-底本は新潮文庫『注文の多い料理店』、入力は土屋隆、校正はnoriko saito。
-train/prepare.py で書誌情報を除き、ルビを優先し、残りを作品用の読み指定とpykakasiでひらがなに変換します。英語の看板もかなで読み、かぎ括弧や空白、改行、三点リーダーを除きます。誤読が残る可能性があります。
-本文5,896文字、辞書77文字。公開版は全文で学習しています。
 
-空の data/ で下記の手順を実行してください。本文と重みは上書きされます。
+[作品一覧と変換履歴](data/README.md) ／ [出典とハッシュ](data/sources.json)
+
+リポジトリに変換済み本文を収録しています。再学習には青空文庫への接続も、かな変換用ライブラリも不要です。
+Python 3.12でリポジトリのルートから以下を実行します。transformer.bin を上書きします。
+
 ```sh
-python -m pip install numpy==2.3.5 beautifulsoup4==4.15.0 pykakasi==2.3.0
-python train/prepare.py
+python -m pip install numpy==2.3.5
 python train/train.py
 ```
 
-Python 3.12、NumPy、seed 42。本文からNFC文字辞書を作り、Transformerで次の文字を予測します。
-入力256文字と1文字ずらした正解を組にして、最大4組ずつAdamで140回更新します。学習率は0.001です。
-自前の本文ならひらがなと「ー。、」だけを使い、改行を入れずに data/book.txt（UTF-8）を用意し python train/train.py を実行します。data/ はGitの追跡対象外です。
+- data/train/ は30作品、102,304文字。ここから辞書81文字を作ります。
+- sources.json 記載順に読み、作品ごとの SHA-256、文字数、重複を確認します。自分の手元で本文を編集する場合は対応する chars と kana_sha256 も更新してください。
+- seed 42、学習率0.001、Adamで1,000回更新。各回、同じ作品内に収まる256文字の入力と1文字ずらした正解を4組抽出します。開始位置は全文中の有効な候補から均等に選びます。環境によって浮動小数点演算の結果は変わります。
+
+### 青空文庫から本文を再作成する場合のみ
+
+```sh
+python -m pip install beautifulsoup4==4.15.0 pykakasi==2.3.0
+python train/prepare.py
+```
+
+元のXHTMLは raw/ にキャッシュします。配信元の内容が変わっていれば、変更された作品の上書き前に停止します。
+学習用の本文はブラウザーの生成処理やオフライン保存では取得しません。
 
 ## Transformer
 
 Transformer は1層、1ヘッド、幅256、FFN幅1024、固定の正弦波位置情報、RMSNorm、因果マスクを使います。
 開始記号を使わず、直近256文字までを予測に使います。位置と文字の射影を別々に事前計算して再利用します。
-transformer.bin は826,368パラメータ、3,305,750バイト。TRF2、JSON長（uint32 LE）、辞書・幅・文脈長のJSON、
+transformer.bin は828,416パラメータ、3,313,954バイト。TRF2、JSON長（uint32 LE）、辞書・幅・文脈長のJSON、
 E・QKV・O・A・B・U の順に行優先のfloat32 LEを格納します。量子化なし。推論は transformer.js で実行します。
 
 ## 一人語り

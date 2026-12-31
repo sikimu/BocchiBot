@@ -3,50 +3,55 @@ import os
 os.environ["OPENBLAS_NUM_THREADS"]="1"
 from pathlib import Path
 from time import perf_counter
-import re, json, struct, unicodedata
+import re, json, struct
 import numpy as np
 import transformer as tf
 
 ROOT=Path(__file__).resolve().parents[1]
-def read(name):
-    path=ROOT/'data'/name
-    return unicodedata.normalize('NFC',path.read_text(encoding='utf8')).rstrip('\n') if path.exists() else ''
-book=read('book.txt')
-if len(book.strip())<2:
-    raise SystemExit('data/book.txt に学習する本文を追加してください。')
-if not re.fullmatch('[ぁ-ゖー。、]+',book):
-    raise SystemExit('本文はひらがなと「ー。、」だけにしてください。')
-ABC=''.join(sorted(set(book)))
-ids={c:i for i,c in enumerate(ABC)}
-EOS=TEXT=len(ABC)
-SEED=42
-def encode(s):
-    return [ids.get(c,TEXT) for c in s]
+import hashlib
 
-def chunks(s):
-    # 256 real inputs and the next 256 targets, shifted by one character.
-    n=(max(0,len(s)-1)+tf.T-1)//tf.T
-    x=np.full((tf.T+1,n),EOS)
-    for i in range(n):
-        seq=encode(s[i*tf.T:(i+1)*tf.T+1])
-        x[:len(seq),i]=seq
-    active=x[1:]<EOS
-    return x[:-1],x[1:][active],active
+def corpus():
+    data=ROOT/'data'
+    result=[]
+    seen=set()
+    for item in json.loads((data/'sources.json').read_text(encoding='utf8')):
+        path=data/'train'/f"{item['id']}.txt"
+        raw=path.read_bytes()
+        digest=hashlib.sha256(raw).hexdigest()
+        if digest!=item['kana_sha256'] or digest in seen:
+            raise ValueError(f'Changed or duplicate text: {path}')
+        seen.add(digest)
+        text=raw.decode('utf8')
+        if not re.fullmatch('[ぁ-ゖー。、]{2,}',text) or len(text)!=item['chars']:
+            raise ValueError(path)
+        result.append(text)
+    return result
+
+books=corpus()
+ABC=''.join(sorted(set(''.join(books))))
+SEED=42
+STEPS=1000
+
+def encode(text,alphabet):
+    ids={c:i for i,c in enumerate(alphabet)}
+    return np.array([ids.get(c,len(ids)) for c in text])
 
 def fit(p,steps,lr):
+    # Each possible 256-character input window has equal sampling probability.
+    docs=[encode(text,ABC) for text in books]
+    offsets=np.cumsum([0]+[max(1,len(doc)-tf.T) for doc in docs])
     rng=np.random.default_rng(SEED)
     m,v=[list(map(np.zeros_like,p)) for _ in range(2)]
     for step in range(1,steps+1):
-        start=int(rng.integers(min(len(book)-1,tf.T)))
-        x,y,mask=chunks(book[start:])
-        cols=rng.choice(x.shape[1],min(4,x.shape[1]),replace=False)
-        X=x[:,cols]
-        M=mask[:,cols]
-        full=np.full_like(x,EOS)
-        full[mask]=y
-        targets=full[:,cols]
-        loss,grads=tf.gradient(p,X,targets[M],M)
-        if step==1 or step%20==0:
+        batch=np.full((tf.T+1,4),len(ABC))
+        for col,start in enumerate(rng.integers(offsets[-1],size=4)):
+            i=np.searchsorted(offsets,start,side='right')-1
+            j=start-offsets[i]
+            chunk=docs[i][j:j+tf.T+1]
+            batch[:len(chunk),col]=chunk
+        mask=batch[1:]<len(ABC)
+        loss,grads=tf.gradient(p,batch[:-1],batch[1:][mask],mask)
+        if step==1 or step%100==0:
             print(step,loss,flush=True)
         for j,g in enumerate(grads):
             m[j]=.9*m[j]+.1*g
@@ -55,12 +60,8 @@ def fit(p,steps,lr):
 
 if __name__=='__main__':
     start=perf_counter()
-    p=tf.init(EOS,SEED)
-    fit(p,140,.001)
-    x,y,mask=chunks(read('holdout.txt'))
-    if len(y):
-        loss,z=tf.gradient(p,x,y,mask,evaluate=True)
-        print('holdout',len(y),'correct',sum(z.argmax(1)==y),'loss',loss)
+    p=tf.init(len(ABC),SEED)
+    fit(p,STEPS,.001)
     flat=np.concatenate([a.ravel() for a in p]).astype('<f4')
     assert np.isfinite(flat).all()
     header=json.dumps(dict(chars=ABC,h=tf.D,context=tf.T),ensure_ascii=False).encode()

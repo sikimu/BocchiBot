@@ -1,7 +1,5 @@
 __pycache__/
 *.pyc
 .venv/
-/data/*
-!/data/.gitkeep
-
+/raw/
 node_modules/

@@ -27,7 +27,7 @@ def softmax(z):
 def outer(x,y):
     return x.reshape(-1,x.shape[-1]).T @ y.reshape(-1,y.shape[-1])
 
-def gradient(params,x,targets,active,evaluate=False):
+def gradient(params,x,targets,active):
     E,QKV,O,A,B,U=params
     tokens=x.T
     h=E[tokens]+pos[:len(x)]
@@ -47,8 +47,6 @@ def gradient(params,x,targets,active,evaluate=False):
     p=softmax(logits)
     rows=np.arange(len(targets))
     loss=-np.log(p[rows,targets]).mean()
-    if evaluate:
-        return loss,logits
 
     p[rows,targets]-=1
     p/=len(targets)
