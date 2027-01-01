@@ -1,7 +1,7 @@
 // Run the page's player with a deterministic audio clock and delayed worker.
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
-const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+const html=fs.readFileSync(path.join(__dirname,'..','v14.html'),'utf8');
 const ui=Object.fromEntries([...html.matchAll(/ id="(\w+)"/g)].map(([,id])=>[id,{clientWidth:300}]));
 let worker,audio,src,tick,copied;
 const popups=[];
@@ -33,6 +33,7 @@ const context={
   }
 };
 context.window=context;
+vm.runInNewContext(fs.readFileSync(path.join(__dirname,'..','sharing.js'),'utf8'),context);
 vm.runInNewContext(html.match(/<script>([\s\S]+?)<\/script>/)[1],context);
 
 async function test(){

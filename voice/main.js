@@ -32,13 +32,22 @@ self.prepareVoice=async files=>{
   if(!engine.voices.includes('mio'))throw Error('mio');
 };
 
-function synthesize(text){
+// Guide only the reader. The speaker keeps the kana sentence for splitting,
+// duration callbacks and mark offsets. Never mutate another call's reader.
+function guided(sentence,guide){
+  return guide?.(sentence)??sentence;
+}
+function synthesize(text,timing,guide){
   if(!/[ぁ-ゖ]/.test(text))throw Error('silent');
   let offset=0,elapsed=0;
   const marks=[];
-  const {audio:wave,sampleRate:rate}=engine.speak(text,{
+  const speaker=guide?new Speaker(engine.synthesizer,{
+    read_layer1:s=>engine.reader.read_layer1(guided(s,guide))
+  }):engine;
+  const {audio:wave,sampleRate:rate}=speaker.speak(text,{
     voice:'mio',
     durations({sentence,symbols,frames}){
+      if(timing)frames=timing(sentence,symbols,frames,engine.frameMs);
       // Time each mora from its first phone, including the pauses before it.
       const starts=[];
       let start=null;
@@ -69,23 +78,24 @@ function synthesize(text){
 // Inspect the unsplit phoneme stream. Cache the most recent reading across
 // generation and playback checks. Avoid the runtime's recursive auto-split.
 let checked='',size=0;
-function tokenCount(text){
-  if(text===checked)return size;
+function tokenCount(text,guide){
   const s=text.replace(/ゎ/g,'わ');
-  let layer=engine.reader.read_layer1(/[。、]$/.test(s)?s:s+'。');
+  const input=guided(/[。、]$/.test(s)?s:s+'。',guide);
+  if(input===checked)return size;
+  let layer=engine.reader.read_layer1(input);
   if(typeof layer==='string')layer=JSON.parse(layer);
-  checked=text;
+  checked=input;
   size=layer.too_long?Infinity:layer.symbols.length;
   return size;
 }
-self.fitsVoice=text=>tokenCount(text)<=engine.maxTokens-12;
-self.voicePart=text=>{
+self.fitsVoice=(text,guide)=>tokenCount(text,guide)<=engine.maxTokens-12;
+self.voicePart=(text,timing,guide)=>{
   let end=text.length;
   while(end>0){
     // In this kana-only input each character gives at most a few symbols.
     // For longer inputs, estimate a fitting prefix, then verify before speaking.
     if(end>=128){
-      const count=tokenCount(text.slice(0,end));
+      const count=tokenCount(text.slice(0,end),guide);
       if(count>engine.maxTokens-12){
         end=Number.isFinite(count)?Math.floor(end*(engine.maxTokens-12)/count):Math.floor(end/2);
         const comma=text.lastIndexOf('、',end-1);
@@ -100,7 +110,7 @@ self.voicePart=text=>{
     }
     const part=text.slice(0,end);
     try{
-      const result=synthesize(part.replace(/ゎ/g,'わ'));
+      const result=synthesize(part.replace(/ゎ/g,'わ'),timing,guide);
       if(!result.wave.some(x=>Math.abs(x)>.001))throw Error('silent');
       return {...result,text:part};
     }catch(e){

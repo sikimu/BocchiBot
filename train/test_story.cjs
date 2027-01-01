@@ -96,7 +96,7 @@ async function smoke(){
   const model=readModel(buffer);
   const guide=readBunsetsu(self.kanaPhrases);
   checkTopics(guide,model);
-  const html=fs.readFileSync('index.html','utf8');
+  const html=fs.readFileSync('v14.html','utf8');
   const openings=vm.runInNewContext(html.match(/const openings=(\[[\s\S]*?\]);/)[1]);
   for(const text of openings){
     assert.ok(text.length<=256&&[...text].every(c=>model.ids.has(c)),text);

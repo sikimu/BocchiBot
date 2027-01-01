@@ -1,12 +1,12 @@
 {
-  "name": "ボッチボット",
-  "short_name": "BocchiBot",
+  "name": "木もれびの朗読室",
+  "short_name": "木もれびの朗読室",
   "lang": "ja",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "theme_color": "#17634f",
-  "background_color": "#f4f6f2",
+  "theme_color": "#fffcf3",
+  "background_color": "#fffcf3",
   "icons": [
     {
       "src": "./icon.svg",

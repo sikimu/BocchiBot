@@ -1,63 +1,259 @@
 <!doctype html>
 <html lang="ja">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ボッチボット</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg">
-<meta name="theme-color" content="#17634f">
+<meta name="theme-color" content="#fffcf3">
+<title>木もれびの朗読室 | BocchiBot</title>
 <style>
+:root{--ink:#223f37;--accent:#215c4e;--paper:#fffcf3;--muted:#657067;--rule:#dedccc;--book:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif;--edge:clamp(24px,4.6vw,92px)}
 *{box-sizing:border-box}
-body{margin:0;background:#f4f6f2;color:#193e36;font:16px/1.65 system-ui,sans-serif}
-main{max-width:640px;margin:8vh auto;padding:0 18px}
-h1{font-size:1.55rem;letter-spacing:.06em;margin:0 0 24px}
-h1 small{font-size:.85rem;font-weight:500;letter-spacing:0;color:#536d65;white-space:nowrap}
-button,input,textarea{font:inherit;color:inherit;min-width:0}
-button{border:none;border-radius:10px;padding:10px 16px;background:#e2ebe5;cursor:pointer;font-weight:550}
-#seed{width:100%;padding:10px;border:1px solid #cadad1;border-radius:10px}
-#spoken{display:grid;grid-template-rows:repeat(3,2em);text-align:center;line-height:2}
-#spoken span{white-space:nowrap;color:#6b807a}
-#spoken #now{color:#105542;font-weight:700;background:#ecf6ef;border-radius:8px}
-.primary{color:white;background:#17634f}
-button:disabled{opacity:.45;cursor:default}
-.card{background:white;border:1px solid #d4dfd7;border-radius:18px;padding:18px}
-.card:focus-within{border-color:#398974}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.row button{flex:1;padding:10px 6px}
-details{font-size:14px;color:#536d65}
-summary{cursor:pointer;padding:6px 0}
-#historyPanel{border-top:1px solid #e2ebe5;padding-top:8px;margin-top:12px}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.7 "Yu Gothic UI","Hiragino Kaku Gothic ProN",sans-serif}
+h1,h2,p{margin:0}
+svg{display:block;flex:none}
+button,select,summary,input[type=checkbox],#kanaLabel{cursor:pointer}
+input,select,button{min-width:0;border:0;background:none;font:inherit;color:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;gap:.52em;font-weight:650;border-radius:99px;white-space:nowrap;transition:background .2s,box-shadow .2s,transform .2s}
+button:enabled:hover{background:#425d4910}
+button:enabled:active{transform:scale(.975)}
+:focus-visible{outline:3px solid #c47c21;outline-offset:3px}
+:disabled{opacity:.58;cursor:default}
+.room{display:grid;grid-template-rows:auto 1fr auto;height:100vh;height:100dvh;min-height:545px;max-width:2048px;margin:auto}
+header,nav,h1,.dock,.actions,.byline,.bars,.dialogHead,.controls,.draw-labels,.draw-labels label,#kanaLabel,#deliveryLabel{display:flex;align-items:center}
+header{justify-content:space-between;gap:1em;height:clamp(68px,8.5vh,92px);padding:0 var(--edge);z-index:1;box-shadow:0 1px 0 #493f2721}
+h1{gap:.5em;font:bold clamp(21px,1.8vw,30px)/1.25 var(--book);letter-spacing:.1em}
+h1 svg{width:1.78em}
+nav{gap:.45rem}
+nav button{font-size:15px;padding:.5em 1em;min-height:42px;letter-spacing:.05em}
+nav button+button{border:1px solid #cfcebc}
+nav svg,#deliveryLabel svg{stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;fill:none;width:1.35em;height:1.35em}
+#stage{position:relative;isolation:isolate;overflow:hidden;container-type:size;background:#fae6c2}
+#art{width:max(100cqw,177.69cqh);aspect-ratio:1672/941;position:absolute;left:78%;top:37%;transform:translate(-78%,-37%);pointer-events:none;user-select:none}
+#reader{display:block;width:100%;height:100%}
+@container (min-aspect-ratio:23/10){
+  #art{width:230cqh;left:auto;right:0;transform:translateY(-37%);mask-image:linear-gradient(to right,transparent,#000 22%)}
+}
+#lips{position:absolute;left:calc(1256 / 1672 * 100%);top:calc(304 / 941 * 100%);width:calc(80 / 1672 * 100%);height:calc(64 / 941 * 100%);pointer-events:none}
+#leaf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#turnPreview{position:absolute;left:48%;top:66%;width:36%;height:13%;min-height:32px;padding:0;pointer-events:auto;background:transparent;transform:none;border-radius:10px}
+#turnPreview:disabled{pointer-events:none}
+@media(prefers-reduced-motion:reduce){#turnPreview{display:none}}
+.bubble{--page:#fffdf5;position:absolute;top:44%;left:6%;transform:translateY(-50%);width:42%;padding:clamp(24px,2.4vw,48px) clamp(28px,3.05vw,62px) clamp(25px,2.6vw,52px);background:var(--page);border-radius:clamp(28px,3vw,48px);filter:drop-shadow(0 8px 16px #55330924) drop-shadow(0 1px 2px #4a351623)}
+.tail{position:absolute;fill:var(--page);width:12%;height:clamp(34px,3.25vw,62px);left:calc(100% - 2px);top:36%}
+.byline{gap:1rem;margin-bottom:clamp(10px,1.1vw,22px);color:var(--accent);font-weight:bold;font-size:clamp(15px,1.18vw,21px)}
+.rule{flex:1;height:1px;background:linear-gradient(90deg,#dacfad,#ebe4cf);position:relative}
+.rule::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;transform:rotate(45deg);background:#cfab65}
+#phase{font:500 .79em/1.5 "Yu Gothic UI",sans-serif;letter-spacing:.02em;color:var(--muted)}
+#phase:empty{display:none}
+.bars{height:1.15em;gap:3px}
+.bars i{width:3px;height:40%;background:var(--accent);border-radius:2px}
+.bars i:nth-child(even){height:78%;animation-delay:-.26s}
+.bars i:nth-child(3){height:100%;animation-delay:-.48s}
+.bars i:nth-child(4){animation-delay:-.35s}
+.talking .bars i{animation-name:say;animation-duration:.6s;animation-iteration-count:infinite;animation-direction:alternate}
+@keyframes say{from{transform:scaleY(.42)}to{transform:scaleY(1.17)}}
+#welcome{text-wrap:balance}
+#welcome,#now{display:block;line-break:strict;overflow-wrap:anywhere;font:bold clamp(21px,1.75vw,34px)/1.92 var(--book);letter-spacing:.055em;color:#373b32}
+#now{font-size:clamp(18px,min(1.72vw,3.56cqh),31px);max-height:59cqh;overflow:auto;scrollbar-width:thin;scrollbar-color:#b5bda5 transparent;overscroll-behavior:contain}
+#now.compact{font-size:clamp(16px,min(1.43vw,2.76cqh),26px);line-height:1.8}
+.speaking{color:#155e49;text-decoration:underline .11em #d9b45d;text-underline-offset:.28em;text-decoration-skip-ink:none}
+footer{background:var(--paper);border-top:1px solid #60533425}
+.dock{position:relative;display:grid;grid-template-columns:1fr auto 1fr;gap:1rem;height:clamp(90px,12vh,126px);max-width:1240px;margin:auto;padding:0 var(--edge)}
+.voice-credit{position:absolute;right:var(--edge);bottom:8%;font-size:.75rem;line-height:1.35;color:var(--muted);letter-spacing:.04em}
+#deliveryLabel{position:relative;justify-self:start;font-weight:600}
+#deliveryLabel select{appearance:none;border-radius:99px;border:1px solid #c8ccbc;background:#fffef9;padding:0 2.45em 0 2.9em;height:48px}
+#deliveryLabel svg{position:absolute;pointer-events:none;left:1em;color:var(--accent);width:1.18em}
+#deliveryLabel svg:last-child{left:auto;right:1em;width:1em}
+.actions{grid-column:2;justify-content:center;gap:10px}
+.actions button{height:clamp(54px,6.9vh,68px);font-size:clamp(16px,1.18vw,20px);letter-spacing:.1em}
+.actions svg{fill:currentColor;width:1.22em;height:1.22em}
+#play,#pause{background:var(--accent);color:#fffef4;box-shadow:0 5px 12px #14382a21;padding-inline:1.8em}
+#play{min-width:clamp(224px,18vw,280px)}
+#play:enabled:hover,#pause:enabled:hover{background:#154a3c;box-shadow:0 6px 16px #14382a38}
+#stop{padding-inline:1.2em;border:1px solid #bec6b5}
+#kanaLabel{gap:.65em;justify-self:end;font-size:15px;font-weight:600;white-space:nowrap}
+#kanaOnly{margin:0;width:40px;height:24px;background:#ced2c6;appearance:none;border-radius:20px;position:relative;transition:background .2s}
+#kanaOnly:checked{background:var(--accent)}
+#kanaOnly::after{content:"";background:#fff;box-shadow:0 1px 3px #354c3f38;border-radius:50%;width:18px;height:18px;top:3px;left:3px;position:absolute;transition:transform .2s}
+#kanaOnly:checked::after{transform:translateX(16px)}
+dialog{width:min(31rem,94vw);background:var(--paper);color:var(--ink);max-height:86dvh;overscroll-behavior:contain;border:none;border-radius:24px;padding:0 clamp(20px,3vw,32px) 28px;box-shadow:0 16px 70px #1f322c38}
+dialog::backdrop{background:#17272060;backdrop-filter:blur(4px)}
+.dialogHead{position:sticky;top:0;justify-content:space-between;background:var(--paper);padding:1.25rem 0 .9rem;z-index:1}
+h2{font:700 1.4rem/1.5 var(--book);letter-spacing:.08em}
+.dialogHead button{font:400 1.6rem/1 sans-serif;width:40px;height:40px}
+dialog p,details{font-size:.875rem;color:var(--muted)}
+.setup{display:grid;gap:1em;margin:1.1em 0 1em}
+.setup label{font-size:.92rem;font-weight:bold}
+.setup input:not([type=checkbox]),.setup select,.controls button{display:block;width:100%;border-radius:10px;border:1px solid #bdc7b8;padding:.6em .8em;font-weight:500;font-size:1rem;background:white;height:48px}
+.setup select,.setup input#seed{margin-top:.25em}
+.draw-labels{justify-content:space-between;margin-bottom:.35em}
+.controls{gap:.65em}
+.controls button{width:auto;flex:none;background:#edf1e7}
+#shuffle{accent-color:var(--accent);width:17px;height:17px;margin-right:.5em}
+#inputHint{font-size:.78rem;margin-top:-.9em}
+#source{margin-top:1.2rem;color:var(--muted)}
+#journal{width:min(38rem,94vw);overflow-wrap:anywhere}
 #history,#excerpt{display:block;width:100%;resize:vertical;border:1px solid #cadad1;border-radius:8px;padding:8px;color:#193e36;margin:4px 0 8px;font-size:16px}
-#historyPanel button{padding:7px 12px}
-#historyPanel p{margin:4px 0 8px}
-.actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#journal button:not(.dialogHead button){padding:7px 12px}
+#journal>p,#shareBox p{margin:4px 0 8px}
+.shareActions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 #shareBox{margin-top:14px;background:#f4f6f2;border-radius:12px;padding:12px}
 #shareBox label{font-weight:600;color:#193e36}
 #tweet{background:#193e36;color:white}
 #length{font-variant-numeric:tabular-nums}
 #length.long{color:#924000}
 #dismiss{background:transparent;text-decoration:underline}
-#stats{white-space:pre-line;font-variant-numeric:tabular-nums}
-p,footer{font-size:14px;color:#536d65}
-output{display:block;min-height:110px;font-size:20px;overflow-wrap:anywhere}
-footer{margin-top:28px;border-top:1px solid #d4dfd7;padding-top:12px}
+
+#journal button.primary{background:var(--accent);color:var(--paper)}
+#history{line-height:1.85;font-family:var(--book)}
+#history:placeholder-shown{height:5em}
+dialog a{color:var(--accent)}
+details{border-top:1px solid var(--rule);padding-top:1rem;margin-top:1.4rem}
+details p{margin-top:.6rem}
+#trace article{padding:.8rem 0;font-size:1rem;line-height:1.9}
+#trace article+article{border-top:1px dotted var(--rule)}
+#trace strong{display:block;color:var(--ink)}
+#trace .speech{display:block;padding:.4rem .75rem;margin-top:.35rem;background:#edf1eb;border-radius:.35rem}
+@media(max-width:920px){
+  :root{--edge:24px}
+  .dock{gap:12px}
+  #deliveryLabel,#kanaLabel{font-size:14px}
+  .actions button{font-size:15px}
+  #pause,#stop{padding-inline:1em}
+  .bubble{left:4%;width:44%}
+}
+@media(max-width:720px),(max-aspect-ratio:11/10){
+  .room{min-height:620px}
+  #art{width:clamp(100cqw,121cqh,176cqw);top:0;left:auto;right:clamp(-8cqw,calc(53cqw - 42cqh),0px);transform:none}
+  #stage{background:#28423a}
+  #art::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 79%,#28423a88 91%,#28423a);pointer-events:none}
+  .bubble{z-index:2;top:auto;bottom:clamp(3.6%,calc(60cqh - 86cqw),13%);left:5%;width:90%;transform:none;padding:18px 24px 23px;border-radius:25px}
+  .tail{width:45px;height:33px;left:68%;top:-31px;transform:rotate(-90deg);transform-origin:center}
+  .byline{font-size:15px;margin-bottom:6px}
+  #welcome,#now{font-size:clamp(17px,2.8vw,24px);line-height:1.8;letter-spacing:.035em}
+  #now,#now.compact{max-height:26cqh;max-height:round(nearest,26cqh,1lh)}
+  #now.compact{font-size:clamp(16px,2.4vw,21px)}
+}
+@media(max-width:720px){
+  :root{--edge:16px}
+  header{height:58px;gap:4px}
+  h1{font-size:17px;letter-spacing:.035em;gap:.35em}
+  nav{gap:0}
+  nav button{font-size:13px;padding:0 .54em;gap:.32em;min-height:38px}
+  nav button+button{border:0}
+  .dock{height:auto;padding-block:12px max(12px,env(safe-area-inset-bottom));grid-template-columns:auto auto;gap:11px 6px}
+  .voice-credit{position:static;grid-column:1/-1;justify-self:end;margin-top:-4px}
+  .actions{grid-row:1;grid-column:1/-1}
+  #play{width:min(100%,320px)}
+  .actions button{height:46px;font-size:16px}
+  #deliveryLabel select{height:36px;padding-inline:2.4em 2em}
+  #deliveryLabel,#kanaLabel{font-size:13px}
+  #deliveryLabel svg{left:.75em}
+  #deliveryLabel svg:last-child{right:.65em}
+  #kanaOnly{width:36px;height:22px}
+  #kanaOnly::after{width:16px;height:16px}
+  #kanaOnly:checked::after{transform:translateX(14px)}
+  .bubble{padding:14px 20px 18px}
+  #now{font-size:17px}
+  #now.compact{font-size:15px;line-height:1.7}
+}
+@media(max-width:350px){
+  h1{font-size:15px}
+  nav button{font-size:12px;padding-inline:.35em}
+  .tail{height:22px;width:32px;top:-20px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<main>
-<h1>ボッチボット <small>v14.1</small></h1>
-<p>ひとりで、ずっと、しゃべってる。</p>
-<div class="card">
-<label for="seed">最初のひとこと（ひらがな・ー。、）</label>
-<input id="seed" maxlength="256" autocomplete="off">
-<div class="row"><button class="primary" id="play" disabled>読み上げ開始</button><button id="stop" disabled>停止</button></div>
-<p id="phase">直近256文字までを使い、続きを語り続けます。</p>
-<output id="spoken" aria-label="読み上げ中の文章"><span id="before"></span><span id="now"></span><span id="after"></span></output>
-<details hidden id="historyPanel">
-<summary>読み上げ履歴・Xでシェア</summary>
-<p>直近10件から好きな部分を選んでください。選ばないと最後の一文を抜き出します。</p>
-<textarea id="history" rows="5" readonly aria-label="読み上げ履歴"></textarea>
-<div class="actions">
-<button id="clip" class="primary" aria-controls="shareBox">一節を抜き出す</button>
-<button id="copy">履歴をコピー</button>
+</head>
+<body>
+<div class="room">
+<header>
+  <h1>
+    <svg width="46" height="42" viewBox="0 0 52 48" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 19q11-1 22 8 11-9 22-8v19q-11-1-22 5-11-6-22-5z" fill="#fffef5"/>
+      <path d="M26 27v16M10 15q10 1 16 8 6-7 16-8M1 24v18q11-1 18 1m32-19v18q-10-1-18 1"/>
+      <path d="M26 19C25 11 21 9 14 8c1 6 5 10 12 11Zm2-5Q29 4 38 2q0 10-10 12" fill="#7d965f" stroke="#657e52" stroke-width="1.2"/>
+      <path d="m43 5 1.3 3.3 3.5 1.3-3.5 1.3-1.3 3.4-1.3-3.4-3.5-1.3 3.5-1.3Z" fill="#c68d37" stroke="none"/>
+    </svg>木もれびの朗読室
+  </h1>
+  <nav>
+    <button type="button" id="openJournal" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2.6 8.3M3 4v6h5m4-3v5l3.7 2.1"/></svg>履歴</button>
+    <button type="button" id="openSettings" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M3 6h5m4 0h9M3 12h10m4 0h4M3 18h3m4 0h11"/><circle cx="10" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg>設定</button>
+  </nav>
+</header>
+<main id="stage" data-turns="0">
+  <div id="art">
+    <img id="reader" src="./rank/reader.png" alt="窓辺の椅子に座り、膝のクッションに本を広げてページに指を添える女性" draggable="false">
+    <canvas id="lips" width="240" height="192" aria-hidden="true"></canvas>
+    <img hidden data-sheet="lift" src="./rank/turn-lift.png" alt="">
+    <img hidden data-sheet="rise" src="./rank/turn-rise.png" alt="">
+    <img hidden data-sheet="fall" src="./rank/turn-fall.png" alt="">
+    <img hidden data-sheet="between" src="./rank/turn-between.png" alt="">
+    <canvas id="leaf" width="1672" height="941" aria-hidden="true"></canvas>
+    <button type="button" id="turnPreview" title="ページをめくってみる" aria-label="ページをめくってみる"></button>
+  </div>
+  <div class="bubble">
+    <svg class="tail" viewBox="0 0 64 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1Q31 14 62 5Q43 31 0 47Z"/></svg>
+    <div class="byline"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="rule"></span><span id="phase" role="status"></span></div>
+    <div id="welcome"></div>
+    <section id="reading" aria-label="朗読中の文章" hidden><output id="now"></output></section>
+  </div>
+</main>
+<footer>
+  <div class="dock">
+    <label id="deliveryLabel" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4.5-9v14M12 2v20m4.5-16v12M21 9v6"/></svg>
+      <select id="delivery" aria-label="読み方" autocomplete="off">
+        <option value="calm">おだやか朗読</option>
+        <option value="gentle">ゆったり朗読</option>
+        <option value="story">朗読</option>
+        <option value="standard">標準</option>
+      </select>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </label>
+    <div class="actions">
+      <button id="play"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.7q0-1 1.1-.45l11.4 7q1 .75 0 1.5l-11.4 7Q5 18.3 5 17.3Z"/></svg>読み上げ開始</button>
+      <button id="pause" hidden disabled><svg viewBox="0 0 20 20"><path d="M4 3h4v14H4zm8 0h4v14h-4Z"/></svg><span>一時停止</span></button>
+      <button id="stop" hidden disabled><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="2"/></svg>停止</button>
+    </div>
+    <label id="kanaLabel" hidden><input id="kanaOnly" type="checkbox" autocomplete="off">ひらがなで表示</label>
+    <small class="voice-credit">朗読音声　みお</small>
+  </div>
+</footer>
+</div>
+<dialog id="settings" aria-labelledby="settingsTitle">
+  <div class="dialogHead"><h2 id="settingsTitle">朗読の設定</h2><button id="closeSettings" aria-label="設定を閉じる">×</button></div>
+  <p id="intro" hidden>F は場面に合わせて文の長さを変えます。設定の変更は朗読を停止してから行えます。</p>
+  <div class="setup">
+    <label>最初のひとこと<input id="seed" maxlength="256" value="きょうは" autocomplete="off" spellcheck="false" aria-describedby="inputHint"></label>
+    <p id="inputHint">ページを開くたびに書き出しを選びます。ひらがな、長音「ー」、句読点「、。」で変更できます。</p>
+    <label>語りの方式<select id="mode" autocomplete="off"></select></label>
+    <label id="toneLabel" hidden>声の雰囲気
+      <select id="tone" autocomplete="off">
+        <option value="original">元の声</option>
+        <option value="warm">落ち着いた声</option>
+        <option value="deep">さらに低め</option>
+      </select>
+    </label>
+    <div id="lottery" hidden>
+      <div class="draw-labels"><label for="number">抽選番号</label><label><input id="shuffle" type="checkbox" checked autocomplete="off">毎回抽選</label></div>
+      <div class="controls"><input id="number" type="number" min="0" max="4294967295" value="2027" inputmode="numeric" step="1" autocomplete="off"><button id="next" type="button">別の続き</button></div>
+    </div>
+  </div>
+  <p id="help" hidden>同じ文章をもう一度聴くには「毎回抽選」を外し、書き出し・方式・番号をそのままにしてください。</p>
+  <p id="source">木もれびの朗読室 ／ BocchiBot F　<a href="./v14.html">従来のボッチボット</a></p>
+  <p id="offline" role="status"></p>
+</dialog>
+<dialog id="journal" aria-labelledby="journalTitle">
+  <div class="dialogHead"><h2 id="journalTitle">朗読の履歴</h2><button id="closeJournal" aria-label="履歴を閉じる">×</button></div>
+  <p>直近10件から好きな部分を選んでください。選ばないと最後の一文を抜き出します。</p>
+<textarea id="history" placeholder="朗読が始まると、ここに文章が表示されます。" rows="5" readonly aria-label="読み上げ履歴"></textarea>
+<div class="shareActions">
+<button disabled id="clip" class="primary" aria-controls="shareBox">一節を抜き出す</button>
+<button disabled id="copy">履歴をコピー</button>
 <button id="refreshHistory" hidden>最新の履歴に戻る</button>
 </div>
 <span id="copied" role="status"></span>
@@ -66,435 +262,298 @@ footer{margin-top:28px;border-top:1px solid #d4dfd7;padding-top:12px}
 <textarea id="excerpt" rows="3" autocomplete="off" aria-describedby="length privacy"></textarea>
 <p id="length"></p>
 <p id="privacy">投稿画面を開くと、この下書きだけがXに渡ります。投稿はXで確定します。</p>
-<div class="actions">
+<div class="shareActions">
 <button id="tweet">Xの投稿画面を開く</button>
 <button id="copyExcerpt">下書きをコピー</button>
 <button id="dismiss">閉じる</button>
 </div>
 <span id="shareStatus" role="status"></span>
 </div>
-</details>
-</div>
-<p>声は mio。<a href="https://github.com/simulacra-inc/chibi-tts">chibi-tts</a> と <a href="https://huggingface.co/sizumita/lexibit-yomi">LexiBit-Yomi</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>） で端末内合成します。初回の音声データは約6.7 MBです。</p>
-<p>青空文庫の1,808作品から選んだ5万区間をひらがなで2周学習した小さなAIです。ページを開くたびに書き出しを選びます。気になる言葉を数文のあいだ覚えて、やがて別の話を始めます。<a href="https://github.com/sikimu/BocchiBot/blob/main/train/research.md">実験結果を見る</a></p>
-<p id="offline"></p>
-<p id="msg" role="status">読み込み中…</p>
-<input hidden id="voiceFiles" type="file" multiple accept=".wasm,.gguf,.lyx,.lbq" aria-label="音声ファイル6点">
-<input hidden id="file" type="file" accept=".bin" aria-label="transformer.bin">
-<details hidden id="statsPanel">
-<summary>再生時間と待ち時間</summary>
-<div id="stats"></div>
-<p>最初の音声が始まってから計測します。一時停止中の時間は含みません。</p>
-</details>
-<button id="bench" disabled>256文字で速度を測る</button>
-<p id="speed" role="status"></p>
-<footer id="info"></footer>
-</main>
-<script src="./transformer.js"></script>
-<script src="./story.js"></script>
+
+  <details id="trace" hidden>
+    <summary>文節と読み上げ用の表記を確認</summary>
+    <p>新しい順に10件まで表示します。上段は文節の区切り、下段は音声合成に渡した表記です。</p>
+    <div id="lines"></div>
+  </details>
+  <details><summary>音声・辞書の出典とライセンス</summary>
+    <p>朗読音声　みお（<a href="https://huggingface.co/simulacra-inc/chibi-tts">chibi-tts</a>）／ <a href="https://huggingface.co/sizumita/lexibit-yomi">LexiBit-Yomi</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>）</p>
+    <p><a href="./voice/LICENSE">Apache-2.0</a> ／ <a href="./voice/NOTICE.txt">音声関連の権利表示</a></p>
+    <p>国立国会図書館「振り仮名注釈コーパス（青空文庫コーパス）」、ITA、ROHAN。<a href="https://github.com/sikimu/BocchiBot/tree/main/rank">語彙と画像について</a></p>
+  </details>
+</dialog>
+<script src="./sharing.js"></script>
+<script src="./rank/turn.js"></script>
+<script src="./rank/lips.js"></script>
 <script>
-'use strict';
 const $=id=>document.getElementById(id);
-// Only remember the suggested opening, never text typed by the listener.
+const guided=mode=>mode==='flex'||mode==='long';
 const openings=[
-  'ふたりのわかいしんし','ねこはまどのそとを','おじいさんはやまへ','おなかがすいたので、',
-  'あさのひかりが','もりのなかで','ふるいとけいが','うみのむこうに',
-  'きのうのゆめを','ちいさなとりが','おばあさんは','まどをあけると、',
-  'そらには','しろいくもが','きしゃは','かぜがふいて、',
-  'つきのひかりが','かわのほとりに','ゆきがふって','おんなのこは',
-  'いぬは','ほしのひかりを','おおきなきのしたで','てがみを',
-  'あめのひに','はるのかぜが','ふねは','にわのはなが',
-  'とおくから','ちいさなこどもが','ほんをひらくと、','よるのまちを'
+  'そらを','あめが','きのえだの','かぜが','さくらが','みちを','さかを','ねこが',
+  'かわの','しずかなよるに','ほんを','えきの','うみの','てがみを','ゆきが','ふたりのわかいしんし',
+  'まどを','あさの','あめのおとが','とりのこえが','はるの','まちへ','ねこはまどのそとを','ほしが',
+  'よるの','えきへ','うみを','はなの','へやの','もりのなかへ','おおきなふねが','ふたりは'
 ];
 function randomOpening(){
   let last;
-  try{last=sessionStorage.getItem('bocchi.opening')}catch{}
+  try{last=sessionStorage.getItem('komorebi.opening')}catch{}
   const choices=openings.filter(text=>text!==last);
   const text=choices[Math.floor(Math.random()*choices.length)];
-  try{sessionStorage.setItem('bocchi.opening',text)}catch{}
+  try{sessionStorage.setItem('komorebi.opening',text)}catch{}
   return text;
 }
 $('seed').value=randomOpening();
-$('bench').onclick=async()=>{
-  $('bench').disabled=true;
-  $('play').disabled=true;
-  const sample=Array.from({length:256},(_,i)=>i%end);
-  $('speed').textContent='計測中…';
-  try{
-    const times=[],count=model.layers===2?64:20;
-    for(let run=0;run<6;run++){
-      await new Promise(resolve=>setTimeout(resolve,10));
-      const start=performance.now();
-      for(let i=0;i<count;i++){
-        const z=predict(sample);
-        model.append(sample,z.indexOf(Math.max(...z.subarray(0,end))));
-      }
-      if(run)times.push(performance.now()-start);
-    }
-    const ms=times.sort((a,b)=>a-b)[2];
-    $('speed').textContent=count+'文字の予測に約'+ms.toFixed(1)+'ミリ秒（5回の中央値、音声合成を除く）';
-  }finally{
-    $('bench').disabled=false;
-    $('play').disabled=!canSpeak||!$('voiceFiles').hidden;
-  }
+$('lottery').hidden=$('intro').hidden=$('help').hidden=$('deliveryLabel').hidden=false;
+$('number').oninput=()=>{$('shuffle').checked=false};
+$('next').onclick=()=>{
+  $('shuffle').checked=false;
+  $('number').value=(Number($('number').value)+1)>>>0;
 };
-let model,modelBytes,predict,ids,end,ready=false;
-function load(buffer){
-  model=readModel(buffer);
-  modelBytes=buffer;
-  ({predict,ids,end}=model);
-  $('bench').disabled=false;
-  ready=true;$('play').disabled=!canSpeak;$('file').hidden=true;
-  $('info').textContent=model.layers+'層　／　辞書 '+end+'文字　／　'+buffer.byteLength.toLocaleString()+' バイト　／　端末内で生成';
-  $('msg').textContent='';
-  if(location.protocol==='file:'){
-    $('play').disabled=true;
-    $('voiceFiles').hidden=false;
-    $('msg').textContent='voice 内の .wasm、.gguf、.lyx、.lbq を計6個選んでください。';
-  }
-}
-function valid(text){
-  const unknown=[...new Set([...text].filter(ch=>!ids.has(ch)))];
-  $('msg').textContent=unknown.length?'辞書にない文字があります。'+JSON.stringify(unknown.slice(0,6).join('')):'';
-  return !unknown.length;
-}
-const AudioEngine=window.AudioContext||window.webkitAudioContext;
-const canSpeak=!!AudioEngine;
-if(!canSpeak)$('phase').textContent='この端末では音声を再生できません。';
-let audio,current=null,enginePromise,localVoice;
-$('voiceFiles').onchange=()=>{
-  localVoice=Object.fromEntries([...$('voiceFiles').files].map(f=>[f.name,f]));
-  if(["tts.wasm","relaxed.wasm","tts.gguf","lexibit.wasm","dictionary.lyx","lexibit-yomi-standard.lbq"].some(name=>!localVoice[name])){
-    $('msg').textContent='voice 内の .wasm、.gguf、.lyx、.lbq を計6個選んでください。';
-    return;
-  }
-  $('voiceFiles').hidden=true;
-  $('play').disabled=!canSpeak;
-  $('msg').textContent='';
+$('mode').add(new Option('F　文の長さに変化をつける','flex'));
+$('mode').add(new Option('E　長い文で語る','long'));
+$('mode').add(new Option('D　話をつなぐ','scene'));
+$('mode').add(new Option('C　話題をつなぐ','flow'));
+$('mode').add(new Option('B　語りの調整 ＋ 3文節先読み','plan'));
+$('mode').add(new Option('語りの調整のみ','rhythm'));
+$('mode').add(new Option('A　統計のみ','base'));
+$('mode').onchange=()=>{
+  $('delivery').value=$('mode').value==='flex'?'calm':'story';
+  $('toneLabel').hidden=!guided($('mode').value);
+  $('tone').value=$('mode').value==='flex'?'warm':'original';
+  $('kanaLabel').hidden=!guided($('mode').value);
 };
-function loadScript(src){
-  return new Promise((resolve,reject)=>{
-    const tag=document.createElement('script');
-    tag.src=src;
-    tag.onload=resolve;
-    tag.onerror=reject;
-    document.head.appendChild(tag);
+$('mode').onchange();
+let session,audio;
+// Toggle only the visible spelling. Keep the active span, its audio clock
+// and the kana trace intact, including when playback has stopped.
+function updateSpelling(node){
+  node.textContent=$('kanaOnly').checked?node.dataset.kana:node.dataset.display;
+}
+function setSpelling(node,kana,display){
+  node.dataset.kana=kana;
+  node.dataset.display=display??kana;
+  updateSpelling(node);
+}
+
+const bookMotion=createPageTurn($('leaf'));
+const lips=createLipSync($('lips'));
+$('turnPreview').onclick=()=>{
+  if(!session)bookMotion.play(()=>performance.now()/1000);
+};
+for(const [id,key] of [['settings','Settings'],['journal','Journal']]){
+  const dialog=$(id);
+  $('open'+key).onclick=()=>{
+    dialog.showModal();
+    if(id==='journal')sharing.showLatest();
+  };
+  $('close'+key).onclick=()=>dialog.close();
+  dialog.addEventListener('click',e=>{
+    if(e.target!==dialog)return;
+    const r=dialog.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
   });
 }
-let guide;
-function getEngine(){
-  if(!enginePromise)enginePromise=Promise.all([
-    loadScript('./voice/voice.js?v=10.1'),loadScript('./bunsetsu.js'),loadScript('./bunsetsu-data.js')
-  ]).then(()=>{
-    guide=readBunsetsu(self.kanaPhrases);
-    return window.prepareVoice(localVoice);
-  }).catch(err=>{enginePromise=null;throw err});
-  return enginePromise;
+setSpelling($('welcome'),'まどからきもちのいいかぜがはいってきますね。すこしだけ、いっしょにほんをよみませんか？','窓から気持ちのいい風が入ってきますね。少しだけ、一緒に本を読みませんか？');
+function fitSentence(){
+  const now=$('now');
+  now.classList.toggle('compact',now.textContent.length>94);
+  const active=now.querySelector('.speaking');
+  if(!active)return;
+  const line=active.getBoundingClientRect(),box=now.getBoundingClientRect();
+  if(line.top<box.top||line.bottom>box.bottom)now.scrollTop+=line.top-box.top-4;
 }
-async function copyText(field,status){
+window.addEventListener('resize',fitSentence);
+function updatePhase(s){
+  $('phase').textContent=s.paused?'一時停止中':'再生中';
+}
+const sharing=createSharing($('journal'));
+const historyParts=[];
+function refreshJournal(){
+  const key=$('kanaOnly').checked?'kana':'display';
+  sharing.update(historyParts.map(part=>part[key]).join('').replaceAll('。','。\n').trimEnd());
+  $('clip').disabled=$('copy').disabled=!historyParts.length;
+}
+function prependTrace(article){
+  const lines=$('lines');
+  lines.prepend(article);
+  if(lines.childElementCount>10)lines.lastElementChild.remove();
+}
+$('pause').onclick=async()=>{
+  const s=session;
+  if(!s?.src)return;
+  $('pause').disabled=true;
   try{
-    await navigator.clipboard.writeText(field.value);
-    status.textContent='コピーしました。';
-  }catch{
-    field.focus();
-    field.select();
-    status.textContent='選択した文章をコピーしてください。';
-  }
-}
-$('copy').onclick=()=>copyText($('history'),$('copied'));
-$('copyExcerpt').onclick=()=>copyText($('excerpt'),$('shareStatus'));
-function updateDraft(){
-  const text=$('excerpt').value.trim();
-  // Exact for generated kana. Edited URLs and emoji can count differently on X.
-  let weight=0;
-  for(const c of text.normalize('NFC')){
-    weight+=/[\u0000-\u10ff\u2000-\u200d\u2010-\u201f\u2032-\u2037]/u.test(c)?1:2;
-  }
-  $('length').textContent='長さの目安 '+weight+' / 280（日本語は1文字で2）'+
-    (weight>280?'　長い場合は短く編集してください。':'');
-  $('length').className=weight>280?'long':'';
-  $('tweet').disabled=$('copyExcerpt').disabled=!text;
-  $('shareStatus').textContent='';
-}
-$('excerpt').oninput=updateDraft;
-$('clip').onclick=()=>{
-  const history=$('history');
-  const selection=history.value.slice(history.selectionStart,history.selectionEnd).trim();
-  const draft=$('excerpt');
-  draft.value=selection||history.value.split('\n').at(-1);
-  $('shareBox').hidden=false;
-  updateDraft();
-  draft.focus();
+    if(s.paused)await audio.resume();else await audio.suspend();
+    if(s!==session)return;
+    s.paused=!s.paused;
+    lips.pause(s.paused);
+    updatePhase(s);
+    $('stage').classList.toggle('talking',!s.paused);
+    $('pause').querySelector('span').textContent=s.paused?'再開':'一時停止';
+    $('pause').querySelector('path').setAttribute('d',s.paused?'M5 2 18 10 5 18Z':'M4 3h4v14H4zm8 0h4v14h-4Z');
+    $('pause').disabled=false;
+  }catch(error){if(s===session)stop('再生失敗 '+error.message)}
 };
-$('tweet').onclick=()=>{
-  const text=$('excerpt').value.trim();
-  if(!text)return;
-  const query=new URLSearchParams({text});
-  window.open('https://x.com/intent/tweet?'+query,'_blank','noopener,noreferrer');
-  $('shareStatus').textContent='開かない場合は、下書きをコピーしてXに貼り付けてください。';
+
+$('kanaOnly').onchange=()=>{
+  document.querySelectorAll('[data-kana]').forEach(updateSpelling);
+  refreshJournal();
+  fitSentence();
 };
-function clearDraft(){
-  $('shareBox').hidden=true;
-  $('excerpt').value='';
-  $('shareStatus').textContent='';
-}
-$('dismiss').onclick=()=>{
-  clearDraft();
-  $('clip').focus();
-};
-let latestHistory='';
-function showLatest(){
-  const history=$('history');
-  history.value=latestHistory;
-  history.selectionStart=history.selectionEnd=latestHistory.length;
-  history.scrollTop=history.scrollHeight;
-  $('refreshHistory').hidden=true;
-  $('copied').textContent='';
-}
-$('refreshHistory').onclick=showLatest;
-$('historyPanel').ontoggle=()=>{
-  if($('historyPanel').open)showLatest();
-};
-function remember(session,text){
-  const history=$('history');
-  session.history.push(text);
-  if(session.history.length>10)session.history.shift();
-  latestHistory=session.history.join('').replaceAll('。','。\n').trimEnd();
-  // Preserve selections and scrolled-back text even when old parts roll off.
-  if($('historyPanel').open&&(document.activeElement===history||
-      history.selectionStart!==history.selectionEnd||!$('refreshHistory').hidden||
-      history.scrollTop+history.clientHeight<history.scrollHeight-2)){
-    $('refreshHistory').hidden=false;
-  }else showLatest();
-}
-// The audio clock freezes on pause. Measure gaps after the actual buffer end,
-// including any delay before the browser delivers its ended event.
-function showStats(session){
-  const s=session.stats,now=audio.currentTime;
-  const elapsed=now-s.start,wait=s.wait+Math.max(0,now-s.end);
-  const lines=['再生 '+(elapsed-wait).toFixed(1)+'秒　続きの待ち時間 '+wait.toFixed(2)+'秒'];
-  if(elapsed>=300){
-    const first=s.wait5+Math.max(0,s.start+300-s.end);
-    lines.push('最初の5分間の待ち時間 '+first.toFixed(2)+'秒');
-  }
-  if(s.count)lines.push('続き1件の平均　生成 '+Math.round(s.generation/s.count)+'ミリ秒　音声合成 '+Math.round(s.synthesis/s.count)+'ミリ秒');
-  $('stats').textContent=lines.join('\n');
-}
-function recordPart(session,part,start,duration){
-  if(!session.stats){
-    session.stats={start,end:start,wait:0,wait5:0,count:0,generation:0,synthesis:0};
-    session.interval=setInterval(()=>{if(!session.paused)showStats(session)},500);
-    $('statsPanel').hidden=$('historyPanel').hidden=false;
-    $('play').textContent='一時停止';
-    $('play').disabled=false;
-  }
-  const s=session.stats;
-  s.wait+=Math.max(0,start-s.end);
-  s.wait5+=Math.max(0,Math.min(start,s.start+300)-s.end);
-  s.end=start+duration;
-  if(!part.seed&&Number.isFinite(part.generationMs)&&Number.isFinite(part.synthesisMs)){
-    s.count++;
-    s.generation+=part.generationMs;
-    s.synthesis+=part.synthesisMs;
-  }
-  showStats(session);
-  remember(session,part.text);
-}
-function stopSolo(reason='停止しました。'){
-  const session=current;
-  if(!session)return;
-  current=null;
-  $('bench').disabled=false;
-  clearInterval(session.interval);
-  if(session.stats)showStats(session);
-  clearTimeout(session.timer);
-  cancelAnimationFrame(session.frame);
-  session.worker?.terminate();
-  session.pending=null;
-  if(session.src){
-    session.src.onended=null;
-    session.src.stop();
-    session.src.disconnect();
-  }
-  $('seed').readOnly=false;
-  $('play').textContent='読み上げ開始';
-  $('play').disabled=false;
-  $('stop').disabled=true;
-  $('phase').textContent=reason;
-}
-async function togglePause(session){
-  $('play').disabled=true;
-  try{
-    if(session.paused)await audio.resume();
-    else await audio.suspend();
-    if(current!==session)return;
-    session.paused=!session.paused;
-    $('play').disabled=false;
-    $('play').textContent=session.paused?'再開':'一時停止';
-    if(session.paused){
-      cancelAnimationFrame(session.frame);
-      $('phase').textContent='一時停止中';
-      showStats(session);
-    }else if(session.src){
-      $('phase').textContent=session.phase;
-      session.refresh();
-    }else playWhenReady(session);
-  }catch{
-    if(current===session)stopSolo('再生状態を変更できませんでした。');
-  }
-}
-function lines(part,width){
-  const rows=[];
-  let from=0,mark=0;
-  while(from<part.text.length){
-    let to=Math.min(from+width,part.text.length);
-    if(to<part.text.length){
-      const comma=part.text.lastIndexOf('、',to-1);
-      if(comma-from>=width/2)to=comma+1;
-      else if(part.text.length-to<4)to=from+Math.ceil((part.text.length-from)/2);
-      while(to>from+1&&/[ゃゅょっーゎ。、]/.test(part.text[to]))to--;
-    }
-    while(mark<part.marks.length&&part.marks[mark][0]<from)mark++;
-    rows.push({text:part.text.slice(from,to),time:part.marks[mark]?.[1]??Infinity});
-    from=to;
-  }
-  return rows;
-}
-function showRows(before,now,after){
-  for(const [id,text] of Object.entries({before,now,after})){
-    if($(id).textContent!==text)$(id).textContent=text;
-  }
-}
-function columns(){
-  const node=$('spoken');
-  return Math.max(4,Math.min(24,Math.floor(node.clientWidth/parseFloat(getComputedStyle(node).fontSize))-1));
-}
-function playPart(session,part){
-  if(current!==session)return;
-  const width=columns();
-  let rows=lines(part,width),index=0;
-  session.width=width;
-  const buffer=audio.createBuffer(1,part.wave.length,part.rate);
-  buffer.copyToChannel(part.wave,0);
-  part.wave=null;
-  const src=audio.createBufferSource();
-  session.src=src;
-  src.buffer=buffer;
-  src.connect(audio.destination);
-  function refresh(){
-    if(current!==session||session.src!==src)return;
-    if(session.resize){
-      session.resize=false;
-      session.width=columns();
-      rows=lines(part,session.width);
-      if(session.pending)session.pending.preview=lines(session.pending,session.width)[0].text;
-      index=0;
-    }
-    while(rows[index+1]&&rows[index+1].time<=audio.currentTime-start)index++;
-    showRows(rows[index-1]?.text??session.previous.slice(-session.width),rows[index].text,
-      rows[index+1]?.text??session.pending?.preview??'');
-    if(!session.paused)session.frame=requestAnimationFrame(refresh);
-  }
-  src.onended=()=>{
-    src.disconnect();
-    if(current!==session||session.src!==src)return;
-    cancelAnimationFrame(session.frame);
-    session.src=null;
-    session.previous=rows[rows.length-1].text;
-    playWhenReady(session);
-  };
-  const start=audio.currentTime;
-  src.start();
-  recordPart(session,part,start,buffer.duration);
-  $('phase').textContent=session.phase=part.seed?'入力文を読み上げ中':'読み上げ中　続き '+(++session.count);
-  session.refresh=refresh;
-  refresh();
-  session.request();
-}
-function playWhenReady(session){
-  if(session.src||session.paused)return;
-  const part=session.pending;
-  if(!part){$('phase').textContent='続きを準備中…';return}
-  session.pending=null;
-  try{playPart(session,part)}catch{stopSolo('音声を再生できませんでした。')}
-}
-function accept(session,part){
-  if(current!==session)return;
-  if(part.error){
-    stopSolo(part.error==='silent'?'読み上げられる言葉を入力してください。':'音声を作れませんでした。');
+// Use the audio clock so resuming a background tab catches up in one frame.
+function showSentence(s,part,start){
+  $('now').scrollTop=0;
+  if(!guided(s.mode)){
+    $('now').textContent=part.text;
     return;
   }
-  if(session.src)part.preview=lines(part,session.width)[0].text;
-  session.pending=part;
-  playWhenReady(session);
-}
-window.addEventListener('resize',()=>{
-  if(!current)return;
-  current.resize=true;
-  if(current.paused&&current.src)current.refresh();
-});
-$('play').onclick=async()=>{
-  if(current)return togglePause(current);
-  if(!ready||!canSpeak)return;
-  const text=$('seed').value.normalize('NFC').trim();
-  if(!text){$('msg').textContent='最初のひとことを入力してください。';return}
-  if(!valid(text))return;
-  if([...text].length>256){$('msg').textContent='最初のひとことは256文字以内で入力してください。';return}
-  const session=current={count:0,previous:'',pending:null,history:[],paused:false};
-  $('historyPanel').hidden=$('statsPanel').hidden=true;
-  latestHistory='';
-  showLatest();
-  clearDraft();
-  $('bench').disabled=true;
-  $('seed').readOnly=true;
-  $('play').disabled=true;
-  $('stop').disabled=false;
-  showRows('','','');
-  $('phase').textContent='音声を準備中…';
-  try{
-    if(!audio||audio.state==='closed')audio=new AudioEngine();
-    await audio.resume();
-    if(current!==session)return;
-    if(location.protocol==='file:'||!window.Worker){
-      await getEngine();
-      if(current!==session)return;
-      const next=narrator(model,text,guide);
-      session.request=()=>{session.timer=setTimeout(()=>{
-        if(current!==session)return;
-        try{accept(session,next())}catch{stopSolo('音声を作れませんでした。')}
-      },10)};
-      session.request();
-    }else{
-      const worker=session.worker=new Worker('./story.js');
-      worker.onmessage=e=>accept(session,e.data);
-      worker.onerror=()=>{if(current===session)stopSolo('読み上げの準備に失敗しました。')};
-      session.request=()=>worker.postMessage(null);
-      worker.postMessage({buffer:modelBytes,seed:text});
+  const display=(part.display??part.text).split(/(?<=[、。])/);
+  const times=[];
+  let offset=0;
+  const spans=part.text.split(/(?<=[、。])/).map((text,i)=>{
+    const span=document.createElement('span');
+    setSpelling(span,text,display[i]);
+    times.push(part.marks?.find(([index])=>index>=offset)?.[1]??Infinity);
+    offset+=text.length;
+    return span;
+  });
+  $('now').replaceChildren(...spans);
+  if(!part.marks?.length)return;
+  let frame,index=0;
+  spans[0].classList.add('speaking');
+  function tick(){
+    const elapsed=audio.currentTime-start;
+    while(index+1<spans.length&&times[index+1]<=elapsed){
+      spans[index].classList.remove('speaking');
+      spans[++index].classList.add('speaking');
+      fitSentence();
     }
-  }catch{if(session===current)stopSolo('音声を準備できませんでした。再読み込みしてください。')}
-};
-$('stop').onclick=()=>stopSolo();
-window.addEventListener('pagehide',()=>stopSolo());
-window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.isComposing)stopSolo()});
-function manual(){
-  $('file').hidden=false;
-  $('msg').textContent='transformer.bin を選択してください。';
+    if(index+1<spans.length)frame=requestAnimationFrame(tick);
+  }
+  tick();
+  s.clearClause=()=>{
+    if(frame!=null)cancelAnimationFrame(frame);
+    spans[index].classList.remove('speaking');
+  };
 }
-$('file').onchange=async()=>{
-  const file=$('file').files[0];
-  if(!file)return;
-  try{load(await file.arrayBuffer())}catch{manual()}
+function setPlaying(playing){
+  $('turnPreview').disabled=playing;
+  for(const id of ['shuffle','number','next','play','mode','delivery','tone','seed'])$(id).disabled=playing;
+  $('stop').disabled=$('stop').hidden=$('pause').hidden=!playing;
+  $('play').hidden=playing;
+  $('pause').disabled=true;
+  $('pause').querySelector('span').textContent='一時停止';
+  $('pause').querySelector('path').setAttribute('d','M4 3h4v14H4zm8 0h4v14h-4Z');
+  $('stage').classList.remove('talking');
+}
+function stop(reason='停止しました。'){
+  const s=session;
+  session=null;
+  s?.clearClause?.();
+  s?.worker?.terminate();
+  s?.src?.stop();
+  lips.stop();
+  bookMotion.stop();
+  $('welcome').hidden=!$('reading').hidden;
+  setPlaying(false);
+  $('phase').textContent=reason;
+}
+$('stop').onclick=()=>stop();
+onpagehide=()=>stop();
+onkeydown=e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))stop()};
+$('play').onclick=async()=>{
+  const seed=$('seed').value.normalize('NFC').trim();
+  if(location.protocol==='file:')return stop('Web版を開いてください。');
+  if(!/^[ぁ-ゖー。、]{1,256}$/.test(seed)||!/[ぁ-ゖ]/.test(seed))return stop('ひらがなを入力してください。');
+  if($('shuffle').checked){
+    const draw=crypto.getRandomValues(new Uint32Array(1))[0];
+    $('number').value=draw===$('number').valueAsNumber?(draw+1)>>>0:draw;
+  }
+  const number=$('number').valueAsNumber;
+  if((!$('number').checkValidity()||!Number.isFinite(number)))return stop('抽選番号を確認してください。');
+  const s=session={count:0,mode:$('mode').value};
+  $('reading').hidden=true;
+  $('welcome').hidden=false;
+  $('stage').dataset.turns='0';
+  bookMotion.stop();
+  historyParts.length=0;
+  sharing.reset();
+  refreshJournal();
+  $('lines').replaceChildren();
+  $('trace').hidden=true;
+  $('now').textContent='';
+  setPlaying(true);
+  $('phase').textContent='音声を準備中…';
+  function fail(message){if(session===s)stop('準備失敗 '+message)}
+  function play(part){
+    if(session!==s)return;
+    const src=s.src=audio.createBufferSource();
+    src.buffer=audio.createBuffer(1,part.wave.length,part.rate);
+    src.buffer.copyToChannel(part.wave,0);
+    src.connect(audio.destination);
+    src.onended=()=>{
+      if(session!==s)return;
+      s.clearClause?.();
+      s.src=null;
+      lips.stop();
+      if(s.pending){const p=s.pending;s.pending=null;play(p)}
+    };
+    // Only expose text that has reached the player, never the prefetch.
+    historyParts.push({kana:part.text,display:part.display??part.text});
+    if(historyParts.length>10)historyParts.shift();
+    refreshJournal();
+    if(s.count){
+      $('stage').dataset.turns=String(s.count);
+      bookMotion.play(()=>audio.currentTime);
+    }
+    s.count++;
+    updatePhase(s);
+    $('pause').disabled=false;
+    $('stage').classList.toggle('talking',!s.paused);
+    $('welcome').hidden=true;
+    if(part.units){
+      const line=document.createElement('article'),units=document.createElement('strong');
+      units.textContent=part.units.join(' ／ ');
+      const speech=document.createElement('span');
+      speech.className='speech';
+      speech.textContent=part.reading;
+      line.append(units,speech);
+      prependTrace(line);
+      $('trace').hidden=false;
+    }
+    $('reading').hidden=false;
+    const start=audio.currentTime;
+    src.start(start);
+    // Follow the device's audible position when the browser supplies it.
+    lips.play(part,()=>(audio.getOutputTimestamp?.().contextTime||audio.currentTime)-start);
+    showSentence(s,part,start);
+    fitSentence();
+    s.worker.postMessage(null);
+  }
+  try{
+    audio??=new AudioContext();
+    await audio.resume();
+    if(session!==s)return;
+    const worker=s.worker=new Worker('./rank-worker.js');
+    worker.onerror=e=>fail(e.message);
+    worker.onmessage=({data})=>{
+      if(session!==s)return;
+      if(data.error)return fail(data.error);
+      if(s.src)s.pending=data;
+      else play(data);
+    };
+    const request={seed,number,mode:s.mode,delivery:$('delivery').value};
+    if(guided(s.mode))request.tone=$('tone').value;
+    worker.postMessage(request);
+  }catch(e){fail(e.message)}
 };
-if(location.protocol==='file:')manual();
-else fetch('./transformer.bin?v=13',{cache:'no-store'}).then(response=>{
-  if(!response.ok)throw Error();
-  return response.arrayBuffer();
-}).then(load).catch(manual);
-if(location.protocol!=='file:' && 'serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js')
-    .then(()=>navigator.serviceWorker.ready)
+if(location.protocol==='file:'){
+  $('phase').innerHTML='<a href="https://sikimu.github.io/BocchiBot/">朗読室のWeb版を開く</a>';
+  $('play').disabled=true;
+}else if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready)
     .then(()=>{$('offline').textContent='オフラインでも起動できます。'})
     .catch(()=>{$('offline').textContent='オフライン保存は利用できません。'});
 }
 </script>
+</body>
 </html>

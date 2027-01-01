@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ボッチボット</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg">
+<meta name="theme-color" content="#17634f">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f2;color:#193e36;font:16px/1.65 system-ui,sans-serif}
+main{max-width:640px;margin:8vh auto;padding:0 18px}
+h1{font-size:1.55rem;letter-spacing:.06em;margin:0 0 24px}
+h1 small{font-size:.85rem;font-weight:500;letter-spacing:0;color:#536d65;white-space:nowrap}
+button,input,textarea{font:inherit;color:inherit;min-width:0}
+button{border:none;border-radius:10px;padding:10px 16px;background:#e2ebe5;cursor:pointer;font-weight:550}
+#seed{width:100%;padding:10px;border:1px solid #cadad1;border-radius:10px}
+#spoken{display:grid;grid-template-rows:repeat(3,2em);text-align:center;line-height:2}
+#spoken span{white-space:nowrap;color:#6b807a}
+#spoken #now{color:#105542;font-weight:700;background:#ecf6ef;border-radius:8px}
+.primary{color:white;background:#17634f}
+button:disabled{opacity:.45;cursor:default}
+.card{background:white;border:1px solid #d4dfd7;border-radius:18px;padding:18px}
+.card:focus-within{border-color:#398974}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.row button{flex:1;padding:10px 6px}
+details{font-size:14px;color:#536d65}
+summary{cursor:pointer;padding:6px 0}
+#historyPanel{border-top:1px solid #e2ebe5;padding-top:8px;margin-top:12px}
+#history,#excerpt{display:block;width:100%;resize:vertical;border:1px solid #cadad1;border-radius:8px;padding:8px;color:#193e36;margin:4px 0 8px;font-size:16px}
+#historyPanel button{padding:7px 12px}
+#historyPanel p{margin:4px 0 8px}
+.actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#shareBox{margin-top:14px;background:#f4f6f2;border-radius:12px;padding:12px}
+#shareBox label{font-weight:600;color:#193e36}
+#tweet{background:#193e36;color:white}
+#length{font-variant-numeric:tabular-nums}
+#length.long{color:#924000}
+#dismiss{background:transparent;text-decoration:underline}
+#stats{white-space:pre-line;font-variant-numeric:tabular-nums}
+p,footer{font-size:14px;color:#536d65}
+output{display:block;min-height:110px;font-size:20px;overflow-wrap:anywhere}
+footer{margin-top:28px;border-top:1px solid #d4dfd7;padding-top:12px}
+</style>
+<main>
+<h1>ボッチボット <small>v14.1</small></h1>
+<p>ひとりで、ずっと、しゃべってる。　<a href="./">木もれびの朗読室へ</a></p>
+<div class="card">
+<label for="seed">最初のひとこと（ひらがな・ー。、）</label>
+<input id="seed" maxlength="256" autocomplete="off">
+<div class="row"><button class="primary" id="play" disabled>読み上げ開始</button><button id="stop" disabled>停止</button></div>
+<p id="phase">直近256文字までを使い、続きを語り続けます。</p>
+<output id="spoken" aria-label="読み上げ中の文章"><span id="before"></span><span id="now"></span><span id="after"></span></output>
+<details hidden id="historyPanel">
+<summary>読み上げ履歴・Xでシェア</summary>
+<p>直近10件から好きな部分を選んでください。選ばないと最後の一文を抜き出します。</p>
+<textarea id="history" rows="5" readonly aria-label="読み上げ履歴"></textarea>
+<div class="actions">
+<button id="clip" class="primary" aria-controls="shareBox">一節を抜き出す</button>
+<button id="copy">履歴をコピー</button>
+<button id="refreshHistory" hidden>最新の履歴に戻る</button>
+</div>
+<span id="copied" role="status"></span>
+<div id="shareBox" hidden>
+<label for="excerpt">投稿の下書き</label>
+<textarea id="excerpt" rows="3" autocomplete="off" aria-describedby="length privacy"></textarea>
+<p id="length"></p>
+<p id="privacy">投稿画面を開くと、この下書きだけがXに渡ります。投稿はXで確定します。</p>
+<div class="actions">
+<button id="tweet">Xの投稿画面を開く</button>
+<button id="copyExcerpt">下書きをコピー</button>
+<button id="dismiss">閉じる</button>
+</div>
+<span id="shareStatus" role="status"></span>
+</div>
+</details>
+</div>
+<p>声は mio。<a href="https://github.com/simulacra-inc/chibi-tts">chibi-tts</a> と <a href="https://huggingface.co/sizumita/lexibit-yomi">LexiBit-Yomi</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>） で端末内合成します。初回の音声データは約6.7 MBです。</p>
+<p>青空文庫の1,808作品から選んだ5万区間をひらがなで2周学習した小さなAIです。ページを開くたびに書き出しを選びます。気になる言葉を数文のあいだ覚えて、やがて別の話を始めます。<a href="https://github.com/sikimu/BocchiBot/blob/main/train/research.md">実験結果を見る</a></p>
+<p id="offline"></p>
+<p id="msg" role="status">読み込み中…</p>
+<input hidden id="voiceFiles" type="file" multiple accept=".wasm,.gguf,.lyx,.lbq" aria-label="音声ファイル6点">
+<input hidden id="file" type="file" accept=".bin" aria-label="transformer.bin">
+<details hidden id="statsPanel">
+<summary>再生時間と待ち時間</summary>
+<div id="stats"></div>
+<p>最初の音声が始まってから計測します。一時停止中の時間は含みません。</p>
+</details>
+<button id="bench" disabled>256文字で速度を測る</button>
+<p id="speed" role="status"></p>
+<footer id="info"></footer>
+</main>
+<script src="./transformer.js"></script>
+<script src="./sharing.js"></script>
+<script src="./story.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+// Only remember the suggested opening, never text typed by the listener.
+const openings=[
+  'ふたりのわかいしんし','ねこはまどのそとを','おじいさんはやまへ','おなかがすいたので、',
+  'あさのひかりが','もりのなかで','ふるいとけいが','うみのむこうに',
+  'きのうのゆめを','ちいさなとりが','おばあさんは','まどをあけると、',
+  'そらには','しろいくもが','きしゃは','かぜがふいて、',
+  'つきのひかりが','かわのほとりに','ゆきがふって','おんなのこは',
+  'いぬは','ほしのひかりを','おおきなきのしたで','てがみを',
+  'あめのひに','はるのかぜが','ふねは','にわのはなが',
+  'とおくから','ちいさなこどもが','ほんをひらくと、','よるのまちを'
+];
+function randomOpening(){
+  let last;
+  try{last=sessionStorage.getItem('bocchi.opening')}catch{}
+  const choices=openings.filter(text=>text!==last);
+  const text=choices[Math.floor(Math.random()*choices.length)];
+  try{sessionStorage.setItem('bocchi.opening',text)}catch{}
+  return text;
+}
+$('seed').value=randomOpening();
+$('bench').onclick=async()=>{
+  $('bench').disabled=true;
+  $('play').disabled=true;
+  const sample=Array.from({length:256},(_,i)=>i%end);
+  $('speed').textContent='計測中…';
+  try{
+    const times=[],count=model.layers===2?64:20;
+    for(let run=0;run<6;run++){
+      await new Promise(resolve=>setTimeout(resolve,10));
+      const start=performance.now();
+      for(let i=0;i<count;i++){
+        const z=predict(sample);
+        model.append(sample,z.indexOf(Math.max(...z.subarray(0,end))));
+      }
+      if(run)times.push(performance.now()-start);
+    }
+    const ms=times.sort((a,b)=>a-b)[2];
+    $('speed').textContent=count+'文字の予測に約'+ms.toFixed(1)+'ミリ秒（5回の中央値、音声合成を除く）';
+  }finally{
+    $('bench').disabled=false;
+    $('play').disabled=!canSpeak||!$('voiceFiles').hidden;
+  }
+};
+let model,modelBytes,predict,ids,end,ready=false;
+function load(buffer){
+  model=readModel(buffer);
+  modelBytes=buffer;
+  ({predict,ids,end}=model);
+  $('bench').disabled=false;
+  ready=true;$('play').disabled=!canSpeak;$('file').hidden=true;
+  $('info').textContent=model.layers+'層　／　辞書 '+end+'文字　／　'+buffer.byteLength.toLocaleString()+' バイト　／　端末内で生成';
+  $('msg').textContent='';
+  if(location.protocol==='file:'){
+    $('play').disabled=true;
+    $('voiceFiles').hidden=false;
+    $('msg').textContent='voice 内の .wasm、.gguf、.lyx、.lbq を計6個選んでください。';
+  }
+}
+function valid(text){
+  const unknown=[...new Set([...text].filter(ch=>!ids.has(ch)))];
+  $('msg').textContent=unknown.length?'辞書にない文字があります。'+JSON.stringify(unknown.slice(0,6).join('')):'';
+  return !unknown.length;
+}
+const AudioEngine=window.AudioContext||window.webkitAudioContext;
+const canSpeak=!!AudioEngine;
+if(!canSpeak)$('phase').textContent='この端末では音声を再生できません。';
+let audio,current=null,enginePromise,localVoice;
+$('voiceFiles').onchange=()=>{
+  localVoice=Object.fromEntries([...$('voiceFiles').files].map(f=>[f.name,f]));
+  if(["tts.wasm","relaxed.wasm","tts.gguf","lexibit.wasm","dictionary.lyx","lexibit-yomi-standard.lbq"].some(name=>!localVoice[name])){
+    $('msg').textContent='voice 内の .wasm、.gguf、.lyx、.lbq を計6個選んでください。';
+    return;
+  }
+  $('voiceFiles').hidden=true;
+  $('play').disabled=!canSpeak;
+  $('msg').textContent='';
+};
+function loadScript(src){
+  return new Promise((resolve,reject)=>{
+    const tag=document.createElement('script');
+    tag.src=src;
+    tag.onload=resolve;
+    tag.onerror=reject;
+    document.head.appendChild(tag);
+  });
+}
+let guide;
+function getEngine(){
+  if(!enginePromise)enginePromise=Promise.all([
+    loadScript('./voice/voice.js?v=room1'),loadScript('./bunsetsu.js'),loadScript('./bunsetsu-data.js')
+  ]).then(()=>{
+    guide=readBunsetsu(self.kanaPhrases);
+    return window.prepareVoice(localVoice);
+  }).catch(err=>{enginePromise=null;throw err});
+  return enginePromise;
+}
+const sharing=createSharing($('historyPanel'));
+$('historyPanel').ontoggle=()=>{
+  if($('historyPanel').open)sharing.showLatest();
+};
+function remember(session,text){
+  session.history.push(text);
+  if(session.history.length>10)session.history.shift();
+  sharing.update(session.history.join('').replaceAll('。','。\n').trimEnd());
+}
+// The audio clock freezes on pause. Measure gaps after the actual buffer end,
+// including any delay before the browser delivers its ended event.
+function showStats(session){
+  const s=session.stats,now=audio.currentTime;
+  const elapsed=now-s.start,wait=s.wait+Math.max(0,now-s.end);
+  const lines=['再生 '+(elapsed-wait).toFixed(1)+'秒　続きの待ち時間 '+wait.toFixed(2)+'秒'];
+  if(elapsed>=300){
+    const first=s.wait5+Math.max(0,s.start+300-s.end);
+    lines.push('最初の5分間の待ち時間 '+first.toFixed(2)+'秒');
+  }
+  if(s.count)lines.push('続き1件の平均　生成 '+Math.round(s.generation/s.count)+'ミリ秒　音声合成 '+Math.round(s.synthesis/s.count)+'ミリ秒');
+  $('stats').textContent=lines.join('\n');
+}
+function recordPart(session,part,start,duration){
+  if(!session.stats){
+    session.stats={start,end:start,wait:0,wait5:0,count:0,generation:0,synthesis:0};
+    session.interval=setInterval(()=>{if(!session.paused)showStats(session)},500);
+    $('statsPanel').hidden=$('historyPanel').hidden=false;
+    $('play').textContent='一時停止';
+    $('play').disabled=false;
+  }
+  const s=session.stats;
+  s.wait+=Math.max(0,start-s.end);
+  s.wait5+=Math.max(0,Math.min(start,s.start+300)-s.end);
+  s.end=start+duration;
+  if(!part.seed&&Number.isFinite(part.generationMs)&&Number.isFinite(part.synthesisMs)){
+    s.count++;
+    s.generation+=part.generationMs;
+    s.synthesis+=part.synthesisMs;
+  }
+  showStats(session);
+  remember(session,part.text);
+}
+function stopSolo(reason='停止しました。'){
+  const session=current;
+  if(!session)return;
+  current=null;
+  $('bench').disabled=false;
+  clearInterval(session.interval);
+  if(session.stats)showStats(session);
+  clearTimeout(session.timer);
+  cancelAnimationFrame(session.frame);
+  session.worker?.terminate();
+  session.pending=null;
+  if(session.src){
+    session.src.onended=null;
+    session.src.stop();
+    session.src.disconnect();
+  }
+  $('seed').readOnly=false;
+  $('play').textContent='読み上げ開始';
+  $('play').disabled=false;
+  $('stop').disabled=true;
+  $('phase').textContent=reason;
+}
+async function togglePause(session){
+  $('play').disabled=true;
+  try{
+    if(session.paused)await audio.resume();
+    else await audio.suspend();
+    if(current!==session)return;
+    session.paused=!session.paused;
+    $('play').disabled=false;
+    $('play').textContent=session.paused?'再開':'一時停止';
+    if(session.paused){
+      cancelAnimationFrame(session.frame);
+      $('phase').textContent='一時停止中';
+      showStats(session);
+    }else if(session.src){
+      $('phase').textContent=session.phase;
+      session.refresh();
+    }else playWhenReady(session);
+  }catch{
+    if(current===session)stopSolo('再生状態を変更できませんでした。');
+  }
+}
+function lines(part,width){
+  const rows=[];
+  let from=0,mark=0;
+  while(from<part.text.length){
+    let to=Math.min(from+width,part.text.length);
+    if(to<part.text.length){
+      const comma=part.text.lastIndexOf('、',to-1);
+      if(comma-from>=width/2)to=comma+1;
+      else if(part.text.length-to<4)to=from+Math.ceil((part.text.length-from)/2);
+      while(to>from+1&&/[ゃゅょっーゎ。、]/.test(part.text[to]))to--;
+    }
+    while(mark<part.marks.length&&part.marks[mark][0]<from)mark++;
+    rows.push({text:part.text.slice(from,to),time:part.marks[mark]?.[1]??Infinity});
+    from=to;
+  }
+  return rows;
+}
+function showRows(before,now,after){
+  for(const [id,text] of Object.entries({before,now,after})){
+    if($(id).textContent!==text)$(id).textContent=text;
+  }
+}
+function columns(){
+  const node=$('spoken');
+  return Math.max(4,Math.min(24,Math.floor(node.clientWidth/parseFloat(getComputedStyle(node).fontSize))-1));
+}
+function playPart(session,part){
+  if(current!==session)return;
+  const width=columns();
+  let rows=lines(part,width),index=0;
+  session.width=width;
+  const buffer=audio.createBuffer(1,part.wave.length,part.rate);
+  buffer.copyToChannel(part.wave,0);
+  part.wave=null;
+  const src=audio.createBufferSource();
+  session.src=src;
+  src.buffer=buffer;
+  src.connect(audio.destination);
+  function refresh(){
+    if(current!==session||session.src!==src)return;
+    if(session.resize){
+      session.resize=false;
+      session.width=columns();
+      rows=lines(part,session.width);
+      if(session.pending)session.pending.preview=lines(session.pending,session.width)[0].text;
+      index=0;
+    }
+    while(rows[index+1]&&rows[index+1].time<=audio.currentTime-start)index++;
+    showRows(rows[index-1]?.text??session.previous.slice(-session.width),rows[index].text,
+      rows[index+1]?.text??session.pending?.preview??'');
+    if(!session.paused)session.frame=requestAnimationFrame(refresh);
+  }
+  src.onended=()=>{
+    src.disconnect();
+    if(current!==session||session.src!==src)return;
+    cancelAnimationFrame(session.frame);
+    session.src=null;
+    session.previous=rows[rows.length-1].text;
+    playWhenReady(session);
+  };
+  const start=audio.currentTime;
+  src.start();
+  recordPart(session,part,start,buffer.duration);
+  $('phase').textContent=session.phase=part.seed?'入力文を読み上げ中':'読み上げ中　続き '+(++session.count);
+  session.refresh=refresh;
+  refresh();
+  session.request();
+}
+function playWhenReady(session){
+  if(session.src||session.paused)return;
+  const part=session.pending;
+  if(!part){$('phase').textContent='続きを準備中…';return}
+  session.pending=null;
+  try{playPart(session,part)}catch{stopSolo('音声を再生できませんでした。')}
+}
+function accept(session,part){
+  if(current!==session)return;
+  if(part.error){
+    stopSolo(part.error==='silent'?'読み上げられる言葉を入力してください。':'音声を作れませんでした。');
+    return;
+  }
+  if(session.src)part.preview=lines(part,session.width)[0].text;
+  session.pending=part;
+  playWhenReady(session);
+}
+window.addEventListener('resize',()=>{
+  if(!current)return;
+  current.resize=true;
+  if(current.paused&&current.src)current.refresh();
+});
+$('play').onclick=async()=>{
+  if(current)return togglePause(current);
+  if(!ready||!canSpeak)return;
+  const text=$('seed').value.normalize('NFC').trim();
+  if(!text){$('msg').textContent='最初のひとことを入力してください。';return}
+  if(!valid(text))return;
+  if([...text].length>256){$('msg').textContent='最初のひとことは256文字以内で入力してください。';return}
+  const session=current={count:0,previous:'',pending:null,history:[],paused:false};
+  $('historyPanel').hidden=$('statsPanel').hidden=true;
+  sharing.reset();
+  $('bench').disabled=true;
+  $('seed').readOnly=true;
+  $('play').disabled=true;
+  $('stop').disabled=false;
+  showRows('','','');
+  $('phase').textContent='音声を準備中…';
+  try{
+    if(!audio||audio.state==='closed')audio=new AudioEngine();
+    await audio.resume();
+    if(current!==session)return;
+    if(location.protocol==='file:'||!window.Worker){
+      await getEngine();
+      if(current!==session)return;
+      const next=narrator(model,text,guide);
+      session.request=()=>{session.timer=setTimeout(()=>{
+        if(current!==session)return;
+        try{accept(session,next())}catch{stopSolo('音声を作れませんでした。')}
+      },10)};
+      session.request();
+    }else{
+      const worker=session.worker=new Worker('./story.js');
+      worker.onmessage=e=>accept(session,e.data);
+      worker.onerror=()=>{if(current===session)stopSolo('読み上げの準備に失敗しました。')};
+      session.request=()=>worker.postMessage(null);
+      worker.postMessage({buffer:modelBytes,seed:text});
+    }
+  }catch{if(session===current)stopSolo('音声を準備できませんでした。再読み込みしてください。')}
+};
+$('stop').onclick=()=>stopSolo();
+window.addEventListener('pagehide',()=>stopSolo());
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.isComposing)stopSolo()});
+function manual(){
+  $('file').hidden=false;
+  $('msg').textContent='transformer.bin を選択してください。';
+}
+$('file').onchange=async()=>{
+  const file=$('file').files[0];
+  if(!file)return;
+  try{load(await file.arrayBuffer())}catch{manual()}
+};
+if(location.protocol==='file:')manual();
+else fetch('./transformer.bin?v=13',{cache:'no-store'}).then(response=>{
+  if(!response.ok)throw Error();
+  return response.arrayBuffer();
+}).then(load).catch(manual);
+if(location.protocol!=='file:' && 'serviceWorker' in navigator){
+  navigator.serviceWorker.register('./sw.js')
+    .then(()=>navigator.serviceWorker.ready)
+    .then(()=>{$('offline').textContent='オフラインでも起動できます。'})
+    .catch(()=>{$('offline').textContent='オフライン保存は利用できません。'});
+}
+</script>
+</html>

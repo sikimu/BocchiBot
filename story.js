@@ -93,7 +93,7 @@ function narrator(model,seed,guide,{candidates=2}={}){
 }
 
 if(typeof document==='undefined'){
-  importScripts('./transformer.js','./voice/voice.js?v=10.1','./bunsetsu.js','./bunsetsu-data.js');
+  importScripts('./transformer.js','./voice/voice.js?v=room1','./bunsetsu.js','./bunsetsu-data.js');
   const guide=readBunsetsu(self.kanaPhrases);
   let next;
   self.onmessage=async({data})=>{
