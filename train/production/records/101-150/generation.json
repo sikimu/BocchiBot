@@ -1,0 +1,204 @@
+{
+ "candidate": {
+  "revision": "49be7b02499204e429e62ade309f9c31a22025a5",
+  "node": "v22.24.0",
+  "seconds": 12.2149,
+  "settings": {
+   "mode": "F",
+   "startSet": "candidate",
+   "starts": 50,
+   "numbers": [
+    2027,
+    42,
+    17
+   ],
+   "scenesPerRun": 20,
+   "selectionAcrossReplays": false,
+   "audio": false
+  },
+  "generatorSha256": "d414bbc138f9cd69e700343e7883a4c6e7ea28cf7aceda442c0d1b0141fa73ce",
+  "outputSha256": "26e31323f9ad07e201869527c858dd40a7a7fb129644faab11b2e72b0e63c018",
+  "metrics": {
+   "runs": 150,
+   "scenes": 3000,
+   "sentences": 14029,
+   "kanaCharacters": 411418,
+   "quotedSentences": 961,
+   "duplicateSentences": 13,
+   "revisitedScenes": 22,
+   "samePairAsPreviousVisit": 0,
+   "previouslyUsedPairs": 0,
+   "sameExitAsPreviousVisit": 0,
+   "memoryScenes": 12,
+   "meanKanaLength": 29.3263,
+   "medianKanaLength": 25,
+   "quotedSentencePct": 6.8501,
+   "duplicateSentencePct": 0.0927,
+   "repeatedPairPct": 0
+  },
+  "unvisited": [],
+  "duplicates": [
+   {
+    "seed": "さかなやの",
+    "number": 17,
+    "scene": 18,
+    "text": "路地の奥まで、家と家の間を縫うように歩いた。"
+   },
+   {
+    "seed": "さかなやの",
+    "number": 17,
+    "scene": 18,
+    "text": "両手を広げたら、両側の壁に届きそうだ。"
+   },
+   {
+    "seed": "しょうぼう",
+    "number": 42,
+    "scene": 20,
+    "text": "郵便局の窓口で、切手を一枚買うことにした。"
+   },
+   {
+    "seed": "ゆうびんやさん",
+    "number": 2027,
+    "scene": 15,
+    "text": "アルバムの最初のページに、家族が並んでいる。"
+   },
+   {
+    "seed": "ゆうびんやさん",
+    "number": 2027,
+    "scene": 15,
+    "text": "みんなよそゆきの服を着て、少し緊張している。"
+   },
+   {
+    "seed": "ようふくや",
+    "number": 2027,
+    "scene": 20,
+    "text": "珈琲の豆が、鉄の釜の中で雨の音を立てる。"
+   },
+   {
+    "seed": "ようふくや",
+    "number": 2027,
+    "scene": 20,
+    "text": "麻袋の横腹に、読めない国の言葉が刷ってある。"
+   },
+   {
+    "seed": "ながれぼし",
+    "number": 2027,
+    "scene": 15,
+    "text": "庭のトマトが、ひとつだけ赤くなった。"
+   },
+   {
+    "seed": "ながれぼし",
+    "number": 2027,
+    "scene": 16,
+    "text": "台所で、卵をひとつ白いお皿に割った。"
+   },
+   {
+    "seed": "すすきのは",
+    "number": 42,
+    "scene": 16,
+    "text": "博物館で、昔の町を丸ごと作った模型を見た。"
+   }
+  ]
+ },
+ "published": {
+  "revision": "49be7b02499204e429e62ade309f9c31a22025a5",
+  "node": "v22.24.0",
+  "seconds": 22.2022,
+  "settings": {
+   "mode": "F",
+   "startSet": "published",
+   "starts": 116,
+   "numbers": [
+    2027,
+    42,
+    17
+   ],
+   "scenesPerRun": 20,
+   "selectionAcrossReplays": false,
+   "audio": false
+  },
+  "generatorSha256": "d414bbc138f9cd69e700343e7883a4c6e7ea28cf7aceda442c0d1b0141fa73ce",
+  "outputSha256": "7b2cec162d9f94069c99dee64b4adac803f0b3ac20a58d32a2ca66080d403b99",
+  "metrics": {
+   "runs": 348,
+   "scenes": 6960,
+   "sentences": 32628,
+   "kanaCharacters": 961658,
+   "quotedSentences": 2185,
+   "duplicateSentences": 25,
+   "revisitedScenes": 63,
+   "samePairAsPreviousVisit": 0,
+   "previouslyUsedPairs": 0,
+   "sameExitAsPreviousVisit": 0,
+   "memoryScenes": 32,
+   "meanKanaLength": 29.4734,
+   "medianKanaLength": 25,
+   "quotedSentencePct": 6.6967,
+   "duplicateSentencePct": 0.0766,
+   "repeatedPairPct": 0
+  },
+  "unvisited": [],
+  "duplicates": [
+   {
+    "seed": "きのえだの",
+    "number": 42,
+    "scene": 16,
+    "text": "水車の回る音が、小屋の壁に響いていた。"
+   },
+   {
+    "seed": "えきの",
+    "number": 17,
+    "scene": 19,
+    "text": "屋根裏へのはしごを上ると、乾いた木の匂いがした。"
+   },
+   {
+    "seed": "てがみを",
+    "number": 17,
+    "scene": 19,
+    "text": "向こうの出口は、豆つぶほどの明るさだった。"
+   },
+   {
+    "seed": "あめのおとが",
+    "number": 17,
+    "scene": 12,
+    "text": "麦畑の向こうから、金色の波が押し寄せてきた。"
+   },
+   {
+    "seed": "いけの",
+    "number": 42,
+    "scene": 17,
+    "text": "月が屋根の上に出て、道が青くなった。"
+   },
+   {
+    "seed": "つばめが",
+    "number": 42,
+    "scene": 11,
+    "text": "燕がひらりと身を返して、軒下に飛びこんだ。"
+   },
+   {
+    "seed": "くさぶえを",
+    "number": 42,
+    "scene": 16,
+    "text": "隠れんぼで鬼になったので、柱に顔をつけて数えた。"
+   },
+   {
+    "seed": "すいしゃの",
+    "number": 2027,
+    "scene": 16,
+    "text": "郵便局の窓口で、切手を一枚買うことにした。"
+   },
+   {
+    "seed": "かきのきに",
+    "number": 42,
+    "scene": 19,
+    "text": "交差点で、向こう側の人たちと信号を待っていた。"
+   },
+   {
+    "seed": "しょうてんがいの",
+    "number": 17,
+    "scene": 11,
+    "text": "床屋の大きな鏡の前で、椅子が少し高くなった。"
+   }
+  ]
+ }
+}
