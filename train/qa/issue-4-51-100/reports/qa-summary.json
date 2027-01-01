@@ -1,0 +1,14 @@
+{
+  "candidates": 50,
+  "structuralPass": 50,
+  "editorialPass": 37,
+  "revisionRequired": 13,
+  "dependencyHold": 37,
+  "connectable": 0,
+  "adoptionPct": 0,
+  "routeSkeletons": 900,
+  "cartesianRenderings": 4992,
+  "acceptedIds": [],
+  "priorNonAdoptedCount": 41,
+  "priorDependencies": []
+}

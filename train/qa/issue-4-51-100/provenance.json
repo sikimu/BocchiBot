@@ -1,0 +1,27 @@
+{
+  "source": "49be7b02499204e429e62ade309f9c31a22025a5",
+  "base": "7b041aaff9634f3cc7c8d01a52d5c0eb8bbe573d",
+  "main": "a3d15f803ffa49c139e1df1c6751d84462dbe770",
+  "files": [
+    {
+      "path": "train/production/batches/06.json",
+      "sha256": "7a8ee52dc111b6da0c125f094782876ce0d93bd4867eeb7db1f3d8814e7a2073"
+    },
+    {
+      "path": "train/production/batches/07.json",
+      "sha256": "1e6c11ff6463c38bdf9ddc5170a295b18a7ef7fb6075e6fb2049575a3295b045"
+    },
+    {
+      "path": "train/production/batches/08.json",
+      "sha256": "3a15abbe5dfa9c733de959feecd6c8be441949ba16fbc3dd60b540aa0b3fb326"
+    },
+    {
+      "path": "train/production/batches/09.json",
+      "sha256": "222db748c70621a21697b918a2cdabd2e953796a35a40a75c4542882d1cd45c7"
+    },
+    {
+      "path": "train/production/batches/10.json",
+      "sha256": "0b53c2277aa845b7a49440ce8142fd964b7a17a7cb4295b502f85a5614b7e393"
+    }
+  ]
+}
