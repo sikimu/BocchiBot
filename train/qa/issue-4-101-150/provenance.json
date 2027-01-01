@@ -1,0 +1,36 @@
+{
+  "source": "b2de739bec26c1f9804c4688d1fbe857cbdbd437",
+  "priorQA": "fe460c1",
+  "files": [
+    {
+      "path": "train/production/batches/11.json",
+      "sha256": "ddbc1e059bc1969a511bef07160a92bdbb88784e544d11880ba390b501ea1d89"
+    },
+    {
+      "path": "train/production/batches/12.json",
+      "sha256": "ce58fb1edd5e3b8b7b6e0c00978c32b2277d9ee92818383d38c2ce9c4bb25add"
+    },
+    {
+      "path": "train/production/batches/13.json",
+      "sha256": "4ee0433cd7b7ed46e3c54808fae42341d58abf16aedb30e79c4e4fa17622c9b9"
+    },
+    {
+      "path": "train/production/batches/14.json",
+      "sha256": "4272a0ddfc107c313ab104ff21125c15d578c1f9570308f29a6d5d501194f56b"
+    },
+    {
+      "path": "train/production/batches/15.json",
+      "sha256": "35135a018b4fd2472660de6a2c25627e1b9d6452d06da7aa046b2116d6802950"
+    }
+  ],
+  "runtimeBase": "39ef077acf3ccc7bb8bbde91772753fc818060f9",
+  "qaBase": "fe460c1a0367cc697cd13c2cb545a08640555998",
+  "clockStartUTC": "2027-01-01T16:51:57+00:00",
+  "checkpointUTC": "2027-01-01T17:03:16.077460+00:00",
+  "elapsedWallSeconds": 679.07746,
+  "model": "GPT-6 (Astra/Codex)",
+  "tokenUsage": null,
+  "cost": null,
+  "mainUnchanged": "a3d15f803ffa49c139e1df1c6751d84462dbe770",
+  "baselineRevisionNote": "diagnostic files carry the local merge commit before synchronization to dc7425280bb31a581d17e085f64cc497c445be32; runtime tree is identical, 8173968f8479d10571b9735fd7cda3d48299a05d."
+}
