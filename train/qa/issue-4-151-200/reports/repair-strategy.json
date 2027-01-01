@@ -1,0 +1,1258 @@
+{
+  "method": "Hypothetically retarget PASS→REVISE edges to a distinct approved existing non-original scene; preserve 3 exits and exactly one original-scene exit. No text/graph changed. All 18 paths need fresh editorial+structural validation.",
+  "baselineConnectable": 9,
+  "allEditorialPass": 122,
+  "directBlockedBoundaryEdges": 41,
+  "singleEdgeScenarios": [
+    {
+      "from": "糸電話",
+      "to": "けん玉",
+      "newlyConnectable": [
+        "やもり",
+        "亀",
+        "凧",
+        "影絵",
+        "犬の散歩",
+        "糸電話",
+        "紙飛行機",
+        "縄跳び",
+        "金魚"
+      ],
+      "gain": 9
+    },
+    {
+      "from": "工事現場",
+      "to": "エレベーター",
+      "newlyConnectable": [
+        "傘屋",
+        "公衆電話",
+        "工事現場",
+        "時計塔",
+        "自転車",
+        "豆腐屋",
+        "靴屋",
+        "駄菓子屋"
+      ],
+      "gain": 8
+    },
+    {
+      "from": "布団",
+      "to": "ぬか漬け",
+      "newlyConnectable": [
+        "ろうそく",
+        "布団",
+        "引っ越し",
+        "柱時計",
+        "毛糸",
+        "貯金箱",
+        "靴下"
+      ],
+      "gain": 7
+    },
+    {
+      "from": "雛人形",
+      "to": "鯉のぼり",
+      "newlyConnectable": [
+        "七夕",
+        "初日の出",
+        "書き初め",
+        "節分",
+        "花火",
+        "虫の声",
+        "雛人形"
+      ],
+      "gain": 7
+    },
+    {
+      "from": "夕焼け",
+      "to": "貸しボート",
+      "newlyConnectable": [
+        "ロープウェイ",
+        "一両電車",
+        "夕焼け",
+        "峠の茶屋",
+        "湧き水",
+        "道しるべ"
+      ],
+      "gain": 6
+    },
+    {
+      "from": "オルゴール",
+      "to": "合唱",
+      "newlyConnectable": [
+        "オルゴール",
+        "動物園",
+        "手袋",
+        "水族館",
+        "観覧車"
+      ],
+      "gain": 5
+    },
+    {
+      "from": "焼き芋",
+      "to": "味噌汁",
+      "newlyConnectable": [
+        "あじさい",
+        "ふくろう",
+        "栗拾い",
+        "渡り鳥",
+        "焼き芋"
+      ],
+      "gain": 5
+    },
+    {
+      "from": "すすき",
+      "to": "金木犀",
+      "newlyConnectable": [
+        "すすき",
+        "彼岸花",
+        "月食",
+        "流れ星"
+      ],
+      "gain": 4
+    },
+    {
+      "from": "てんとう虫",
+      "to": "雀",
+      "newlyConnectable": [
+        "てんとう虫",
+        "とんぼ",
+        "山羊",
+        "蟻"
+      ],
+      "gain": 4
+    },
+    {
+      "from": "万年筆",
+      "to": "日めくり",
+      "newlyConnectable": [
+        "万年筆",
+        "栞",
+        "絵本",
+        "落書き"
+      ],
+      "gain": 4
+    },
+    {
+      "from": "海月",
+      "to": "兎",
+      "newlyConnectable": [
+        "海月",
+        "蟹",
+        "鳩",
+        "鴨"
+      ],
+      "gain": 4
+    },
+    {
+      "from": "紙風船",
+      "to": "ハーモニカ",
+      "newlyConnectable": [
+        "将棋",
+        "独楽",
+        "竹馬",
+        "紙風船"
+      ],
+      "gain": 4
+    },
+    {
+      "from": "金物屋",
+      "to": "植木市",
+      "newlyConnectable": [
+        "八百屋",
+        "郵便屋",
+        "金物屋",
+        "魚屋"
+      ],
+      "gain": 4
+    },
+    {
+      "from": "夜行バス",
+      "to": "地図",
+      "newlyConnectable": [
+        "夜行バス",
+        "寄席",
+        "運動会"
+      ],
+      "gain": 3
+    },
+    {
+      "from": "押し花",
+      "to": "すごろく",
+      "newlyConnectable": [
+        "万華鏡",
+        "押し花",
+        "鏡台"
+      ],
+      "gain": 3
+    },
+    {
+      "from": "日曜大工",
+      "to": "枕",
+      "newlyConnectable": [
+        "体重計",
+        "日曜大工",
+        "電球"
+      ],
+      "gain": 3
+    },
+    {
+      "from": "はんこ屋",
+      "to": "銀行の列",
+      "newlyConnectable": [
+        "はんこ屋",
+        "活版印刷"
+      ],
+      "gain": 2
+    },
+    {
+      "from": "図工室",
+      "to": "給食",
+      "newlyConnectable": [
+        "図工室",
+        "理科室"
+      ],
+      "gain": 2
+    },
+    {
+      "from": "外套",
+      "to": "風呂敷",
+      "newlyConnectable": [
+        "外套",
+        "風邪の日"
+      ],
+      "gain": 2
+    },
+    {
+      "from": "朝ごはん",
+      "to": "水筒",
+      "newlyConnectable": [
+        "ホットケーキ",
+        "朝ごはん"
+      ],
+      "gain": 2
+    },
+    {
+      "from": "蜂蜜",
+      "to": "かき氷",
+      "newlyConnectable": [
+        "菜の花",
+        "蜂蜜"
+      ],
+      "gain": 2
+    },
+    {
+      "from": "鍵束",
+      "to": "砂時計",
+      "newlyConnectable": [
+        "急須",
+        "鍵束"
+      ],
+      "gain": 2
+    },
+    {
+      "from": "鍾乳洞",
+      "to": "飛行機",
+      "newlyConnectable": [
+        "流木",
+        "鍾乳洞"
+      ],
+      "gain": 2
+    },
+    {
+      "from": "階段",
+      "to": "押し入れ",
+      "newlyConnectable": [
+        "玄関",
+        "階段"
+      ],
+      "gain": 2
+    },
+    {
+      "from": "しりとり",
+      "to": "あやとり",
+      "newlyConnectable": [
+        "しりとり"
+      ],
+      "gain": 1
+    },
+    {
+      "from": "みやげ物屋",
+      "to": "写真屋",
+      "newlyConnectable": [
+        "みやげ物屋"
+      ],
+      "gain": 1
+    },
+    {
+      "from": "パン工場",
+      "to": "鳩時計",
+      "newlyConnectable": [
+        "パン工場"
+      ],
+      "gain": 1
+    },
+    {
+      "from": "伝言",
+      "to": "長電話",
+      "newlyConnectable": [
+        "伝言"
+      ],
+      "gain": 1
+    },
+    {
+      "from": "保健室",
+      "to": "忘れ物",
+      "newlyConnectable": [
+        "保健室"
+      ],
+      "gain": 1
+    },
+    {
+      "from": "挨拶",
+      "to": "約束",
+      "newlyConnectable": [
+        "挨拶"
+      ],
+      "gain": 1
+    },
+    {
+      "from": "改札口",
+      "to": "駅弁",
+      "newlyConnectable": [
+        "改札口"
+      ],
+      "gain": 1
+    },
+    {
+      "from": "新聞",
+      "to": "俳句",
+      "newlyConnectable": [
+        "新聞"
+      ],
+      "gain": 1
+    },
+    {
+      "from": "旅行鞄",
+      "to": "路面電車",
+      "newlyConnectable": [
+        "旅行鞄"
+      ],
+      "gain": 1
+    },
+    {
+      "from": "梅干し",
+      "to": "お弁当",
+      "newlyConnectable": [
+        "梅干し"
+      ],
+      "gain": 1
+    },
+    {
+      "from": "洋服屋",
+      "to": "珈琲豆屋",
+      "newlyConnectable": [
+        "洋服屋"
+      ],
+      "gain": 1
+    },
+    {
+      "from": "田植え",
+      "to": "蛙の合唱",
+      "newlyConnectable": [
+        "田植え"
+      ],
+      "gain": 1
+    },
+    {
+      "from": "紙芝居",
+      "to": "牛乳配達",
+      "newlyConnectable": [
+        "紙芝居"
+      ],
+      "gain": 1
+    },
+    {
+      "from": "薄氷",
+      "to": "つくし",
+      "newlyConnectable": [
+        "薄氷"
+      ],
+      "gain": 1
+    },
+    {
+      "from": "表札",
+      "to": "絵はがき",
+      "newlyConnectable": [
+        "表札"
+      ],
+      "gain": 1
+    },
+    {
+      "from": "靴磨き",
+      "to": "質屋",
+      "newlyConnectable": [
+        "靴磨き"
+      ],
+      "gain": 1
+    },
+    {
+      "from": "餃子",
+      "to": "カレー",
+      "newlyConnectable": [
+        "餃子"
+      ],
+      "gain": 1
+    }
+  ],
+  "greedySequence": [
+    {
+      "edge": [
+        "糸電話",
+        "けん玉"
+      ],
+      "marginalGain": 9,
+      "newlyConnectable": [
+        "やもり",
+        "亀",
+        "凧",
+        "影絵",
+        "犬の散歩",
+        "糸電話",
+        "紙飛行機",
+        "縄跳び",
+        "金魚"
+      ],
+      "totalConnectable": 18
+    },
+    {
+      "edge": [
+        "工事現場",
+        "エレベーター"
+      ],
+      "marginalGain": 8,
+      "newlyConnectable": [
+        "傘屋",
+        "公衆電話",
+        "工事現場",
+        "時計塔",
+        "自転車",
+        "豆腐屋",
+        "靴屋",
+        "駄菓子屋"
+      ],
+      "totalConnectable": 26
+    },
+    {
+      "edge": [
+        "雛人形",
+        "鯉のぼり"
+      ],
+      "marginalGain": 7,
+      "newlyConnectable": [
+        "七夕",
+        "初日の出",
+        "書き初め",
+        "節分",
+        "花火",
+        "虫の声",
+        "雛人形"
+      ],
+      "totalConnectable": 33
+    },
+    {
+      "edge": [
+        "布団",
+        "ぬか漬け"
+      ],
+      "marginalGain": 7,
+      "newlyConnectable": [
+        "ろうそく",
+        "布団",
+        "引っ越し",
+        "柱時計",
+        "毛糸",
+        "貯金箱",
+        "靴下"
+      ],
+      "totalConnectable": 40
+    },
+    {
+      "edge": [
+        "夕焼け",
+        "貸しボート"
+      ],
+      "marginalGain": 6,
+      "newlyConnectable": [
+        "ロープウェイ",
+        "一両電車",
+        "夕焼け",
+        "峠の茶屋",
+        "湧き水",
+        "道しるべ"
+      ],
+      "totalConnectable": 46
+    },
+    {
+      "edge": [
+        "焼き芋",
+        "味噌汁"
+      ],
+      "marginalGain": 5,
+      "newlyConnectable": [
+        "あじさい",
+        "ふくろう",
+        "栗拾い",
+        "渡り鳥",
+        "焼き芋"
+      ],
+      "totalConnectable": 51
+    },
+    {
+      "edge": [
+        "オルゴール",
+        "合唱"
+      ],
+      "marginalGain": 5,
+      "newlyConnectable": [
+        "オルゴール",
+        "動物園",
+        "手袋",
+        "水族館",
+        "観覧車"
+      ],
+      "totalConnectable": 56
+    },
+    {
+      "edge": [
+        "金物屋",
+        "植木市"
+      ],
+      "marginalGain": 4,
+      "newlyConnectable": [
+        "八百屋",
+        "郵便屋",
+        "金物屋",
+        "魚屋"
+      ],
+      "totalConnectable": 60
+    },
+    {
+      "edge": [
+        "紙風船",
+        "ハーモニカ"
+      ],
+      "marginalGain": 4,
+      "newlyConnectable": [
+        "将棋",
+        "独楽",
+        "竹馬",
+        "紙風船"
+      ],
+      "totalConnectable": 64
+    },
+    {
+      "edge": [
+        "海月",
+        "兎"
+      ],
+      "marginalGain": 4,
+      "newlyConnectable": [
+        "海月",
+        "蟹",
+        "鳩",
+        "鴨"
+      ],
+      "totalConnectable": 68
+    },
+    {
+      "edge": [
+        "万年筆",
+        "日めくり"
+      ],
+      "marginalGain": 4,
+      "newlyConnectable": [
+        "万年筆",
+        "栞",
+        "絵本",
+        "落書き"
+      ],
+      "totalConnectable": 72
+    },
+    {
+      "edge": [
+        "てんとう虫",
+        "雀"
+      ],
+      "marginalGain": 4,
+      "newlyConnectable": [
+        "てんとう虫",
+        "とんぼ",
+        "山羊",
+        "蟻"
+      ],
+      "totalConnectable": 76
+    },
+    {
+      "edge": [
+        "すすき",
+        "金木犀"
+      ],
+      "marginalGain": 4,
+      "newlyConnectable": [
+        "すすき",
+        "彼岸花",
+        "月食",
+        "流れ星"
+      ],
+      "totalConnectable": 80
+    },
+    {
+      "edge": [
+        "日曜大工",
+        "枕"
+      ],
+      "marginalGain": 3,
+      "newlyConnectable": [
+        "体重計",
+        "日曜大工",
+        "電球"
+      ],
+      "totalConnectable": 83
+    },
+    {
+      "edge": [
+        "押し花",
+        "すごろく"
+      ],
+      "marginalGain": 3,
+      "newlyConnectable": [
+        "万華鏡",
+        "押し花",
+        "鏡台"
+      ],
+      "totalConnectable": 86
+    },
+    {
+      "edge": [
+        "夜行バス",
+        "地図"
+      ],
+      "marginalGain": 3,
+      "newlyConnectable": [
+        "夜行バス",
+        "寄席",
+        "運動会"
+      ],
+      "totalConnectable": 89
+    },
+    {
+      "edge": [
+        "階段",
+        "押し入れ"
+      ],
+      "marginalGain": 2,
+      "newlyConnectable": [
+        "玄関",
+        "階段"
+      ],
+      "totalConnectable": 91
+    },
+    {
+      "edge": [
+        "鍾乳洞",
+        "飛行機"
+      ],
+      "marginalGain": 2,
+      "newlyConnectable": [
+        "流木",
+        "鍾乳洞"
+      ],
+      "totalConnectable": 93
+    },
+    {
+      "edge": [
+        "鍵束",
+        "砂時計"
+      ],
+      "marginalGain": 2,
+      "newlyConnectable": [
+        "急須",
+        "鍵束"
+      ],
+      "totalConnectable": 95
+    },
+    {
+      "edge": [
+        "蜂蜜",
+        "かき氷"
+      ],
+      "marginalGain": 2,
+      "newlyConnectable": [
+        "菜の花",
+        "蜂蜜"
+      ],
+      "totalConnectable": 97
+    },
+    {
+      "edge": [
+        "朝ごはん",
+        "水筒"
+      ],
+      "marginalGain": 2,
+      "newlyConnectable": [
+        "ホットケーキ",
+        "朝ごはん"
+      ],
+      "totalConnectable": 99
+    },
+    {
+      "edge": [
+        "外套",
+        "風呂敷"
+      ],
+      "marginalGain": 2,
+      "newlyConnectable": [
+        "外套",
+        "風邪の日"
+      ],
+      "totalConnectable": 101
+    },
+    {
+      "edge": [
+        "図工室",
+        "給食"
+      ],
+      "marginalGain": 2,
+      "newlyConnectable": [
+        "図工室",
+        "理科室"
+      ],
+      "totalConnectable": 103
+    },
+    {
+      "edge": [
+        "はんこ屋",
+        "銀行の列"
+      ],
+      "marginalGain": 2,
+      "newlyConnectable": [
+        "はんこ屋",
+        "活版印刷"
+      ],
+      "totalConnectable": 105
+    },
+    {
+      "edge": [
+        "餃子",
+        "カレー"
+      ],
+      "marginalGain": 1,
+      "newlyConnectable": [
+        "餃子"
+      ],
+      "totalConnectable": 106
+    },
+    {
+      "edge": [
+        "靴磨き",
+        "質屋"
+      ],
+      "marginalGain": 1,
+      "newlyConnectable": [
+        "靴磨き"
+      ],
+      "totalConnectable": 107
+    },
+    {
+      "edge": [
+        "表札",
+        "絵はがき"
+      ],
+      "marginalGain": 1,
+      "newlyConnectable": [
+        "表札"
+      ],
+      "totalConnectable": 108
+    },
+    {
+      "edge": [
+        "薄氷",
+        "つくし"
+      ],
+      "marginalGain": 1,
+      "newlyConnectable": [
+        "薄氷"
+      ],
+      "totalConnectable": 109
+    },
+    {
+      "edge": [
+        "紙芝居",
+        "牛乳配達"
+      ],
+      "marginalGain": 1,
+      "newlyConnectable": [
+        "紙芝居"
+      ],
+      "totalConnectable": 110
+    },
+    {
+      "edge": [
+        "田植え",
+        "蛙の合唱"
+      ],
+      "marginalGain": 1,
+      "newlyConnectable": [
+        "田植え"
+      ],
+      "totalConnectable": 111
+    },
+    {
+      "edge": [
+        "洋服屋",
+        "珈琲豆屋"
+      ],
+      "marginalGain": 1,
+      "newlyConnectable": [
+        "洋服屋"
+      ],
+      "totalConnectable": 112
+    },
+    {
+      "edge": [
+        "梅干し",
+        "お弁当"
+      ],
+      "marginalGain": 1,
+      "newlyConnectable": [
+        "梅干し"
+      ],
+      "totalConnectable": 113
+    },
+    {
+      "edge": [
+        "旅行鞄",
+        "路面電車"
+      ],
+      "marginalGain": 1,
+      "newlyConnectable": [
+        "旅行鞄"
+      ],
+      "totalConnectable": 114
+    },
+    {
+      "edge": [
+        "新聞",
+        "俳句"
+      ],
+      "marginalGain": 1,
+      "newlyConnectable": [
+        "新聞"
+      ],
+      "totalConnectable": 115
+    },
+    {
+      "edge": [
+        "改札口",
+        "駅弁"
+      ],
+      "marginalGain": 1,
+      "newlyConnectable": [
+        "改札口"
+      ],
+      "totalConnectable": 116
+    },
+    {
+      "edge": [
+        "挨拶",
+        "約束"
+      ],
+      "marginalGain": 1,
+      "newlyConnectable": [
+        "挨拶"
+      ],
+      "totalConnectable": 117
+    },
+    {
+      "edge": [
+        "保健室",
+        "忘れ物"
+      ],
+      "marginalGain": 1,
+      "newlyConnectable": [
+        "保健室"
+      ],
+      "totalConnectable": 118
+    },
+    {
+      "edge": [
+        "伝言",
+        "長電話"
+      ],
+      "marginalGain": 1,
+      "newlyConnectable": [
+        "伝言"
+      ],
+      "totalConnectable": 119
+    },
+    {
+      "edge": [
+        "パン工場",
+        "鳩時計"
+      ],
+      "marginalGain": 1,
+      "newlyConnectable": [
+        "パン工場"
+      ],
+      "totalConnectable": 120
+    },
+    {
+      "edge": [
+        "みやげ物屋",
+        "写真屋"
+      ],
+      "marginalGain": 1,
+      "newlyConnectable": [
+        "みやげ物屋"
+      ],
+      "totalConnectable": 121
+    },
+    {
+      "edge": [
+        "しりとり",
+        "あやとり"
+      ],
+      "marginalGain": 1,
+      "newlyConnectable": [
+        "しりとり"
+      ],
+      "totalConnectable": 122
+    }
+  ],
+  "byBatch": [
+    {
+      "batch": 1,
+      "editorialPass": 8,
+      "revisionRequired": 2,
+      "connectable": 0,
+      "boundaryEdges": [
+        [
+          "工事現場",
+          "エレベーター"
+        ]
+      ]
+    },
+    {
+      "batch": 2,
+      "editorialPass": 9,
+      "revisionRequired": 1,
+      "connectable": 9,
+      "boundaryEdges": []
+    },
+    {
+      "batch": 3,
+      "editorialPass": 8,
+      "revisionRequired": 2,
+      "connectable": 0,
+      "boundaryEdges": [
+        [
+          "布団",
+          "ぬか漬け"
+        ],
+        [
+          "梅干し",
+          "お弁当"
+        ]
+      ]
+    },
+    {
+      "batch": 4,
+      "editorialPass": 9,
+      "revisionRequired": 1,
+      "connectable": 0,
+      "boundaryEdges": [
+        [
+          "糸電話",
+          "けん玉"
+        ]
+      ]
+    },
+    {
+      "batch": 5,
+      "editorialPass": 8,
+      "revisionRequired": 2,
+      "connectable": 0,
+      "boundaryEdges": [
+        [
+          "オルゴール",
+          "合唱"
+        ],
+        [
+          "夜行バス",
+          "地図"
+        ]
+      ]
+    },
+    {
+      "batch": 6,
+      "editorialPass": 5,
+      "revisionRequired": 5,
+      "connectable": 0,
+      "boundaryEdges": [
+        [
+          "はんこ屋",
+          "銀行の列"
+        ],
+        [
+          "パン工場",
+          "鳩時計"
+        ],
+        [
+          "紙芝居",
+          "牛乳配達"
+        ],
+        [
+          "靴磨き",
+          "質屋"
+        ]
+      ]
+    },
+    {
+      "batch": 7,
+      "editorialPass": 8,
+      "revisionRequired": 2,
+      "connectable": 0,
+      "boundaryEdges": [
+        [
+          "田植え",
+          "蛙の合唱"
+        ],
+        [
+          "雛人形",
+          "鯉のぼり"
+        ]
+      ]
+    },
+    {
+      "batch": 8,
+      "editorialPass": 7,
+      "revisionRequired": 3,
+      "connectable": 0,
+      "boundaryEdges": [
+        [
+          "外套",
+          "風呂敷"
+        ],
+        [
+          "押し花",
+          "すごろく"
+        ],
+        [
+          "鍵束",
+          "砂時計"
+        ]
+      ]
+    },
+    {
+      "batch": 9,
+      "editorialPass": 8,
+      "revisionRequired": 2,
+      "connectable": 0,
+      "boundaryEdges": [
+        [
+          "夕焼け",
+          "貸しボート"
+        ],
+        [
+          "鍾乳洞",
+          "飛行機"
+        ]
+      ]
+    },
+    {
+      "batch": 10,
+      "editorialPass": 7,
+      "revisionRequired": 3,
+      "connectable": 0,
+      "boundaryEdges": [
+        [
+          "焼き芋",
+          "味噌汁"
+        ],
+        [
+          "蜂蜜",
+          "かき氷"
+        ]
+      ]
+    },
+    {
+      "batch": 11,
+      "editorialPass": 5,
+      "revisionRequired": 5,
+      "connectable": 0,
+      "boundaryEdges": [
+        [
+          "洋服屋",
+          "珈琲豆屋"
+        ],
+        [
+          "金物屋",
+          "植木市"
+        ]
+      ]
+    },
+    {
+      "batch": 12,
+      "editorialPass": 5,
+      "revisionRequired": 5,
+      "connectable": 0,
+      "boundaryEdges": [
+        [
+          "しりとり",
+          "あやとり"
+        ],
+        [
+          "紙風船",
+          "ハーモニカ"
+        ]
+      ]
+    },
+    {
+      "batch": 13,
+      "editorialPass": 5,
+      "revisionRequired": 5,
+      "connectable": 0,
+      "boundaryEdges": [
+        [
+          "すすき",
+          "金木犀"
+        ],
+        [
+          "薄氷",
+          "つくし"
+        ]
+      ]
+    },
+    {
+      "batch": 14,
+      "editorialPass": 8,
+      "revisionRequired": 2,
+      "connectable": 0,
+      "boundaryEdges": [
+        [
+          "てんとう虫",
+          "雀"
+        ],
+        [
+          "海月",
+          "兎"
+        ]
+      ]
+    },
+    {
+      "batch": 15,
+      "editorialPass": 5,
+      "revisionRequired": 5,
+      "connectable": 0,
+      "boundaryEdges": [
+        [
+          "日曜大工",
+          "枕"
+        ],
+        [
+          "階段",
+          "押し入れ"
+        ]
+      ]
+    },
+    {
+      "batch": 16,
+      "editorialPass": 3,
+      "revisionRequired": 7,
+      "connectable": 0,
+      "boundaryEdges": [
+        [
+          "保健室",
+          "忘れ物"
+        ],
+        [
+          "図工室",
+          "給食"
+        ]
+      ]
+    },
+    {
+      "batch": 17,
+      "editorialPass": 3,
+      "revisionRequired": 7,
+      "connectable": 0,
+      "boundaryEdges": [
+        [
+          "みやげ物屋",
+          "写真屋"
+        ],
+        [
+          "改札口",
+          "駅弁"
+        ],
+        [
+          "旅行鞄",
+          "路面電車"
+        ]
+      ]
+    },
+    {
+      "batch": 18,
+      "editorialPass": 2,
+      "revisionRequired": 8,
+      "connectable": 0,
+      "boundaryEdges": [
+        [
+          "伝言",
+          "長電話"
+        ],
+        [
+          "挨拶",
+          "約束"
+        ]
+      ]
+    },
+    {
+      "batch": 19,
+      "editorialPass": 3,
+      "revisionRequired": 7,
+      "connectable": 0,
+      "boundaryEdges": [
+        [
+          "朝ごはん",
+          "水筒"
+        ],
+        [
+          "餃子",
+          "カレー"
+        ]
+      ]
+    },
+    {
+      "batch": 20,
+      "editorialPass": 6,
+      "revisionRequired": 4,
+      "connectable": 0,
+      "boundaryEdges": [
+        [
+          "万年筆",
+          "日めくり"
+        ],
+        [
+          "新聞",
+          "俳句"
+        ],
+        [
+          "表札",
+          "絵はがき"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "structuralPass": true,
+  "editorialApproval": false,
+  "scenes": 50,
+  "totalScenes": 159,
+  "batches": 5,
+  "templates": 600,
+  "expandedReadings": 900,
+  "duplicateReadings": 0,
+  "warnings": [],
+  "warningsTruncated": false
+}
