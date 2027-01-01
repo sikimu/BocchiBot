@@ -1,0 +1,11 @@
+{
+  "model": "GPT-6 / Astra",
+  "startedUTC": "2027-01-01T16:38:19+00:00",
+  "measurementCutoffUTC": "2027-01-01T16:48:35.795904+00:00",
+  "observedWallSeconds": 616.795904,
+  "scope": "Includes tool latency through reporting, excludes final publishing",
+  "tokens": null,
+  "cost": null,
+  "gpuTraining": 0,
+  "paidExternalAPI": 0
+}

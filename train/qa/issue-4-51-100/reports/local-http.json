@@ -1,0 +1,7 @@
+{
+  "httpStatus": 200,
+  "containsRoomTitle": true,
+  "containsNewOpening": true,
+  "servedPath": "worktree root",
+  "outsidePublication": false
+}

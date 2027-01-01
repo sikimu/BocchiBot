@@ -1,0 +1,10 @@
+{
+  "applied": false,
+  "changedEntry": "風→どんぐり",
+  "old": "通(かよ)った",
+  "new": "通(とお)った",
+  "unchangedScenes": 9,
+  "changedEntries": 1,
+  "rejectedSceneAlsoCorrected": "空→雷: 黒(ぐろ)→黒(くろ), but scene remains rejected",
+  "priorReviewMiss": true
+}
