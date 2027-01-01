@@ -46,7 +46,7 @@ function testPronunciation(){
   }
 }
 function testTopics(dict){
-  assert.equal(openings.length,125);
+  assert.equal(openings.length,141);
   for(const seed of RoomPaths.bySeed.keys())assert.ok(openings.includes(seed),seed);
   const completed=[],sentences=20;
   let quotes=0,questions=0;
@@ -118,7 +118,7 @@ function testLottery(dict){
 }
 async function testOfflineCache(){
   const scope='http://localhost/BocchiBot/',prefix='BocchiBot-'+scope+'-';
-  const stores=new Map([[prefix+'room-5',new Map()],['another-app-cache',new Map()]]),handlers={};
+  const stores=new Map([[prefix+'room-5',new Map()],[prefix+'room-6',new Map()],['another-app-cache',new Map()]]),handlers={};
   let claimed=false;
   const caches={
     async open(key){
@@ -136,7 +136,7 @@ async function testOfflineCache(){
   let pending;
   handlers.install({waitUntil(p){pending=p}});await pending;
   handlers.activate({waitUntil(p){pending=p}});await pending;
-  assert.ok(claimed&&!stores.has(prefix+'room-5')&&stores.has('another-app-cache'));
+  assert.ok(claimed&&!stores.has(prefix+'room-5')&&!stores.has(prefix+'room-6')&&stores.has('another-app-cache'));
   for(const file of ['index.html','rank-worker.js','rank/production.js','v14.html']){
     handlers.fetch({request:new Request(scope+file),respondWith(p){pending=p}});
     assert.equal(await (await pending).text(),read(file),file+' offline cache');

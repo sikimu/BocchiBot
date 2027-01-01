@@ -1,0 +1,6 @@
+{
+  "candidateSkeletons": 432,
+  "candidateRenderings": 6120,
+  "changedExitFullDestinationRenderings": 10368,
+  "note": "Includes all incoming edges from all 200 submitted scenes, including unadopted sources. Full-destination Cartesian enumeration for the 3 changed exits only; legacy 16 destinations reviewed by context, not full-template enumeration."
+}

@@ -6,12 +6,15 @@ const original=new Set('空 雨 鳥 風 花 道 坂 猫 川 夜 本 駅 海 手�
 const chapters=['garden','town','home','journey'].flatMap(name=>require('./'+name+'.js'));
 assert.equal(chapters.length,84); // Preserve the original chapters.
 const production=require('./production.js');
-assert.deepEqual(production,require('../train/qa/issue-4-01-50/accepted.json'));
-assert.equal(production.scenes.length,9);
+assert.deepEqual(production,require('../train/qa/issue-4-exit-recheck-03/accepted-combined.json'));
+const prior=require('../train/qa/issue-4-01-50/accepted.json');
+assert.deepEqual(production.scenes.slice(0,9),prior.scenes);
+assert.deepEqual(production.entries.slice(0,9),prior.entries);
+assert.equal(production.scenes.length,25);
 chapters.push(...production.scenes);
 assert.equal(byId.size,chapters.length);
 assert.equal(bySeed.size,chapters.length);
-assert.equal(links.size,109);
+assert.equal(links.size,125);
 
 const language=require('./phrasing.js');
 const stats=require('./phrasing-data.js');
