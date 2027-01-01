@@ -1,0 +1,34 @@
+{
+  "main": "a3d15f803ffa49c139e1df1c6751d84462dbe770",
+  "validator": "81eaf5b8358b5dc806a405acc8b59243c8eaf8e5",
+  "submission": "d94c97af4e822ead676bcb362fe63ccc62ae2f4f",
+  "first50": "d58eefc6f0b15b9bd91ae8bbab9f87090aaebdda",
+  "identicalAtBothSubmissions": true,
+  "files": [
+    {
+      "file": "train/production/batches/01.json",
+      "sha256": "1f7ffb987ed2931fde2be40483dfa21aaa2a07bdfbc1002f46c7f22630aae946",
+      "bytes": 20516
+    },
+    {
+      "file": "train/production/batches/02.json",
+      "sha256": "219c0e10296aff2923e299279c94595fdc428188be6fbe552ba230c34aba3d76",
+      "bytes": 19266
+    },
+    {
+      "file": "train/production/batches/03.json",
+      "sha256": "7d206dab0856cb32d2c86d5e5f87b568412a514b4cf42f9d60c6375c835bb615",
+      "bytes": 19057
+    },
+    {
+      "file": "train/production/batches/04.json",
+      "sha256": "5aa24e8ca4ceb5c0121d1d3d2917045df424ff7b3635dd29b516274248c55f1d",
+      "bytes": 19546
+    },
+    {
+      "file": "train/production/batches/05.json",
+      "sha256": "578448a06df1e51110abfe2f0ad233f341433888e971a38ce667dcd3d5ad37c6",
+      "bytes": 19803
+    }
+  ]
+}

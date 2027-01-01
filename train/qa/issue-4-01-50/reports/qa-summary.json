@@ -1,0 +1,23 @@
+{
+  "candidates": 50,
+  "structuralPass": 50,
+  "editorialPass": 42,
+  "revisionRequired": 8,
+  "dependencyHold": 33,
+  "integrationCandidates": 9,
+  "candidateAdoptionPct": 18.0,
+  "routeSkeletons": 900,
+  "cartesianRenderings": 7488,
+  "acceptedIds": [
+    "霧",
+    "山びこ",
+    "滝",
+    "苔",
+    "どんぐり",
+    "かかし",
+    "ひまわり",
+    "潮だまり",
+    "蜘蛛の巣"
+  ],
+  "method": "GPT-6 template/choice cross-check; product enumeration is structural coverage, not an independent human review or listening test."
+}
