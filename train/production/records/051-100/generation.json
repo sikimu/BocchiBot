@@ -1,8 +1,8 @@
 {
  "candidate": {
-  "revision": "b0b0e635a2bdcdc45b275ba1bc3c555b33cd752c",
+  "revision": "60f7fd7122f48928988b168b519ba08c6690f041",
   "node": "v22.24.0",
-  "seconds": 15.7872,
+  "seconds": 15.4894,
   "settings": {
    "mode": "F",
    "startSet": "candidate",
@@ -17,12 +17,12 @@
    "audio": false
   },
   "generatorSha256": "d414bbc138f9cd69e700343e7883a4c6e7ea28cf7aceda442c0d1b0141fa73ce",
-  "outputSha256": "1defed6715ead89fe1fe4c7c5ff29c26a0c1b9d607083c004326a7f59f9809d8",
+  "outputSha256": "744c503c860b64f656b4290b109c15b54f8435ee532f8509b895912574e5c848",
   "metrics": {
    "runs": 150,
    "scenes": 3000,
-   "sentences": 14060,
-   "kanaCharacters": 422425,
+   "sentences": 14061,
+   "kanaCharacters": 422796,
    "quotedSentences": 936,
    "duplicateSentences": 16,
    "revisitedScenes": 22,
@@ -30,9 +30,9 @@
    "previouslyUsedPairs": 0,
    "sameExitAsPreviousVisit": 0,
    "memoryScenes": 12,
-   "meanKanaLength": 30.0445,
+   "meanKanaLength": 30.0687,
    "medianKanaLength": 26,
-   "quotedSentencePct": 6.6572,
+   "quotedSentencePct": 6.6567,
    "duplicateSentencePct": 0.1138,
    "repeatedPairPct": 0
   },
@@ -89,8 +89,8 @@
    {
     "seed": "かえるのこえ",
     "number": 17,
-    "scene": 16,
-    "text": "月が屋根の上に出て、道が青くなった。"
+    "scene": 13,
+    "text": "池のほとりで、赤いうきがひとつ上下していた。"
    },
    {
     "seed": "わきみずを",
@@ -101,9 +101,9 @@
   ]
  },
  "published": {
-  "revision": "b0b0e635a2bdcdc45b275ba1bc3c555b33cd752c",
+  "revision": "60f7fd7122f48928988b168b519ba08c6690f041",
   "node": "v22.24.0",
-  "seconds": 21.5703,
+  "seconds": 21.8825,
   "settings": {
    "mode": "F",
    "startSet": "published",
@@ -118,12 +118,12 @@
    "audio": false
   },
   "generatorSha256": "d414bbc138f9cd69e700343e7883a4c6e7ea28cf7aceda442c0d1b0141fa73ce",
-  "outputSha256": "20c8627ce71fa8fb1e06b6a96daf7cdb53d7e86ad2f431f9fb6da3f2b3d1b327",
+  "outputSha256": "ec72c38ecc41f7d711d81770295031914bab64d5acbd4df99b55c2f98e0bed92",
   "metrics": {
    "runs": 348,
    "scenes": 6960,
    "sentences": 32628,
-   "kanaCharacters": 978069,
+   "kanaCharacters": 978554,
    "quotedSentences": 2126,
    "duplicateSentences": 31,
    "revisitedScenes": 53,
@@ -131,7 +131,7 @@
    "previouslyUsedPairs": 0,
    "sameExitAsPreviousVisit": 0,
    "memoryScenes": 33,
-   "meanKanaLength": 29.9764,
+   "meanKanaLength": 29.9912,
    "medianKanaLength": 26,
    "quotedSentencePct": 6.5159,
    "duplicateSentencePct": 0.095,
