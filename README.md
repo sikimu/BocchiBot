@@ -4,7 +4,7 @@
 
 [sikimuAI](https://github.com/sikimu/sikimuAI/tree/f95a606f230de99df52d7a26c1d472af86cb1488) から独立した一人語り専用の文字生成AIです。
 「ふたりのわかいしんし」のまま「読み上げ開始」を押すと始まります。学習したひらがなと「ー。、」の範囲で書き換えられます。
-v12.1は、青空文庫の115作家・1,944作品を20周学習したv12の2層モデルを使います。文頭に多い言葉や「まどの」「そとを」のような直前の二つのまとまりから続きを選び、同じ出だしや語尾が続きにくいようにしました。話の筋や文法が崩れることがあります。[生成例の比較と学習時間の記録](train/research.md)
+v13は青空文庫の1,808作品から選んだ5万区間を2周学習したモデルです。文頭に多い言葉や「まどの」「そとを」のような直前の二つのまとまりから続きを選び、同じ出だしや語尾が続きにくいようにしています。話の筋や文法が崩れることがあります。[生成例の比較と学習時間の記録](train/research.md)
 
 ## 試す
 
@@ -26,9 +26,19 @@ HTTPS または localhost で「オフラインでも起動できます」と表
 
 国立国会図書館の振り仮名注釈コーパスから作成した[ひらがな本文のZIP](raw/ndl-bocchi/BocchiBot-NDL-kana.zip)（58,765,272文字）を収録しています。[出典と変換手順](raw/ndl-bocchi/README.md)と[集計結果](raw/ndl-bocchi/summary.json)も参照できます。
 
+### v13のモデルを選んだ条件
+
+96作品を評価用に取り分け、残りから5万区間を抽出しました。共通の初期モデルを1周学習してから、5条件でそれぞれ同じ範囲をもう1周学習しました。未学習作品の次の1文字の正解率が最も高かった全層・バッチ8の `all-b8-fast/epoch-001.bin` が配信用の `transformer.bin` です。[5条件の測定結果](train/v13-comparison.json)
+
+```sh
+python train/compare.py --fine-tune --segments 50000 --out raw/ndl-bocchi/runs/v13-comparison
+```
+
+未使用の出力先を指定します。v12とv12.1の重みは [models/transformer-v12.bin](models/transformer-v12.bin) に残しています。
+
 ### 配信モデルから短時間で追加学習する
 
-v12の重みから始める場合は、CUDA対応のPyTorchとNumPyを使って次のどちらかを実行します。出力は新しいフォルダに保存され、配信用の `transformer.bin` は変わりません。
+v13の重みから始める場合は、CUDA対応のPyTorchとNumPyを使って次のどちらかを実行します。出力は新しいフォルダに保存され、配信用の `transformer.bin` は変わりません。この例では評価用に取り分けた作品も含めて全文を学習します。
 
 ```sh
 python train/epochs.py --epochs 1 --layers 2 --width 192 --bucket --batch-size 8 --fast --init-from transformer.bin --lr 0.0001 --out raw/ndl-bocchi/runs/tune-all
@@ -51,7 +61,7 @@ CUDA対応のPyTorchとNumPyを使い、リポジトリのルートから未使�
 python train/epochs.py --epochs 20 --layers 2 --width 192 --batch-size 4 --bucket --out raw/ndl-bocchi/runs/two-192-b4-20
 ```
 
-文脈は最大256文字で、長さ別にまとめて1周58,653ステップ、合計1,173,060ステップ学習しました。配信用モデルは20周目の `epoch-020.bin` です。学習データから固定抽出した同じ1,024組で、次の1文字の正解率はv11の32.13%からv12の36.45%になりました。未知の作品や生成文の自然さはこの数値では評価できません。[v12の全20周の結果](train/v12-metrics.json)
+文脈は最大256文字で、長さ別にまとめて1周58,653ステップ、合計1,173,060ステップ学習しました。v12のモデルは20周目の `epoch-020.bin` です。学習データから固定抽出した同じ1,024組で、次の1文字の正解率はv11の32.13%からv12の36.45%になりました。未知の作品や生成文の自然さはこの数値では評価できません。[v12の全20周の結果](train/v12-metrics.json)
 
 ### v11と同じ条件で学習する
 
@@ -150,7 +160,7 @@ python train/prepare.py
 
 ## Transformer
 
-v12の配信用Transformerは2層、各層1ヘッド、幅192、FFN幅768、固定の正弦波位置情報、RMSNorm、因果マスクを使います。917,376パラメータで、ファイルは3,669,816バイトです。
+v12とv13のTransformerは2層、各層1ヘッド、幅192、FFN幅768、固定の正弦波位置情報、RMSNorm、因果マスクを使います。917,376パラメータで、ファイルは3,669,816バイトです。
 開始記号を使わず、直近256文字までを予測に使います。位置と文字の射影を別々に事前計算して再利用します。
 v11 の transformer.bin は829,952パラメータ、3,320,107バイト。TRF2、JSON長（uint32 LE）、辞書・幅・文脈長のJSON、
 E・QKV・O・A・B・U の順に行優先のfloat32 LEを格納します。量子化なし。推論は transformer.js で実行します。
