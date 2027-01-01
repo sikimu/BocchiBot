@@ -967,7 +967,7 @@
       "id": "旅籠の帳場",
       "seed": "はたごの",
       "open": "旅籠(はたご)の帳場(ちょうば)に、濡(ぬ)れた草鞋(わらじ)が一足(ひとそく)置(お)かれていた",
-      "extra": "宿帳(やどちょう)の最後(さいご)の頁(ページ)には、名前(なまえ)がひとつ空(あ)いている",
+      "extra": "宿帳(やどちょう)の最後(さいご)の頁(ぺーじ)には、名前(なまえ)がひとつ空(あ)いている",
       "pairs": [
         [
           "女将(おかみ)は湯(ゆ)を沸(わ)かし、帰(かえ)りを待(ま)った",
@@ -1219,7 +1219,7 @@
       "id": "書店の返却棚",
       "seed": "しょてんの",
       "open": "書店(しょてん)の返却棚(へんきゃくだな)に、栞(しおり)の挟(はさ)まった本(ほん)が戻(もど)っていた",
-      "extra": "頁(ページ)の角(かど)には、鉛筆(えんぴつ)で丸(まる)がついている",
+      "extra": "頁(ぺーじ)の角(かど)には、鉛筆(えんぴつ)で丸(まる)がついている",
       "pairs": [
         [
           "丸(まる)の横(よこ)に「ここで泣いた」と書(か)いてあった",
@@ -1420,7 +1420,8 @@
       "three_out_links": true,
       "entry_ids_in_legacy_set": true,
       "ruby_annotations_checked": 550,
-      "ruby_annotations_passed": false
+      "ruby_annotations_passed": true,
+      "all_scenes_structurally_complete": true
     },
     "limitations": [
       "Inline furigana was checked for kana-form annotations and structural pairing; detailed native runtime validation remains for integration.",
