@@ -1,0 +1,458 @@
+{
+  "schema": 1,
+  "method": "No repairs; metadata/container adaptation only",
+  "models": {
+    "Luna": {
+      "intake": {
+        "structuralPass": false,
+        "firstError": "停留所の待合室 pair 0.0 missing reading or invalid dialogue: 傘(かさ)を閉(と)じた子(こ)が、ベンチの端(はし)を空(あ)けた"
+      },
+      "rows": [
+        {
+          "id": "停留所の待合室",
+          "seedPrefixPass": true,
+          "expandedPairCount": 3,
+          "min12PairVariantsPass": false,
+          "threePairsPass": true,
+          "threeExitsPass": true,
+          "old16ExitCount": 1,
+          "unknownTargets": [],
+          "missingEntry": true,
+          "exitCopiesOfBody": [
+            "雨",
+            "継ぎ目の小皿",
+            "石段の踊り場"
+          ],
+          "readingGrammarPass": false,
+          "readingGrammarIssues": [
+            {
+              "line": 2,
+              "pattern": "傘(かさ)を閉(と)じた子(こ)が、ベンチの端(はし)を空(あ)けた",
+              "error": "停留所の待合室/2 missing reading or invalid dialogue: 傘(かさ)を閉(と)じた子(こ)が、ベンチの端(はし)を空(あ)けた"
+            }
+          ],
+          "dialoguePairCount": 0,
+          "authoredBodyQuotedTemplates": 0,
+          "bodyTemplates": 8,
+          "firstAlternativeKanaMean": 22.25,
+          "lengthMetricCaveat": "First alternative; strips unknown unannotated characters; compare only after reading passes"
+        },
+        {
+          "id": "継ぎ目の小皿",
+          "seedPrefixPass": true,
+          "expandedPairCount": 3,
+          "min12PairVariantsPass": false,
+          "threePairsPass": true,
+          "threeExitsPass": true,
+          "old16ExitCount": 1,
+          "unknownTargets": [],
+          "missingEntry": true,
+          "exitCopiesOfBody": [
+            "本",
+            "鉋の作業台",
+            "水門の鍵"
+          ],
+          "readingGrammarPass": true,
+          "readingGrammarIssues": [],
+          "dialoguePairCount": 0,
+          "authoredBodyQuotedTemplates": 0,
+          "bodyTemplates": 8,
+          "firstAlternativeKanaMean": 23.875,
+          "lengthMetricCaveat": "First alternative; strips unknown unannotated characters; compare only after reading passes"
+        },
+        {
+          "id": "鉋の作業台",
+          "seedPrefixPass": true,
+          "expandedPairCount": 3,
+          "min12PairVariantsPass": false,
+          "threePairsPass": true,
+          "threeExitsPass": true,
+          "old16ExitCount": 1,
+          "unknownTargets": [],
+          "missingEntry": true,
+          "exitCopiesOfBody": [
+            "道",
+            "夜更けの洗濯店",
+            "雲の標本箱"
+          ],
+          "readingGrammarPass": true,
+          "readingGrammarIssues": [],
+          "dialoguePairCount": 1,
+          "authoredBodyQuotedTemplates": 1,
+          "bodyTemplates": 8,
+          "firstAlternativeKanaMean": 25.5,
+          "lengthMetricCaveat": "First alternative; strips unknown unannotated characters; compare only after reading passes"
+        },
+        {
+          "id": "夜更けの洗濯店",
+          "seedPrefixPass": true,
+          "expandedPairCount": 3,
+          "min12PairVariantsPass": false,
+          "threePairsPass": true,
+          "threeExitsPass": true,
+          "old16ExitCount": 1,
+          "unknownTargets": [],
+          "missingEntry": true,
+          "exitCopiesOfBody": [
+            "夜",
+            "見つからない楽譜",
+            "郵便受けの赤"
+          ],
+          "readingGrammarPass": false,
+          "readingGrammarIssues": [
+            {
+              "line": 7,
+              "pattern": "店主(てんしゅ)は戸(と)を開(あ)け、猫(ねこ)のために古(ふる)いタオルを敷(し)いた",
+              "error": "夜更けの洗濯店/7 missing reading or invalid dialogue: 店主(てんしゅ)は戸(と)を開(あ)け、猫(ねこ)のために古(ふる)いタオルを敷(し)いた"
+            }
+          ],
+          "dialoguePairCount": 1,
+          "authoredBodyQuotedTemplates": 1,
+          "bodyTemplates": 8,
+          "firstAlternativeKanaMean": 24.875,
+          "lengthMetricCaveat": "First alternative; strips unknown unannotated characters; compare only after reading passes"
+        },
+        {
+          "id": "見つからない楽譜",
+          "seedPrefixPass": true,
+          "expandedPairCount": 3,
+          "min12PairVariantsPass": false,
+          "threePairsPass": true,
+          "threeExitsPass": true,
+          "old16ExitCount": 1,
+          "unknownTargets": [],
+          "missingEntry": true,
+          "exitCopiesOfBody": [
+            "駅",
+            "風見鶏の屋根",
+            "小舟の修理場"
+          ],
+          "readingGrammarPass": false,
+          "readingGrammarIssues": [
+            {
+              "line": 0,
+              "pattern": "見(み)つからない楽譜(がくふ)を探(さが)して、私は空(から)の譜面台(ふめんだい)を何度(なんど)も確(たし)かめた",
+              "error": "見つからない楽譜/0 missing reading or invalid dialogue: 見(み)つからない楽譜(がくふ)を探(さが)して、私は空(から)の譜面台(ふめんだい)を何度(なんど)も確(たし)かめた"
+            }
+          ],
+          "dialoguePairCount": 1,
+          "authoredBodyQuotedTemplates": 1,
+          "bodyTemplates": 8,
+          "firstAlternativeKanaMean": 25.5,
+          "lengthMetricCaveat": "First alternative; strips unknown unannotated characters; compare only after reading passes"
+        }
+      ],
+      "summary": {
+        "scenes": 5,
+        "seedPrefixPass": 5,
+        "min12PairVariantsPass": 0,
+        "readingGrammarPass": 2,
+        "readingGrammarFailedTemplates": 3,
+        "unknownTargets": 0,
+        "missingEntries": 5,
+        "exitCopiesOfBody": 15,
+        "dialoguePairs": 3,
+        "authoredBodyQuotedTemplates": 3,
+        "bodyTemplates": 40
+      }
+    },
+    "Sol": {
+      "intake": {
+        "structuralPass": false,
+        "firstError": "雨宿りの停留所 seed must prefix every opening"
+      },
+      "rows": [
+        {
+          "id": "雨宿りの停留所",
+          "seedPrefixPass": false,
+          "expandedPairCount": 3,
+          "min12PairVariantsPass": false,
+          "threePairsPass": true,
+          "threeExitsPass": true,
+          "old16ExitCount": 0,
+          "unknownTargets": [
+            "洗濯屋",
+            "パン屋"
+          ],
+          "missingEntry": true,
+          "exitCopiesOfBody": [],
+          "readingGrammarPass": false,
+          "readingGrammarIssues": [
+            {
+              "line": 3,
+              "pattern": "「中身(なかみ)は大丈夫(だいじょうぶ)ですか」と聞(き)くと、「パンより私(わたし)の靴(くつ)が心配(しんぱい)」と笑(わら)った",
+              "error": "雨宿りの停留所/3 missing reading or invalid dialogue: 「中身(なかみ)は大丈夫(だいじょうぶ)ですか」と聞(き)くと、「パンより私(わたし)の靴(くつ)が心配(しんぱい)」と笑(わら)った"
+            }
+          ],
+          "dialoguePairCount": 1,
+          "authoredBodyQuotedTemplates": 1,
+          "bodyTemplates": 8,
+          "firstAlternativeKanaMean": 26,
+          "lengthMetricCaveat": "First alternative; strips unknown unannotated characters; compare only after reading passes"
+        },
+        {
+          "id": "金継ぎの小皿",
+          "seedPrefixPass": false,
+          "expandedPairCount": 3,
+          "min12PairVariantsPass": false,
+          "threePairsPass": true,
+          "threeExitsPass": true,
+          "old16ExitCount": 0,
+          "unknownTargets": [
+            "家",
+            "陶房"
+          ],
+          "missingEntry": true,
+          "exitCopiesOfBody": [],
+          "readingGrammarPass": true,
+          "readingGrammarIssues": [],
+          "dialoguePairCount": 2,
+          "authoredBodyQuotedTemplates": 4,
+          "bodyTemplates": 8,
+          "firstAlternativeKanaMean": 25.5,
+          "lengthMetricCaveat": "First alternative; strips unknown unannotated characters; compare only after reading passes"
+        },
+        {
+          "id": "大工の鉋",
+          "seedPrefixPass": false,
+          "expandedPairCount": 3,
+          "min12PairVariantsPass": false,
+          "threePairsPass": true,
+          "threeExitsPass": true,
+          "old16ExitCount": 0,
+          "unknownTargets": [
+            "家具屋",
+            "家"
+          ],
+          "missingEntry": true,
+          "exitCopiesOfBody": [],
+          "readingGrammarPass": false,
+          "readingGrammarIssues": [
+            {
+              "line": 2,
+              "pattern": "「見(み)ていてもいいですか」と聞(き)くと、「ここなら安全(あんぜん)ですよ」と線(せん)の外(そと)を指(さ)した",
+              "error": "大工の鉋/2 missing reading or invalid dialogue: 「見(み)ていてもいいですか」と聞(き)くと、「ここなら安全(あんぜん)ですよ」と線(せん)の外(そと)を指(さ)した"
+            },
+            {
+              "line": 7,
+              "pattern": "「切(き)りすぎないんですね」と言(い)うと、「戻(もど)せませんから」と答(こた)え、木目(もくめ)を確(たし)かめた",
+              "error": "大工の鉋/7 missing reading or invalid dialogue: 「切(き)りすぎないんですね」と言(い)うと、「戻(もど)せませんから」と答(こた)え、木目(もくめ)を確(たし)かめた"
+            }
+          ],
+          "dialoguePairCount": 2,
+          "authoredBodyQuotedTemplates": 2,
+          "bodyTemplates": 8,
+          "firstAlternativeKanaMean": 28.75,
+          "lengthMetricCaveat": "First alternative; strips unknown unannotated characters; compare only after reading passes"
+        },
+        {
+          "id": "夜の洗濯屋",
+          "seedPrefixPass": true,
+          "expandedPairCount": 3,
+          "min12PairVariantsPass": false,
+          "threePairsPass": true,
+          "threeExitsPass": true,
+          "old16ExitCount": 1,
+          "unknownTargets": [
+            "家"
+          ],
+          "missingEntry": true,
+          "exitCopiesOfBody": [],
+          "readingGrammarPass": false,
+          "readingGrammarIssues": [
+            {
+              "line": 4,
+              "pattern": "畳(たた)んだシャツから、家(いえ)とは違(ちが)う石(せっ)けんの匂(にお)いがした",
+              "error": "夜の洗濯屋/4 missing reading or invalid dialogue: 畳(たた)んだシャツから、家(いえ)とは違(ちが)う石(せっ)けんの匂(にお)いがした"
+            },
+            {
+              "line": 6,
+              "pattern": "窓(まど)の中(なか)では赤(あか)いハンカチがいつも先頭(せんとう)だった",
+              "error": "夜の洗濯屋/6 missing reading or invalid dialogue: 窓(まど)の中(なか)では赤(あか)いハンカチがいつも先頭(せんとう)だった"
+            },
+            {
+              "line": 8,
+              "pattern": "洗濯物(せんたくもの)を抱(かか)えて出(で)ると、最終(さいしゅう)バスの停留所(ていりゅうじょ)に灯(あか)りがあった",
+              "error": "夜の洗濯屋/8 missing reading or invalid dialogue: 洗濯物(せんたくもの)を抱(かか)えて出(で)ると、最終(さいしゅう)バスの停留所(ていりゅうじょ)に灯(あか)りがあった"
+            }
+          ],
+          "dialoguePairCount": 1,
+          "authoredBodyQuotedTemplates": 1,
+          "bodyTemplates": 8,
+          "firstAlternativeKanaMean": 29.125,
+          "lengthMetricCaveat": "First alternative; strips unknown unannotated characters; compare only after reading passes"
+        },
+        {
+          "id": "失くした楽譜",
+          "seedPrefixPass": false,
+          "expandedPairCount": 3,
+          "min12PairVariantsPass": false,
+          "threePairsPass": true,
+          "threeExitsPass": true,
+          "old16ExitCount": 2,
+          "unknownTargets": [],
+          "missingEntry": true,
+          "exitCopiesOfBody": [],
+          "readingGrammarPass": false,
+          "readingGrammarIssues": [
+            {
+              "line": 1,
+              "pattern": "譜面台(ふめんだい)の脚(あし)のそばには、消(け)しゴムのくずが残(のこ)っている",
+              "error": "失くした楽譜/1 missing reading or invalid dialogue: 譜面台(ふめんだい)の脚(あし)のそばには、消(け)しゴムのくずが残(のこ)っている"
+            }
+          ],
+          "dialoguePairCount": 2,
+          "authoredBodyQuotedTemplates": 3,
+          "bodyTemplates": 8,
+          "firstAlternativeKanaMean": 27.875,
+          "lengthMetricCaveat": "First alternative; strips unknown unannotated characters; compare only after reading passes"
+        }
+      ],
+      "summary": {
+        "scenes": 5,
+        "seedPrefixPass": 1,
+        "min12PairVariantsPass": 0,
+        "readingGrammarPass": 1,
+        "readingGrammarFailedTemplates": 7,
+        "unknownTargets": 7,
+        "missingEntries": 5,
+        "exitCopiesOfBody": 0,
+        "dialoguePairs": 8,
+        "authoredBodyQuotedTemplates": 11,
+        "bodyTemplates": 40
+      }
+    },
+    "Astra": {
+      "intake": {
+        "version": 1,
+        "structuralPass": true,
+        "editorialApproval": false,
+        "scenes": 5,
+        "totalScenes": 105,
+        "batches": 1,
+        "templates": 60,
+        "expandedReadings": 90,
+        "duplicateReadings": 0,
+        "warnings": [],
+        "warningsTruncated": false
+      },
+      "rows": [
+        {
+          "id": "雨宿り停留所",
+          "seedPrefixPass": true,
+          "expandedPairCount": 12,
+          "min12PairVariantsPass": true,
+          "threePairsPass": true,
+          "threeExitsPass": true,
+          "old16ExitCount": 1,
+          "unknownTargets": [],
+          "missingEntry": false,
+          "exitCopiesOfBody": [],
+          "readingGrammarPass": true,
+          "readingGrammarIssues": [],
+          "dialoguePairCount": 1,
+          "authoredBodyQuotedTemplates": 1,
+          "bodyTemplates": 8,
+          "firstAlternativeKanaMean": 28.5,
+          "lengthMetricCaveat": "First alternative; strips unknown unannotated characters; compare only after reading passes"
+        },
+        {
+          "id": "金継ぎ皿",
+          "seedPrefixPass": true,
+          "expandedPairCount": 12,
+          "min12PairVariantsPass": true,
+          "threePairsPass": true,
+          "threeExitsPass": true,
+          "old16ExitCount": 1,
+          "unknownTargets": [],
+          "missingEntry": false,
+          "exitCopiesOfBody": [],
+          "readingGrammarPass": true,
+          "readingGrammarIssues": [],
+          "dialoguePairCount": 1,
+          "authoredBodyQuotedTemplates": 1,
+          "bodyTemplates": 8,
+          "firstAlternativeKanaMean": 29.875,
+          "lengthMetricCaveat": "First alternative; strips unknown unannotated characters; compare only after reading passes"
+        },
+        {
+          "id": "大工の鉋",
+          "seedPrefixPass": true,
+          "expandedPairCount": 12,
+          "min12PairVariantsPass": true,
+          "threePairsPass": true,
+          "threeExitsPass": true,
+          "old16ExitCount": 1,
+          "unknownTargets": [],
+          "missingEntry": false,
+          "exitCopiesOfBody": [],
+          "readingGrammarPass": true,
+          "readingGrammarIssues": [],
+          "dialoguePairCount": 1,
+          "authoredBodyQuotedTemplates": 1,
+          "bodyTemplates": 8,
+          "firstAlternativeKanaMean": 28,
+          "lengthMetricCaveat": "First alternative; strips unknown unannotated characters; compare only after reading passes"
+        },
+        {
+          "id": "夜の洗濯屋",
+          "seedPrefixPass": true,
+          "expandedPairCount": 12,
+          "min12PairVariantsPass": true,
+          "threePairsPass": true,
+          "threeExitsPass": true,
+          "old16ExitCount": 1,
+          "unknownTargets": [],
+          "missingEntry": false,
+          "exitCopiesOfBody": [],
+          "readingGrammarPass": true,
+          "readingGrammarIssues": [],
+          "dialoguePairCount": 1,
+          "authoredBodyQuotedTemplates": 1,
+          "bodyTemplates": 8,
+          "firstAlternativeKanaMean": 31.125,
+          "lengthMetricCaveat": "First alternative; strips unknown unannotated characters; compare only after reading passes"
+        },
+        {
+          "id": "失くした楽譜",
+          "seedPrefixPass": true,
+          "expandedPairCount": 12,
+          "min12PairVariantsPass": true,
+          "threePairsPass": true,
+          "threeExitsPass": true,
+          "old16ExitCount": 1,
+          "unknownTargets": [],
+          "missingEntry": false,
+          "exitCopiesOfBody": [],
+          "readingGrammarPass": true,
+          "readingGrammarIssues": [],
+          "dialoguePairCount": 1,
+          "authoredBodyQuotedTemplates": 1,
+          "bodyTemplates": 8,
+          "firstAlternativeKanaMean": 28.375,
+          "lengthMetricCaveat": "First alternative; strips unknown unannotated characters; compare only after reading passes"
+        }
+      ],
+      "summary": {
+        "scenes": 5,
+        "seedPrefixPass": 5,
+        "min12PairVariantsPass": 5,
+        "readingGrammarPass": 5,
+        "readingGrammarFailedTemplates": 0,
+        "unknownTargets": 0,
+        "missingEntries": 0,
+        "exitCopiesOfBody": 0,
+        "dialoguePairs": 5,
+        "authoredBodyQuotedTemplates": 5,
+        "bodyTemplates": 40
+      }
+    }
+  },
+  "lunaFull50Preservation": {
+    "count": 50,
+    "scenesWithAllExitsCopied": 50,
+    "scenesWithOnlyThreeExpandedPairs": 50,
+    "editorialApprovalFromPriorSolReview": 0,
+    "note": "0/50 means no scene approved in first review, not zero literary merit or a model capability score."
+  }
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "file": "luna-50.json",
+    "revision": "87a91ac732c486ce3cac83cef807d292d0e4ee15",
+    "source": "rank/pilots/luna-50.json",
+    "sha256": "8399df29555f96ee2c09a2f6d1fe1217f9eac78dd631b28c0aeae5758f3a3a9a",
+    "bytes": 81024
+  },
+  {
+    "file": "sol-a.js",
+    "revision": "adc97e7ca280aa8511e46cfd1bbc3fb32fe5cccd",
+    "source": "rank/sol-comparison-a.js",
+    "sha256": "2b87d252a4477872af58dbe9c23633f60d6c22076145d4f424b4e018795f0cde",
+    "bytes": 3059
+  },
+  {
+    "file": "sol-b.js",
+    "revision": "adc97e7ca280aa8511e46cfd1bbc3fb32fe5cccd",
+    "source": "rank/sol-comparison-b.js",
+    "sha256": "c68cdaca4c6f0fcb018b4cafd8193e4c78d17cb17932524b5f50fed3563b091b",
+    "bytes": 4750
+  },
+  {
+    "file": "astra-five.json",
+    "revision": "a12881857f42381c06a8bd8d126794a577caf989",
+    "source": "train/comparisons/astra-five/scenes.json",
+    "sha256": "afa6ca90cc99a41ba63fdc9e204b86ad25cf72ba8a1839fd73a1513c19adac48",
+    "bytes": 11125
+  },
+  {
+    "file": "sol-luna-review.md",
+    "revision": "e68c3dae25c934ed338b3755f2b0a2c73305a25a",
+    "source": "rank/pilots/sol-luna-review.md",
+    "sha256": "bc2fcaf7d4f7d00ba700c5707ec720b4148328d6a4d0b9a953ea547fed7c6312",
+    "bytes": 2491
+  },
+  {
+    "file": "sol-luna-review.csv",
+    "revision": "e68c3dae25c934ed338b3755f2b0a2c73305a25a",
+    "source": "rank/pilots/sol-luna-review.csv",
+    "sha256": "87f361110899eadd1688a8b3c46f35d5b913870103345856c2dc2bd369cd3e1e",
+    "bytes": 13077
+  }
+]
