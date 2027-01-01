@@ -1,0 +1,37 @@
+[
+  {
+    "script": "rank/test_chapters.cjs",
+    "seconds": 0.239,
+    "exitCode": 0,
+    "stdout": "100 scenes, 336 additional exits, 1008 templates, 1524 readings (14–41 characters), 1008 expanded pairs, 6912 four/five-sentence combinations\n",
+    "stderr": ""
+  },
+  {
+    "script": "rank/test_room.cjs",
+    "seconds": 3.948,
+    "exitCode": 0,
+    "stdout": "空をぼんやりと眺めているうちに、向かいの家の屋根の上をゆっくり流れていた真っ白な雲が、少しずつ形を変えて大きな鳥のように見えてきた。\nさっきの雲の形を、指で空に描いてみた。\n目を閉じてなぞってみると、今度は少しまるくなった。\n雲のふちに、ほんの少し色がついているように見えた。\n虹が町の端から端まで、大きな弧を描いていた。\n437 complete scenes, mean 4.65 sentences.\n116 openings, subtitles, speech, lip sync and offline files passed.\n",
+    "stderr": ""
+  },
+  {
+    "script": "rank/test_replay.cjs",
+    "seconds": 0.086,
+    "exitCode": 0,
+    "stdout": "Room draw, playback, discarded prefetch, storage and replay checked.\n",
+    "stderr": ""
+  },
+  {
+    "script": "train/test_playback.cjs",
+    "seconds": 0.118,
+    "exitCode": 0,
+    "stdout": "Playback, pause, history, X draft and timing checks passed.\n",
+    "stderr": ""
+  },
+  {
+    "script": "train/test_story.cjs",
+    "seconds": 3.551,
+    "exitCode": 0,
+    "stdout": "ふたりのわかいしんし 42496\nが、はいっていった。 39424\nふたりがそこへいくと、そのころもうじぶんがそんなことをたしかめた。 114432\nするということは、いまさらなんのためにとおもった。 93696\nどうしたんですか 34816\nどうしてもそのとき、みぎのまえあしをあげている。 91648\nうまはあしをとめていた。 50432\nひだりのてをかけると、そのときはじめて、かれのことばになる。 117760\nいいてんきです 29184\nからそのゆびをくわえていた。 52480\nゆびのさきでわらった。 44032\nてんきがいいところを、ふいにかのじょはこたえた。 84480\n",
+    "stderr": ""
+  }
+]
