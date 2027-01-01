@@ -17,7 +17,7 @@ batch,id,author_model,editor_model,revision,status,reading,causality,transition,
 12,手品,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,独立QAの指摘で靴の持ち主と対局までの経緯を明示
 12,将棋,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,誤った読みを修正／不自然な前置きを招く形を解消
 12,なぞなぞ,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,問題として成り立つ文に直した／独立QAの指摘で翌朝への飛びを解消
-12,しりとり,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,聞いてわかりにくい引用を直し、雪の日から夜へつながるようにした
+12,しりとり,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,聞いてわかりにくい引用を直し、雪の日から夜へつながるようにした／明かりを消した部屋から宛先までの時間を補う
 12,あやとり,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,独立QAの指摘で糸がほどけても通る出口に変更
 13,流れ星,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,意味の曖昧な結びを具体的にした／誤った読みを修正
 13,月食,claude-opus-5-6,claude-opus-5-6(自己推敲),1,候補,pass,pass,pass,pass,12,初稿のまま通読合格
@@ -30,9 +30,9 @@ batch,id,author_model,editor_model,revision,status,reading,causality,transition,
 13,れんげ,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,「れんげばたけ」の読みを指定／選択肢の一方で動詞が合わない文を修正／独立QAの指摘で山へ行く経緯を明示
 13,藤棚,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,誤った読みを修正／独立QAの指摘でどの組み合わせでも通る文に変更
 14,蟻,claude-opus-5-6,claude-opus-5-6(自己推敲),1,候補,pass,pass,pass,pass,12,初稿のまま通読合格
-14,とんぼ,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,表現・読みの調整
+14,とんぼ,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,「空の虫籠」の読みを「から」に直した
 14,てんとう虫,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,生成器の表記変換で「テントう虫」になるため書き出しを漢字表記に変更
-14,雀,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,独立QAの指摘で次の朝になったことを明示
+14,雀,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,独立QAの指摘で次の朝になったことを明示／宛先の駅のホームまでの移動を補う
 14,鳩,claude-opus-5-6,claude-opus-5-6(自己推敲),1,候補,pass,pass,pass,pass,12,初稿のまま通読合格
 14,鴨,claude-opus-5-6,claude-opus-5-6(自己推敲),1,候補,pass,pass,pass,pass,12,初稿のまま通読合格
 14,蟹,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,既存の蝶の文と似た表現を変更

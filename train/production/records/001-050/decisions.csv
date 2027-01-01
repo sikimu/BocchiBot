@@ -39,7 +39,7 @@ batch,id,author_model,editor_model,revision,status,reading,causality,transition,
 04,縄跳び,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,独立QAの指摘で紙飛行機への移動を明示
 04,紙飛行機,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,枝にとまった分岐の後で矛盾する出口を修正
 04,凧,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,状態文の自動変形を避けた
-05,動物園,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,表現・読みの調整
+05,動物園,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,「お父さん」の読みを直した
 05,水族館,claude-opus-5-6,claude-opus-5-6(自己推敲),1,候補,pass,pass,pass,pass,12,初稿のまま通読合格
 05,夜行バス,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,「すみません」と起きた、の不自然な接続を修正
 05,地図,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,独立QAの指摘で地図を持って出かける動きを明示

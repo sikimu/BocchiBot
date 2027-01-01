@@ -1,8 +1,8 @@
 {
  "candidate": {
-  "revision": "60f7fd7122f48928988b168b519ba08c6690f041",
+  "revision": "832e10f3d639d8f35526a4dd3465ad174df91355",
   "node": "v22.24.0",
-  "seconds": 15.2878,
+  "seconds": 18.1682,
   "settings": {
    "mode": "F",
    "startSet": "candidate",
@@ -101,9 +101,9 @@
   ]
  },
  "published": {
-  "revision": "60f7fd7122f48928988b168b519ba08c6690f041",
+  "revision": "832e10f3d639d8f35526a4dd3465ad174df91355",
   "node": "v22.24.0",
-  "seconds": 21.837,
+  "seconds": 24.4992,
   "settings": {
    "mode": "F",
    "startSet": "published",

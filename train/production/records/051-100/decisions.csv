@@ -11,7 +11,7 @@ batch,id,author_model,editor_model,revision,status,reading,causality,transition,
 06,紙芝居,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,既存の洗濯物の文と似た出口を変更し、「小さな」を削減
 07,初日の出,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,土手にいるため「家に入る」を「帰る」に直した
 07,書き初め,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,つぼみから満開への飛びを解消
-07,節分,claude-opus-5-6,claude-opus-5-6(自己推敲),1,候補,pass,pass,pass,pass,12,初稿のまま通読合格
+07,節分,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,宛先の朝日と時刻が合わないため変更
 07,雛人形,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,語順と読みを調整し、「小さな」を削減／誤った読みを修正／独立QAの指摘で出口を鯉のぼりからアルバムへ変更／独立QAの指摘で桜が散る時期までの経過を明示
 07,鯉のぼり,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,独立QAの指摘で助数詞の読みを修正
 07,田植え,claude-opus-5-6,claude-opus-5-6(自己推敲),1,候補,pass,pass,pass,pass,12,初稿のまま通読合格
@@ -47,5 +47,5 @@ batch,id,author_model,editor_model,revision,status,reading,causality,transition,
 10,菜の花,claude-opus-5-6,claude-opus-5-6(自己推敲),1,候補,pass,pass,pass,pass,12,初稿のまま通読合格
 10,蜂蜜,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,主語の足りない会話文を補った／自動前置きが不自然に付くため修正
 10,かき氷,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,比喩が先に立ってわかりにくい出口を修正／独立QAの指摘で「空」の読みを修正
-10,すいか,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,独立QAの指摘で翌年への飛びを去年の話に変更
+10,すいか,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,独立QAの指摘で翌年への飛びを去年の話に変更／宛先の雨の小道までの季節と移動を補う
 10,あじさい,claude-opus-5-6,claude-opus-5-6(自己推敲),1,候補,pass,pass,pass,pass,12,初稿のまま通読合格
