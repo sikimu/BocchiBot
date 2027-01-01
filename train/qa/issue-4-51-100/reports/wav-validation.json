@@ -1,0 +1,13 @@
+{
+  "channels": 1,
+  "sampleWidthBytes": 2,
+  "sampleRate": 24000,
+  "frames": 332170,
+  "durationSeconds": 13.840416666666666,
+  "compression": "NONE",
+  "bytes": 664384,
+  "sha256": "1dc262da6842442b41d1dced5e4a586134ecd3752fadeb4aaca54a9634060523",
+  "decodedBy": "Python wave",
+  "actualAudiblePlaybackVerified": false,
+  "subjectiveListeningVerified": false
+}

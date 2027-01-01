@@ -1,6 +1,6 @@
 import csv,hashlib,itertools,json,pathlib,re
 p=pathlib.Path(__file__).parent
-bs=[json.loads((p/f'input/{n:02}.json').read_text()) for n in range(6,11)]
+bs=[json.loads((p/f'revised-input/{n:02}.json').read_text()) for n in range(6,11)]
 rows=[r for b in bs for r in b['scenes']];entries=[e for b in bs for e in b['entries']]
 review=json.loads((p/'review.json').read_text());bad=review['revisions'];base=set(json.loads((p/'base-ids.json').read_text())['ids'])
 prior=list(csv.DictReader((p.parent/'issue-4-01-50/scene-decisions.csv').open()))
@@ -12,7 +12,7 @@ while True:
  if not blocked:break
  holds.update(blocked);kept-=blocked.keys()
 with (p/'scene-decisions.csv').open('w',newline='') as f:
- w=csv.writer(f);w.writerow(['number','scene','structure','editorial','integration','evidence_path','finding','required_revision','dependency','notes'])
+ w=csv.writer(f,lineterminator="\n");w.writerow(['number','scene','structure','editorial','integration','evidence_path','finding','required_revision','dependency','notes'])
  for i,r in enumerate(rows):
   d=bad.get(r['id'],['18経路・選択肢横断','今回の基準で必須修正を認めず',''])
   w.writerow([i+51,r['id'],'PASS','REVISE' if r['id'] in bad else 'PASS','CANDIDATE' if r['id'] in kept else 'REVISE' if r['id'] in bad else 'HOLD',*d,holds.get(r['id'],''),review['notes'][i]])
@@ -23,7 +23,7 @@ def forms(s):
 def plain(s):return re.sub(r'\([^()]*\)','',s)
 by={r['id']:r for r in rows};count=0
 with (p/'route-coverage.csv').open('w',newline='') as f:
- w=csv.writer(f);w.writerow(['scene','pair','exit','extra','renderings','sha256','editorial'])
+ w=csv.writer(f,lineterminator="\n");w.writerow(['scene','pair','exit','extra','renderings','sha256','editorial'])
  for r in rows:
   for n,pair in enumerate(r['pairs'],1):
    for to,out in r['out'].items():

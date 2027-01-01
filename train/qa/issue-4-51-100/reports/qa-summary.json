@@ -1,9 +1,9 @@
 {
   "candidates": 50,
   "structuralPass": 50,
-  "editorialPass": 37,
-  "revisionRequired": 13,
-  "dependencyHold": 37,
+  "editorialPass": 35,
+  "revisionRequired": 15,
+  "dependencyHold": 35,
   "connectable": 0,
   "adoptionPct": 0,
   "routeSkeletons": 900,
