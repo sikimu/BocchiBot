@@ -1414,18 +1414,23 @@
   ],
   "self_check": {
     "checked": {
-      "count": 50,
+      "candidate_count": 50,
       "unique_ids": 50,
-      "three_pair_branches": true,
-      "three_out_links": true,
-      "entry_ids_in_legacy_set": true,
-      "ruby_annotations_checked": 550,
-      "ruby_annotations_passed": true,
-      "all_scenes_structurally_complete": true
+      "collisions_with_100_existing_scene_ids": 0,
+      "three_pair_branches_per_candidate": true,
+      "three_out_links_per_candidate": true,
+      "proposed_entries_use_legacy_ids": true,
+      "seed_matches_open_reading": true,
+      "max_line_length_without_punctuation": 35,
+      "min_line_length_without_punctuation": 15,
+      "furigana_annotations_checked": 2979,
+      "furigana_annotations_kana_valid": true,
+      "all_candidate_ids_reached_by_candidate_graph_links": true
     },
-    "limitations": [
-      "Inline furigana was checked for kana-form annotations and structural pairing; detailed native runtime validation remains for integration.",
-      "Scene text is a first-pass pilot and requires Sol editorial, reading, continuity, and duplicate review before adoption."
+    "pending": [
+      "Sol editorial review for prose quality, reading naturalness, emotional pacing, and continuity",
+      "Astra integration and runtime validation in the reader",
+      "Playback, timing, and backward-compatibility checks through the deployed reader"
     ]
   }
 }
