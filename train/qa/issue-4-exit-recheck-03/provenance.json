@@ -84,5 +84,12 @@
       "old": "1ec084c6f11b98a65e7e4fae2be2a14b5c350992fe3cf0e666d35c95838fc514",
       "new": "1ec084c6f11b98a65e7e4fae2be2a14b5c350992fe3cf0e666d35c95838fc514"
     }
-  }
+  },
+  "model": "GPT-6 (Astra/Codex)",
+  "reportUTC": "2027-01-01T22:51:18.325268+00:00",
+  "elapsedWallSeconds": 584.325268,
+  "tokenUsage": null,
+  "cost": null,
+  "environmentRecovery": "workspace was empty on reattach; restored published QA from GitHub before edits",
+  "checkpoint": "e99fe80233a9ca0ac8493fca1511e07a119f10fb"
 }
