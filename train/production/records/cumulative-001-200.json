@@ -1,0 +1,95 @@
+{
+ "intake": {
+  "version": 1,
+  "structuralPass": true,
+  "editorialApproval": false,
+  "scenes": 200,
+  "totalScenes": 300,
+  "batches": 20,
+  "templates": 2400,
+  "expandedReadings": 3647,
+  "duplicateReadings": 0,
+  "warnings": [],
+  "warningsTruncated": false
+ },
+ "candidate": {
+  "revision": "d94c97af4e822ead676bcb362fe63ccc62ae2f4f",
+  "node": "v22.24.0",
+  "seconds": 26.7759,
+  "settings": {
+   "mode": "F",
+   "startSet": "candidate",
+   "starts": 200,
+   "numbers": [
+    2027,
+    42,
+    17
+   ],
+   "scenesPerRun": 20,
+   "selectionAcrossReplays": false,
+   "audio": false
+  },
+  "generatorSha256": "d414bbc138f9cd69e700343e7883a4c6e7ea28cf7aceda442c0d1b0141fa73ce",
+  "outputSha256": "579699ce9417dddd59d50adef45bbb3d143310f450c4d6fce3812265e09ce7bc",
+  "metrics": {
+   "runs": 600,
+   "scenes": 12000,
+   "sentences": 56182,
+   "kanaCharacters": 1689379,
+   "quotedSentences": 3915,
+   "duplicateSentences": 10,
+   "revisitedScenes": 57,
+   "samePairAsPreviousVisit": 0,
+   "previouslyUsedPairs": 0,
+   "sameExitAsPreviousVisit": 0,
+   "memoryScenes": 48,
+   "meanKanaLength": 30.0698,
+   "medianKanaLength": 26,
+   "quotedSentencePct": 6.9684,
+   "duplicateSentencePct": 0.0178,
+   "repeatedPairPct": 0
+  },
+  "unvisited": []
+ },
+ "published": {
+  "revision": "d94c97af4e822ead676bcb362fe63ccc62ae2f4f",
+  "node": "v22.24.0",
+  "seconds": 17.1681,
+  "settings": {
+   "mode": "F",
+   "startSet": "published",
+   "starts": 116,
+   "numbers": [
+    2027,
+    42,
+    17
+   ],
+   "scenesPerRun": 20,
+   "selectionAcrossReplays": false,
+   "audio": false
+  },
+  "generatorSha256": "d414bbc138f9cd69e700343e7883a4c6e7ea28cf7aceda442c0d1b0141fa73ce",
+  "outputSha256": "6dbd30f581ebf71cec16733ba4045065a2992a2d1f64c500f1ddaf67635cbf50",
+  "metrics": {
+   "runs": 348,
+   "scenes": 6960,
+   "sentences": 32668,
+   "kanaCharacters": 982085,
+   "quotedSentences": 2208,
+   "duplicateSentences": 12,
+   "revisitedScenes": 43,
+   "samePairAsPreviousVisit": 0,
+   "previouslyUsedPairs": 0,
+   "sameExitAsPreviousVisit": 0,
+   "memoryScenes": 24,
+   "meanKanaLength": 30.0626,
+   "medianKanaLength": 26,
+   "quotedSentencePct": 6.7589,
+   "duplicateSentencePct": 0.0367,
+   "repeatedPairPct": 0
+  },
+  "unvisited": [
+   "靴下"
+  ]
+ }
+}

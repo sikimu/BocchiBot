@@ -1,8 +1,8 @@
 {
  "candidate": {
-  "revision": "c80660a7e72c7b8ee35a4ee32ec57e686159b656",
+  "revision": "d94c97af4e822ead676bcb362fe63ccc62ae2f4f",
   "node": "v22.24.0",
-  "seconds": 10.9162,
+  "seconds": 21.8797,
   "settings": {
    "mode": "F",
    "startSet": "candidate",
@@ -17,7 +17,7 @@
    "audio": false
   },
   "generatorSha256": "d414bbc138f9cd69e700343e7883a4c6e7ea28cf7aceda442c0d1b0141fa73ce",
-  "outputSha256": "7487caebad7cc2bb37e3ac9947eef87bcb13c8b0913d2ec019af65d290a12d30",
+  "outputSha256": "00662d669b508b231adf1178fcd53917aabfb30a326d83742863315e0cf586d4",
   "metrics": {
    "runs": 150,
    "scenes": 3000,
@@ -101,9 +101,9 @@
   ]
  },
  "published": {
-  "revision": "c80660a7e72c7b8ee35a4ee32ec57e686159b656",
+  "revision": "d94c97af4e822ead676bcb362fe63ccc62ae2f4f",
   "node": "v22.24.0",
-  "seconds": 20.1135,
+  "seconds": 34.5386,
   "settings": {
    "mode": "F",
    "startSet": "published",
@@ -118,7 +118,7 @@
    "audio": false
   },
   "generatorSha256": "d414bbc138f9cd69e700343e7883a4c6e7ea28cf7aceda442c0d1b0141fa73ce",
-  "outputSha256": "10df4d3491412af8ea28fabc1313055ff9980aacb40c157446759d842c711059",
+  "outputSha256": "990c38e0f2f2dc75cc8f21ba0a8c0821a66767efd563e8f69f525d2982bbcefb",
   "metrics": {
    "runs": 348,
    "scenes": 6960,

@@ -10,11 +10,11 @@ batch,id,author_model,editor_model,revision,status,reading,causality,transition,
 01,エレベーター,claude-opus-5-6,claude-opus-5-6(自己推敲),1,候補,pass,pass,pass,pass,12,初稿のまま通読合格
 01,和菓子屋,claude-opus-5-6,claude-opus-5-6(自己推敲),1,候補,pass,pass,pass,pass,12,初稿のまま通読合格
 02,霧,claude-opus-5-6,claude-opus-5-6(自己推敲),1,候補,pass,pass,pass,pass,12,初稿のまま通読合格
-02,雷,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,回数を重ねて数える動作に直し、重複した「そう言って」を削除
+02,雷,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,回数を重ねて数える動作に直し、重複した「そう言って」を削除／誤った読みを修正
 02,山びこ,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,「その時突然、返ってきた声は」となる不整合を修正
 02,滝,claude-opus-5-6,claude-opus-5-6(自己推敲),1,候補,pass,pass,pass,pass,12,初稿のまま通読合格
 02,苔,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,自動前置きとの重なりを避けた
-02,どんぐり,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,帰宅後に森へ戻る出口と時間が矛盾したため修正
+02,どんぐり,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,帰宅後に森へ戻る出口と時間が矛盾したため修正／誤った読みを修正
 02,かかし,claude-opus-5-6,claude-opus-5-6(自己推敲),1,候補,pass,pass,pass,pass,12,初稿のまま通読合格
 02,ひまわり,claude-opus-5-6,claude-opus-5-6(自己推敲),1,候補,pass,pass,pass,pass,12,初稿のまま通読合格
 02,潮だまり,claude-opus-5-6,claude-opus-5-6(自己推敲),1,候補,pass,pass,pass,pass,12,初稿のまま通読合格

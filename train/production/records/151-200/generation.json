@@ -1,0 +1,204 @@
+{
+ "candidate": {
+  "revision": "d94c97af4e822ead676bcb362fe63ccc62ae2f4f",
+  "node": "v22.24.0",
+  "seconds": 20.8112,
+  "settings": {
+   "mode": "F",
+   "startSet": "candidate",
+   "starts": 50,
+   "numbers": [
+    2027,
+    42,
+    17
+   ],
+   "scenesPerRun": 20,
+   "selectionAcrossReplays": false,
+   "audio": false
+  },
+  "generatorSha256": "d414bbc138f9cd69e700343e7883a4c6e7ea28cf7aceda442c0d1b0141fa73ce",
+  "outputSha256": "42f7892f5fb74a9f9824e612052218acdb351a6708fe643297383439e66749bc",
+  "metrics": {
+   "runs": 150,
+   "scenes": 3000,
+   "sentences": 14056,
+   "kanaCharacters": 429778,
+   "quotedSentences": 944,
+   "duplicateSentences": 10,
+   "revisitedScenes": 25,
+   "samePairAsPreviousVisit": 0,
+   "previouslyUsedPairs": 0,
+   "sameExitAsPreviousVisit": 0,
+   "memoryScenes": 17,
+   "meanKanaLength": 30.5761,
+   "medianKanaLength": 26,
+   "quotedSentencePct": 6.716,
+   "duplicateSentencePct": 0.0711,
+   "repeatedPairPct": 0
+  },
+  "unvisited": [],
+  "duplicates": [
+   {
+    "seed": "りかしつの",
+    "number": 17,
+    "scene": 14,
+    "text": "麦畑の向こうから、金色の波が押し寄せてきた。"
+   },
+   {
+    "seed": "りかしつの",
+    "number": 17,
+    "scene": 14,
+    "text": "あぜ道のところで波はふたつに分かれた。"
+   },
+   {
+    "seed": "りょこうか",
+    "number": 2027,
+    "scene": 13,
+    "text": "図書館の窓際に、背の低い本棚がある。"
+   },
+   {
+    "seed": "しゃしょう",
+    "number": 2027,
+    "scene": 12,
+    "text": "車掌さんは、揺れる通路を一度もつかまらずに歩いてくる。"
+   },
+   {
+    "seed": "まちあわせ",
+    "number": 42,
+    "scene": 20,
+    "text": "神社の石段を上りきって、大きな木の下で息をついた。"
+   },
+   {
+    "seed": "たんじょう",
+    "number": 17,
+    "scene": 18,
+    "text": "砂浜に、小さな穴が点々と続いていた。"
+   },
+   {
+    "seed": "おにぎりを",
+    "number": 2027,
+    "scene": 18,
+    "text": "踏切のしましまの棒が、ゆっくり下りてきた。"
+   },
+   {
+    "seed": "おにぎりを",
+    "number": 2027,
+    "scene": 18,
+    "text": "線路の上に、まっすぐな光の道が二本できた。"
+   },
+   {
+    "seed": "ひめくりの",
+    "number": 17,
+    "scene": 15,
+    "text": "日めくりの暦をめくる役は、家の中で一番早起きの人に任されている。"
+   },
+   {
+    "seed": "ひめくりの",
+    "number": 17,
+    "scene": 15,
+    "text": "はがした紙は、裏を買い物の覚え書きに使う。"
+   }
+  ]
+ },
+ "published": {
+  "revision": "d94c97af4e822ead676bcb362fe63ccc62ae2f4f",
+  "node": "v22.24.0",
+  "seconds": 31.4011,
+  "settings": {
+   "mode": "F",
+   "startSet": "published",
+   "starts": 116,
+   "numbers": [
+    2027,
+    42,
+    17
+   ],
+   "scenesPerRun": 20,
+   "selectionAcrossReplays": false,
+   "audio": false
+  },
+  "generatorSha256": "d414bbc138f9cd69e700343e7883a4c6e7ea28cf7aceda442c0d1b0141fa73ce",
+  "outputSha256": "54cc66b7f7c0b56fd537077e63d812b5bd77168cff528fa54cf0479d2da10a18",
+  "metrics": {
+   "runs": 348,
+   "scenes": 6960,
+   "sentences": 32588,
+   "kanaCharacters": 976521,
+   "quotedSentences": 2072,
+   "duplicateSentences": 26,
+   "revisitedScenes": 68,
+   "samePairAsPreviousVisit": 0,
+   "previouslyUsedPairs": 0,
+   "sameExitAsPreviousVisit": 0,
+   "memoryScenes": 38,
+   "meanKanaLength": 29.9657,
+   "medianKanaLength": 26,
+   "quotedSentencePct": 6.3582,
+   "duplicateSentencePct": 0.0798,
+   "repeatedPairPct": 0
+  },
+  "unvisited": [],
+  "duplicates": [
+   {
+    "seed": "そらを",
+    "number": 42,
+    "scene": 18,
+    "text": "郵便局の窓口で、切手を一枚買うことにした。"
+   },
+   {
+    "seed": "ふたりのわかいしんし",
+    "number": 2027,
+    "scene": 14,
+    "text": "郵便局の窓口で、切手を一枚買うことにした。"
+   },
+   {
+    "seed": "あさの",
+    "number": 42,
+    "scene": 12,
+    "text": "図書館の窓際に、背の低い本棚がある。"
+   },
+   {
+    "seed": "あさの",
+    "number": 42,
+    "scene": 13,
+    "text": "古本屋の店先で、木箱の中をのぞきこんだ。"
+   },
+   {
+    "seed": "いけの",
+    "number": 2027,
+    "scene": 17,
+    "text": "月が屋根の上に出て、道が青くなった。"
+   },
+   {
+    "seed": "せみの",
+    "number": 2027,
+    "scene": 16,
+    "text": "台所で、卵をひとつ白いお皿に割った。"
+   },
+   {
+    "seed": "ちょうが",
+    "number": 42,
+    "scene": 19,
+    "text": "日記帳を開いて、今日の日付を書いた。"
+   },
+   {
+    "seed": "ちょうが",
+    "number": 42,
+    "scene": 19,
+    "text": "新しい鉛筆の、木の匂いがする。"
+   },
+   {
+    "seed": "すいしゃの",
+    "number": 2027,
+    "scene": 8,
+    "text": "水車の回る音が、小屋の壁に響いていた。"
+   },
+   {
+    "seed": "むぎばたけの",
+    "number": 17,
+    "scene": 12,
+    "text": "麦畑の向こうから、金色の波が押し寄せてきた。"
+   }
+  ]
+ }
+}
