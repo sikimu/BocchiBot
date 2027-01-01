@@ -183,101 +183,154 @@ const LongForm=(()=>{
   // (before typesetting), or use a pair that fits any version of the scene.
   const developments={
     空:[
+      [/雲にひとつずつ名前をつけて|雲が何に見えるか/,'小さな雲が、[となりの雲に|大きな雲に]ぱくりと食べられた日もあった','「おなかがすいてたんだね」と言ったのは、どっちだったかな'],
       [/雲が山の向こうに消える/,'そのあとを追って、[細い雲が|小さな雲が]もうひとつ流れてきた','今度の雲は、[山の上で|てっぺんで]ちょっと立ち止まったように見えた'],
       [/大きなかげを落とした/,'雲のかげの端が、[道の上を|屋根の上を]すべっていった','そのあとから、[町の窓が|小さな葉っぱが]ひとつずつかがやきだした'],
       [null,'[さっきの雲の形を|あの雲の形を]、指で空に描いてみた','[目を閉じて|もういちど]なぞってみると、今度は少しまるくなった'],
       [null,'手を[高くあげて|まっすぐのばして]、遠くの雲をかくしてみた','指を少しひらくと、すきまに[小さな雲が|短い雲が]いくつもならんだ']
     ],
     雨:[
+      [/水たまりばかりを|水をはねあげるか/,'「ここから海だよ」と言って、[ふたりで|手をつないで]水たまりに飛びこんだ','ながぐつをぬいでみると、中にも小さな海ができていた'],
       [/水たまりができ|たまった水に/,'水たまりの端が、[ゆっくりと|少しずつ]道の小さな石に近づいていった','[しばらくすると|見ているうちに]、その石が小さな島になった'],
       [/雨つぶが.*はじけた/,'手を[そっと|少しだけ]かたむけると、しずくがひとつのこった','[指を動かすと|手を返すと]、しずくの中で空がくるりと回った'],
       [null,'雨の音の中に、[ときどき|ひとつだけ]高い音がまじる','[次はいつかと|もう一度聞こうと]待っていると、ほかの音までよく聞こえた'],
       [null,'[窓のすみで|目の前で]、がらすについた雨つぶがふたつくっついた','ひとつになったとたんに、[急に足が速くなった|まっすぐ下まで走っていった]']
     ],
     鳥:[
+      [/羽を休めていた|羽をつついていた/,'一羽が[少しだけ|ほんの少し]横へずれると、もう一羽も同じだけずれた','あんなに長い枝なのに、二羽のあいだにすきまはできない'],
       [/ぴたりと鳴きやんで|そろって首をかしげて/,'こちらも[ほんの少しだけ|右のほうに少し]首をかしげてみた','すると二羽が[そろって|かわるがわる]、ひとこえずつ短く鳴いた'],
       [/二羽が飛び立つまで|そっとその場をはなれた/,'[少し遠くで|木々の向こうで]、またあの小鳥の声が聞こえた','一羽の[高い声に|長い声に]、短い声がひとつこたえた'],
       [null,'二羽のまねをして、[両手の|右と左の]ひとさし指をならべた','片方を[少し曲げると|ちょっと動かすと]、もう片方もおじぎをした'],
       [null,'[目を閉じると|目を閉じてみても]、二羽のまるい頭がまだ見えるようだった','片方だけ[少し小さいのが|ちょっとかたむいているのが]、なんともかわいらしかった']
     ],
     風:[
+      [/拾った|手にとってみた|手をひろげて待っていた|虫の食べたあな|小さな地図を/,'手の中の葉っぱを、耳のそばで[そっと|一度だけ]こすってみた','たった一枚なのに、落ち葉の道を歩く音がした'],
       [/小さな地図を/,'[いちばん細いすじを|曲がりくねったすじを]たどって、葉っぱの端まで来た','ここが[海だとしたら|海なら]、今たどってきたのは小さな川だ'],
       [/かばんの中にしまった/,'かばんの中で[おれないように|曲がらないように]、葉っぱを手帳にはさんだ','[今日の日付の|ちょうど今日の]ぺーじに、小さなこかげができた'],
       [null,'葉っぱが落ちてきた道すじを、[指の先で|もういちど目で]たどってみた','まっすぐなら[すぐに|あっというまに]着くのに、ずいぶん遠回りをしたものだ'],
       [null,'あの一枚が[どの枝に|木のどのあたりに]ついていたのか、ふと気になった','[あそこかなと|あの枝かなと]思うたびに、となりの枝が手を振った']
     ],
     花:[
+      [/花のにおい/,'「もう一度だけ」と、[そっと|また]花に顔を近づけた','さっきのにおいは、顔をはなしたときにふわりともどってきた'],
       [/花のこなで/,'花びらの[端に|上に]、小さな黄色い点がならんでいた','[もしかすると|ひょっとしたら]、さっきの小さな足のあとかもしれない'],
       [/見くらべていた/,'[にども|何度も]同じ花に戻ってくることに気づいた','私もいつのまにか、[その花ばかり|同じ花ばかり]見ていた'],
       [null,'花びらを[端からじゅんに|一枚ずつゆっくり]かぞえてみた','[最初の一枚を|同じ花びらを]、どうやらにどかぞえたらしい'],
       [null,'花びらの[まんなかに|根もとに]細いすじがいくつも見えた','[一本ずつ|目で]たどると、どの道も花のまんなかに続いていた']
     ],
-    道:[
+    りんご:[
+      [null,'「[どれがいちばんあまいですか|どれがおすすめですか]？」と、店の人に聞いた','「これ」と笑って、自分の[お昼に|おやつに]とっておいたひとつをくれた'],
       [/りんご/,'ひとつだけ、へたのところに[青い葉が|小さな葉が]ついていた','[風がふいてくると|風が通るたびに]、そのりんごだけが手をふった'],
-      [/りんご/,'りんごのひとつに、[向かいの窓が|白い窓が]小さくうつっていた','[しゃがんで|少しかがんで]見ると、となりのりんごにも同じ窓があった'],
+      [/りんご/,'りんごのひとつに、[向かいの窓が|白い窓が]小さくうつっていた','[しゃがんで|少しかがんで]見ると、となりのりんごにも同じ窓があった']
+    ],
+    時計:[
+      [/耳に手を/,'「もう鳴りおわりましたよ」と言うと、[おじいさんは|店の人は]にやりとした','「ほら、もうひとり」と指さしたとたん、店の奥で小さな時計がちんと鳴った'],
+      [null,'音がやんで、[一歩ふみだしたとき|もう行こうとしたとき]だった','[ひとつだけおくれて|店の奥でもうひとつ]、小さな時計が鳴った'],
+      [null,'[いちばん大きな|まんなかの]時計の小さな窓がひらいた','[顔だけ出した|中から出てきた]木の小鳥が、だれもいない店の中におじぎをした']
+    ],
+    金魚:[
+      [null,'「この子の名前は？」と、[となりにいた|そばにいた]小さな子に聞いた','「まだ」とこたえて、その子は金魚と同じように口を[まるくした|ぱくぱくさせた]'],
+      [null,'[右へ左へ|がらすにそって]指を動かすと、金魚がついてきた','指をとめてもまだ少しだけ、[赤いしっぽが|しっぽの先が]泳いでいた'],
+      [null,'[しばらく|息をとめて]金魚とにらめっこをした','先に[まばたきをして|目を閉じて]しまったのは、がらすにうつった私のほうだった']
+    ],
+    風車:[
+      [null,'[白い|赤い]風車をひとつだけ、店の人が私の手にのせた','「走らなくてもいいよ」と言われたとたんに、[羽が回った|風が来た]'],
+      [null,'[赤い羽と|青い羽と]黄色い羽が、回るとひとつの色になった','[なにいろといえばいいか|色の名前を]考えているうちに、またもとの色にもどった'],
+      [null,'風がやんでも、[小さな風車がひとつ|はしの風車だけが]まだ回っている','[しゃがんで|そばまで行って]みたら、向こうで小さな子がほおをふくらませていた']
+    ],
+    パン:[
+      [/ちぎって食べた/,'「あついよ」と言った[店の人の|おばさんの]声を、ひとくち食べてから思い出した','ふうふうと[息をふきかけると|ふいているうちに]、指の先までぱんのにおいになった'],
       [/ちぎって食べた/,'[ちぎったところから|まだあたたかいところから]、白い湯気がひとすじ立った','[あと少しだけと|もうひとくちだけと]思いながら、また小さくちぎってしまった'],
       [/ぱん(?!.*ちぎって食べた)/,'店の戸が[少し|半分]ひらいて、ぱんのにおいがこくなった','もう一度あのにおいをかぎたくて、[店の前で|そこで少し]次の人を待った'],
       [/ぱん(?!.*ちぎって食べた)/,'店の窓に、[子猫の|子犬の]顔をしたぱんが並んでいた','[はしのひとつ|手前のひとつ]だけ、片方の耳がたれていた']
     ],
     坂:[
+      [null,'坂の下で、[だれかが|小さな子が]両手を大きく振っていた','だれに振ったのかわからないまま、私も[そっと|小さく]手を振り返した'],
       [/わかれ道/,'わかれ道を[右へ|左へ]、赤い自転車が曲がっていった','[やがて|しばらくすると]、もう片方の道に同じ赤が見えた'],
       [/学校/,'学校の[門の前に|校庭に]、小さな点が集まっていた','[やがて|しばらくすると]、その点がふたつずつ並んで歩きだした'],
       [null,'片目を閉じて、あの道に[指を一本|こゆびをそっと]かさねてみた','あんなに[長い道が|遠い道が]、指の先にかくれてしまった'],
       [null,'道の[まがりかどで|ずっと先で]、小さな赤い屋根が動いた','[木の下から|家のかげから]出てきたのは、赤いばすだった']
     ],
     猫:[
+      [null,'「なんてよべばいいの？」と、子猫に[そっと|小さな声で]聞いてみた','ひとこえ鳴いたので、[そっくりに|そっと]まねしてよぶと、もう一度鳴いた'],
       [/のどをならし/,'子猫ののどに[そっと|おそるおそる]指の先をあててみた','[耳をすませてやっと聞こえる|あんなに小さな]音なのに、指の先がくすぐったかった'],
       [/手のひらでかくし/,'ひもをかくした手に、[小さな|やわらかな]前足がのった','子猫は[指の先に|指のすきまに]はなをつけて、ひもが出てくるのを待っていた'],
       [null,'子猫がこちらを見て、[ゆっくりと|ねむたそうに]まばたきをひとつした','[そっとまねをしてみたら|こちらもひとつ返すと]、またひとつ返ってきた'],
       [null,'子猫のしっぽの先が、[右に左に|小さく]動いていた','顔も前足もじっとしているのに、そこだけは[いそがしい|休まない]']
     ],
     川:[
+      [null,'流れの底に、[白い石が|まるい石が]ひとつ見えていた','水がゆれるたびに、石が[ゆっくりと|小さく]息をしているように見えた'],
       [/はねた/,'魚の落ちたところから、[小さな輪が|銀色の輪が]ひろがった','[石に|岸に]ぶつかると、輪のはしが[こちらへ|魚のほうへ]もどってきた'],
       [/魚を追いかけた/,'[あの日の|あのころの]ぬれたくつの音までおぼえている','[右と左で|右足と左足で]、少し音がちがっていた'],
       [null,'魚のとおったあとに、[小さな|銀色の]あわがひとつ浮いた','そのあわがはじけるまで、[じっと目をこらして|息をとめて]見ていた'],
       [null,'[水草のそばで|石のかげで]、もういっぴきがじっとしていた','そこにいるために、[せっせと|休みなく]しっぽを動かしていた']
     ],
     夜:[
+      [null,'「おやすみ」と、[あの星に|遠くの星に]小さな声で言った','それでも、[もう一度またたくまで|もう一度光るまで]目をはなせなかった'],
       [/星の地図/,'あの地図の[すみには|はしには]、小さなあながあいていた','[あかりに|明るい窓に]すかすと、そこにも星がひとつふえた'],
       [/町のあかりも|窓のあかりも/,'そのとき、[向かいの家の|遠くの家の]窓がひとつ暗くなった','[向こうからは|あの星からは]、星がひとつ消えたように見えただろうか'],
       [null,'片目を閉じて、[指の先で|こゆびの先で]星をかくしてみた','[反対の目で見ると|もう片方の目で見ると]、指の横から星が顔を出した'],
       [null,'[手のひらで|両手で]町のあかりを少しさえぎってみた','あの星の[すぐわきに|となりに]、もうひとつ小さな星が見えた']
     ],
     駅:[
+      [null,'「あの[赤い|とがった]屋根が見えた？」とひとりが窓の外を指さした','「帰りに見るよ」と、もうひとりは[のんびりと|にっこり]笑った'],
       [/自転車で走っている子/,'あの子は[どこまで|どの町まで]行くのだろうと、ふたりで地図をひらいた','自転車の走っていた道は、[次の駅まで|山のふもとまで]線路と並んでいた'],
       [/運動会/,'運動会でなんばんになったかは、[もう|ふたりとも]おぼえていなかった','それでも[母の声が|父の声が]どこから聞こえたかは、よくおぼえていた'],
       [null,'窓のすぐ外を、[木や家が|家の屋根が]次々にうしろへ飛んでいく','[遠くの山は|向こうの山だけは]、いつまでたっても窓のまんなかにいた'],
       [null,'電車の音に[あわせて|つられて]、指の先でひざをたたいてみた','ふと見ると、もうひとりの指も[同じように|同じ速さで]動いていた']
     ],
     海:[
+      [/船の先/,'双眼鏡の中で、[白い波が|大きな波が]船の先にぶつかってくだけた','しぶきが顔にかかりそうで、思わず[目を閉じた|首をすくめた]'],
       [/大きな犬が/,'船が[大きくゆれる|少しかたむく]たびに、犬は前足をふんばった','それでもしっぽの先だけは、[右へ左へ|楽しそうに]ゆれていた'],
       [/赤い帽子の子ども/,'港のはしで、[白い|黄色い]手ぬぐいがひらひらとゆれていた','その下に、赤い帽子の子と[よく似た|そっくりな]笑った顔が見えた'],
       [null,'船のとおったあとに、[白い|銀色の]道が一本のびていた','その道も、[波がひとつ通るたびに|はしのほうから]少しずつ海に戻っていった'],
       [null,'双眼鏡を[少しずらすと|そっと動かすと]、波の上に白い点が見えた','波にかくれては[また顔を出す|ひょいと顔を出す]、小さなかもめだった']
     ],
     雪:[
+      [null,'足あとのふちに落ちた雪は、[小さな星の|白い花の]形をしていた','指の先に[そっと|ひとつ]のせてみると、もうまるい水のつぶだった'],
       [/手袋を置いて/,'手袋を[そっと|ゆっくりと]ひろいあげると、雪の上に手の形がのこった','小さな足あとに、[手を振っている|あいさつをしている]ように見えた'],
       [/こっちを見下ろして/,'鳥が[ひとつ上の枝に|細い枝の先に]ぴょんと飛びうつった','枝の上の雪に、足あとの続きが[ふたつだけ|ちょこんと]ついた'],
       [null,'雪を踏むたびに、足もとで[きゅっ|きゅうっ]と小さな音がした','あの小さな足で踏んでも、[同じ音がしたのかな|こんな音がするのだろうか]'],
       [null,'よく見ると、足あとの[くぼみだけが|底のほうが]うすい青に見えた','[朝の空が|青い空が]、ひとつずつ小さく切り取ってあるようだった']
     ],
     二人:[
+      [/地図を/,'「ここにも道があるよ」と、ひとりが地図の[すみを|はしを]指さした','「それは紙のしわだよ」と、もうひとりが[指のはらで|手のひらで]地図をのばした'],
       [/大きな池が/,'地図の上の池は、[指の先で|こゆびで]かくれてしまうほど小さかった','その池に[山がひとつ|空がまるごと]うつるところを、ふたりは思いえがいた'],
       [/引き返すことにした/,'曲がりかどまで戻ると、[木のかげに|草の中に]小さな道しるべがあった','来たほうから見ると、[木の枝に|葉っぱに]かくれてしまうのだった'],
       [null,'ひとりが[かばんから|ぽけっとから]、りんごをひとつ取り出した','半分に分けると、ふたりとも[大きいほうを|赤いほうを]あいてにさし出した'],
       [null,'ふたりのくつには、[小さな|細い]草のたねがたくさんついていた','[ひとつずつ取って|つまんで取って]、ふたりは道のわきにたねをまいた']
     ],
     本:[
+      [/笑っていた/,'「[じっとしてね|動かないでね]」と、写真をとる父が何度も言った','そう言う父のほうが、[笑いをこらえて|笑いだして]肩をゆらしていた'],
       [/笑っていた/,'[こんなに|これほど]笑っているのは、写真をとる人が[何か言った|おかしな顔をした]からだろうか','そう思ったら、写真のこちらがわにも[笑っている顔が|なつかしい笑顔が]見えるような気がした'],
       [/友だちにも/,'[あの子なら|友だちなら]、この日のことをどこまでおぼえているだろう','[同じ写真を見ても|ふたりで見ても]、きっと[べつのことを|ちがうことを]思い出すのだろうな'],
       [null,'写真のはしで切れているのは、[あの大きな木のかげ|いつもの帰り道]だろうか','目を閉じてみると、[写真の外まで|その先まで]けしきが[ゆっくりと|どこまでも]ひろがっていった'],
       [null,'[ほんの少し|しばらく]、その写真の中へもどれたら何をしよう','[たぶん|きっと]いつものように、[日がくれるまで|名前をよばれるまで]あそんでいると思う']
     ],
     手紙:[
+      [/便せん|手紙を書き始めた/,'「会いたいね」と、便せんに[小さな字で|ひとことだけ]書いてみた','それを[そっとけして|思いきってけして]、「会おうよ」と書きなおした'],
       [/描いてあって/,'[絵のすぐ下に|はがきのすみっこに]小さく、にているかなと書いてあった','[今ごろになって|だれもいないのに]、よくにているよと[つい声に出して|小さな声で]こたえてしまった'],
       [/便せん|書き始めた/,'[元気ですかと|ひさしぶりと]書いただけで、もう手が止まった','書きたいことが[多すぎて|次々に出てきて]、どれからはなせばいいのかわからなかった'],
       [null,'[何度も読むうちに|はがきの字を目で追ううちに]、いつのまにか声が聞こえてきた','[最後のところで|話の途中で]ちょっと笑う[くせまで|ところまで]、おぼえていたのがうれしかった'],
       [null,'[はがきの最後のいちぎょうだけ|最後のひとことだけ]、字が少しずつ小さくなっている','[書くところがなくなっても|紙のはしまできても]、まだ[はなしたりなかった|書きたいことがあった]のだろう']
+    ]
+  };
+  // A memory can return only after its source scene actually happened.
+  // Each answer is a complete alternative to the current discovery.
+  const memories={
+    駅:[
+      ['時計','駅の時計を見上げて、ふとあの時計屋を思い出した','[電車の音の中に|目を閉じると]、あの小さな音がまだ聞こえる気がした'],
+      ['手紙','窓の外にひろがるけしきを、あのはがきの人にも見せたかった','手のひらで窓を四角くかこむと、[町が|けしきが]一枚の絵はがきになった']
+    ],
+    本:[
+      ['風','あの葉っぱを、この本のしおりにしたらどうだろう','[本をひらくたびに|写真を見るたびに]、風のふいた日までいっしょに思い出せそうだ'],
+      ['雨','さっきの雨の音が、まだ耳の奥にのこっていた','[この写真をとった日も|あの日も]、雨がふっていたのかもしれない']
+    ],
+    海:[
+      ['手紙','あのはがきの返事には、今日の海のことを書こう','[波の音を|潮風のにおいを]、どうやって小さな紙にのせたらいいだろう'],
+      ['川','川で見た小さな魚のことを、[ふと|もういちど]思い出した','あの魚から見たら、この船はどんなに大きいだろう']
+    ],
+    花:[
+      ['猫','[白い|小さな]花びらがゆれるたび、あの子猫の耳を思い出した','「こっちだよ」と、[つい|思わず]小さな声でよんでみた']
     ]
   };
   // Choose the closing image with the destination already known.
@@ -356,7 +409,7 @@ const LongForm=(()=>{
       空:'電車と[同じ速さで|いっしょに]、雲がひとつ窓の外をついてきた'
     },
     海:{
-      道:'港のほうからふいてくる風に、[ふと|ほんの少し]ぱんのやけるにおいがまじった',
+      道:'船から目をもどすと、港の[小さな通りにも|店の窓にも]色とりどりの旗がゆれていた',
       空:'船の[ずっと向こうで|とおったあとで]、海の青と空の青が[ひとつにとけていた|つながっていた]',
       手紙:'船を見ていた場所から、[海の写真を|港の写真を]一枚とっておいた'
     },
@@ -412,14 +465,15 @@ const LongForm=(()=>{
     彼かれ 僕ぼく 森もり 黒くろ 灰色はいいろ 薄うす 真ま 暖あたた 冷つめ 青空あおぞら 秋あき
     澄す 横切よこぎ 香こう 町並まちな 片方かたほう 輝かがや 裏うら 表紙ひょうし 車窓しゃそう 帆船はんせん 手袋てぶくろ 険けわ 切き
     点てん 作つく 歌うた 数字すうじ 考かんが 毛け 似に 伝つた 笑顔えがお 多おお 島しま 最初さいしょ 楽たの
-    湯気ゆげ
+    湯気ゆげ 時計とけい 時計屋とけいや 金魚きんぎょ 風車かざぐるま 一歩いっぽ 旗はた 水槽すいそう
+    四角しかく 返事へんじ
   `.trim().split(/\s+/)){
     const [,word,kana]=pair.match(/^([一-龥々]+)([ぁ-ゖ]+)$/u);
     readings.set(word,kana);
   }
   const words=new RegExp([...readings.keys()].sort((a,b)=>b.length-a.length).join('|'),'gu');
   const kana=s=>s.replace(/向こう岸/g,'むこうぎし').replace(/出(?=[しすせそさ])/g,'だ').replace(/入れ/g,'いれ').replace(/気に入/g,'気にい').replace(/鳴き声/g,'なきごえ')
-    .replace(/光って/g,'ひかって').replace(/光る/g,'ひかる').replace(/立ち止/g,'たちど').replace(words,w=>readings.get(w));
+    .replace(/光って/g,'ひかって').replace(/光る/g,'ひかる').replace(/立ち止/g,'たちど').replace(/落ち葉/g,'おちば').replace(words,w=>readings.get(w));
   const written=new Map(list('父と 母と 姉と 兄と 弟と 妹と 友達と 先生と 白い 黒い 大きな 灰色の 薄い 冷たい 強い 暖かい').map(w=>[kana(w),w]));
   // These are spelling choices for known scene phrases only. A spelling
   // that reads well on screen can be ambiguous to the synthesizer (角/かど).
@@ -452,11 +506,13 @@ const LongForm=(()=>{
     公園がうつって/公園が写って 川原がうつって/川原が写って うつって/映って すいこん/吸い込ん すいこむ/吸い込む
     耳をすませ/耳を澄ませ 目をはな/目を離 目にやきつけ/目に焼き付け 通りすぎ/通り過ぎ つっこん/突っ込ん
     友だち/友達 おたがい/お互い なかよく/仲良く まるい/丸い ほお/頬
-    こかげ/木陰 ばすだった/バスだった べるが聞こえ/ベルが聞こえ はなせば/話せば はなしたりなかった/話し足りなかった いちぎょう/一行
+    こかげ/木陰 ばすだった/バスだった べるが聞こえ/ベルが聞こえ はなせば/話せば はなしたりなかった/話し足りなかった いちぎょう/一行 なにいろ/何色 まっか/真っ赤
     町へいく/町へ行く 駅までいく/駅まで行く いそいで/急いで はしからはしまで/端から端まで
   `.trim().split(/\s+/).map(p=>p.split('/')));
   const printPattern=new RegExp([...printWords.keys()].sort((a,b)=>b.length-a.length).join('|'),'g');
   const typeset=s=>s.replace(printPattern,w=>printWords.get(w));
+  // The speaker, marks and bunsetsu offsets all use the same unquoted text.
+  const spokenForm=s=>s.replace(/[「」？]/g,'');
   const hints={
     空:'そら くも にじ',雨:'あめ みずたまり',鳥:'とり ことり きのえだ',風:'かぜ はっぱ',花:'さくら はな',
     道:'みち まち みせ',坂:'さか やま おか',猫:'ねこ こねこ',川:'かわ はし',夜:'よる ほし',
@@ -511,7 +567,7 @@ const LongForm=(()=>{
     ],
     道:[
       '[通りの向こうの|かどの小さな]店から香ばしいにおいがして、[あつあつの|やきたての]ぱんをひとつ買った',
-      '[いつもの|かどの]店の前に[やきたてのぱん|赤いりんご]が[たくさん|きれいに]並んでいた',
+      '[いつもの|かどの]店の前に[やきたてのぱん|まるいあんぱん]が[たくさん|きれいに]並んでいた',
       'かどの[小さな|古い]店からいいにおいがして、[家に帰ってから食べようと|お昼にしようと思って][やきたてのぱん|まるいあんぱん]を買って帰ることにした'
     ],
     坂:[
@@ -600,14 +656,101 @@ const LongForm=(()=>{
     const main=[...opening,closeClause(pivot)];
     return follow?[main,pick(row.reactions).map(a=>expand(pick(a)))]:[main];
   }
+  // A walk can pass several different shops. Keep its discovery, follow-up
+  // and exit tied to the same shop, even when another scene leads into it.
+  const shops={
+    パン:{},
+    りんご:{
+      find:'[いつもの|かどの]店の前に赤いりんごが[たくさん|きれいに]並んでいた',
+      look:'[どれがいちばん赤いか|どれがいちばん大きいか]、はしからじゅんに見くらべてみた',
+      本:'あの赤いりんごと、[すきな本の表紙が|本のしおりが]同じ色だと気づいた',
+      坂:'あのりんごが坂をころがったら、[どこまで行くのだろう|どこで止まるのだろう]'
+    },
+    時計:{
+      find:'[かどの|小さな]時計屋の前で、[店の時計がいっせいに|いくつもの時計が次々に]鳴りだした',
+      look:'[がらす戸の向こうで|店の奥で]、白いひげのおじいさんが耳に手をあてていた',
+      駅:'駅へ行くときも、あの[小さな|最後の]音を聞きに少し遠回りをしたくなった',
+      本:'[子どものころに|昔]読んだお話にも、あんな時計屋が出てきた',
+      坂:'[あの音は|時計屋の音は]、坂の上まで聞こえるだろうか'
+    },
+    金魚:{
+      find:'[小さな店の前で|店の窓ぎわで]、[まっかな|しっぽの長い]金魚が大きな水槽の中を泳いでいた',
+      look:'[顔を近づけると|足をとめると]、金魚もこちらを向いて止まった',
+      本:'小さいころに読んだ[絵本の|お話の]金魚は、たしか空を泳いでいた',
+      坂:'がらすの中には、[坂の上の大きな木が|坂の上の家が]さかさまにうつっていた'
+    },
+    風車:{
+      find:'[おもちゃの店の前で|店の戸のすぐそばで]、色とりどりの紙の風車が[くるくると|いっせいに]回りだした',
+      look:'[右から左へ|道にそって]、風が走っていくのが目に見えた',
+      本:'風車の作りかたが、[家にある|子どものころの]本にのっていたはずだ',
+      坂:'坂の上なら、[もっと速く|いちにちじゅう]風車が回りそうだった'
+    }
+  };
+  function storyKey(seed,draw){
+    let key=Math.floor(draw()*4294967296);
+    for(const ch of seed)key=Math.imul(key^ch.charCodeAt(0),16777619);
+    return key;
+  }
+  function shopOrder(key){
+    const order=Object.keys(shops),random=plan.random(key);
+    for(let i=order.length-1;i>0;i--){
+      const j=Math.floor(random()*(i+1));
+      [order[i],order[j]]=[order[j],order[i]];
+    }
+    return order;
+  }
+  // Select the lottery number before rendering. Replaying that number
+  // never depends on the listener's history.
+  function freshNumber(seed,number,recent){
+    if(!recent?.length)return number;
+    const next=plan.random(number);
+    let best=number,score=Infinity;
+    for(let i=0;i<32;i++){
+      const n=i?Math.floor(next()*4294967296):number;
+      const [first,second]=shopOrder(storyKey(seed,plan.random(n)));
+      const cost=(recent.includes(first)?2:0)+(recent.includes(second)?1:0);
+      if(!cost)return n;
+      if(cost<score){best=n;score=cost}
+    }
+    return best;
+  }
+  // Preview just the beginnings of three scenes without synthesizing audio.
+  // A custom prompt that falls back to the free-form generator wins as-is.
+  function preview(dict,seed,number){
+    const next=flexible(dict,seed,plan.random(number));
+    const subjects=[],shops=[];
+    for(let i=0;i<11&&subjects.length<3;i++){
+      const text=(i===0?seed:'')+next();
+      const info=next.describe(text);
+      if(!info.topic)break;
+      if(info.subject)subjects.push(info.subject);
+      if(info.shop)shops.push(info.shop);
+    }
+    return {subjects,shops};
+  }
+  function chooseNumber(dict,seed,number,{recentShops,recentTopics},limit=4){
+    if(!recentTopics?.length)return freshNumber(seed,number,recentShops);
+    const random=plan.random(number^0x9e3779b9);
+    let best=number,cost=Infinity;
+    for(let i=0;i<limit;i++){
+      const trial=i?Math.floor(random()*4294967296):number;
+      const n=freshNumber(seed,trial,recentShops);
+      const {subjects}=preview(dict,seed,n);
+      const hits=subjects.filter(id=>recentTopics.includes(id)).length;
+      if(hits<cost){best=n;cost=hits}
+      if(!cost)break;
+    }
+    return best;
+  }
   function flexible(dict,seed,draw){
     return generator(dict,seed,draw,true);
   }
   function generator(dict,seed,draw,flex=false){
     // Identical numbers with different prompts used to walk the same random
     // sequence after one sentence, even for unrelated starting scenes.
-    let key=Math.floor(draw()*4294967296);
-    for(const ch of seed)key=Math.imul(key^ch.charCodeAt(0),16777619);
+    const key=storyKey(seed,draw);
+    const visits=flex?shopOrder(key):[];
+    let visit=0;
     const rng=plan.random(key);
     const base=scene.generator(dict,seed,rng),vocab=scene.vocabulary(dict);
     const pick=a=>a[Math.floor(rng()*a.length)];
@@ -690,7 +833,7 @@ const LongForm=(()=>{
     // the punctuation that belongs to the last bunsetsu.
     function analyse(form){
       if(clauses.has(form))return clauses.get(form);
-      const text=kana(form),parts=base.describe(text).parts;
+      const text=kana(spokenForm(form)),parts=base.describe(text).parts;
       let a,b,total=0;
       for(const unit of parts){
         const c=dict.ids.get(unit);
@@ -723,31 +866,49 @@ const LongForm=(()=>{
       }
       return best;
     }
-    const lastUsed=new Map();
+    const lastUsed=new Map(),lastDiscovery=new Map(),lastExit=new Map(),visited=new Map();
+    let sceneNumber=0,lastMemory=-Infinity,lastTalk=-Infinity;
     function develop(first){
       const {id}=first;
+      const subject=first.subject;
+      sceneNumber++;
       const end=first.continuation??first;
       const event=[first,first.continuation].filter(Boolean)
         .flatMap(line=>line.chunks.map(c=>c.form)).join('');
       let pair,best=-Infinity;
-      for(const option of developments[id]){
+      for(const option of [...developments[subject],...(memories[subject]??[])]){
         const [cue]=option;
-        if(cue&&!cue.test(event))continue;
+        const memory=typeof cue==='string';
+        if(memory){
+          const gap=sceneNumber-(visited.get(cue)??-Infinity);
+          if(gap<2||gap>5||sceneNumber-lastMemory<4)continue;
+        }else if(cue&&!cue.test(event))continue;
         const age=position-(lastUsed.get(option)??-Infinity);
-        const value=rng()+(cue?1.5:0)-(age<50?3:0);
+        // A visit may be much later than the 50-sentence text window.
+        const repeated=lastDiscovery.get(subject)===option;
+        const talking=option[1].includes('「')||option[2].includes('「');
+        const dialogue=talking?(sceneNumber===lastTalk+1?-1.4:.25):0;
+        // A fixed punchline has no alternative phrasing for freshLine().
+        // Prefer an unused discovery even after the text window has expired.
+        const fixed=!option[1].includes('[')||!option[2].includes('[');
+        const reuse=age===Infinity?0:fixed?4:age<50?3:1;
+        const value=rng()+(memory?1.8:cue?1.5:0)+dialogue-reuse-(repeated?6:0);
         if(value>best){pair=option;best=value}
       }
       lastUsed.set(pair,position);
-      end.continuation=freshLine(id,pair[1]);
-      end.continuation.continuation=freshLine(id,pair[2]);
+      lastDiscovery.set(subject,pair);
+      visited.set(subject,sceneNumber);
+      if(typeof pair[0]==='string')lastMemory=sceneNumber;
+      const setup=end.continuation=freshLine(id,pair[1]);
+      const answer=setup.continuation=freshLine(id,pair[2]);
+      if(pair[1].includes('「')||pair[2].includes('「'))lastTalk=sceneNumber;
+      if(pair[1].includes('「')&&pair[2].includes('「'))setup.replyFollows=true;
+      if(subject==='時計'&&answer.text.includes('とけいが'))setup.wait=true;
     }
     function bridgeTo(destination){
       const {id}=last;
-      let pattern=bridges[id][destination];
-      if(id==='道'&&recent.slice(0,3).some(line=>line.text.includes('りんご'))){
-        if(destination==='本')pattern='あの赤いりんごと、[すきな本の表紙が|本のしおりが]同じ色だと気づいた';
-        if(destination==='坂')pattern='あのりんごが坂をころがったら、[どこまで行くのだろう|どこで止まるのだろう]';
-      }
+      const shop=id==='道'?shops[visits[(visit-1)%visits.length]]:null;
+      const pattern=shop?.[destination]??bridges[id][destination];
       return freshLine(id,pattern);
     }
     function pace(){
@@ -781,7 +942,11 @@ const LongForm=(()=>{
         const [id,first]=pick(choices),row=scenes.get(id);
         const opening=expand(first).split('、');
         let forms,after;
-        if(flex){
+        const shop=flex&&id==='道'?visits[visit%visits.length]:null;
+        if(shop&&shops[shop].find){
+          forms=[...opening,...expand(shops[shop].find).split('、')];
+          if(kind==='pair'&&i<30)after=expand(shops[shop].look).split('、');
+        }else if(flex){
           [forms,after]=episode(row,opening,i<30?kind:'brief',expand,pick,rng);
         }else{
           if(opening.length===1)opening.push(expand(pick(row.find)));
@@ -795,6 +960,7 @@ const LongForm=(()=>{
         let score=-.13*Math.abs(text.length-1-target)+chunks.reduce((n,c)=>n+.7*c.support,0);
         if(flex){
           score-=repetition(chunks);
+          if(lastExit.get(last?.id)===id)score-=3;
           const previous=moves.get(last?.id+'>'+id);
           if(previous)score-=Math.max(0,4-(position-previous)/7);
           if(last&&Math.abs(text.length-last.text.length)<6)score-=1.4;
@@ -813,7 +979,7 @@ const LongForm=(()=>{
           if(!flex)for(const c of chunks)if(prev.text.includes(c.text))score-=2.1;
         }
         score-=.82*Math.log(-Math.log(Math.max(1e-12,rng())));
-        if(score>best){winner={text,id,chunks,continuation};best=score}
+        if(score>best){winner={text,id,subject:shop??id,shop,chunks,continuation};best=score}
       }
       if(!winner){
         // Preserve unfamiliar prompts verbatim, using D for this sentence.
@@ -824,6 +990,8 @@ const LongForm=(()=>{
         // and one closing line pointing to the already selected next scene.
         if(flex)develop(winner);
         const bridge=flex&&last?.chunks&&bridgeTo(winner.id);
+        if(bridge)lastExit.set(last.id,winner.id);
+        if(winner.shop)visit++;
         if(bridge){
           bridge.continuation=winner;
           last=bridge;
@@ -835,17 +1003,28 @@ const LongForm=(()=>{
     next.describe=text=>{
       if(!last?.chunks||!last.text.endsWith(text))return base.describe(text);
       const forms=new Map(last.chunks.map(c=>[c.text.slice(0,-1),c.form.slice(0,-1)]));
-      const guide=s=>s.replace(/[^、。]+/g,chunk=>forms.get(chunk)??chunk);
+      const written=s=>s.replace(/[^、。]+/g,chunk=>forms.get(chunk)??chunk);
+      // A question needs a breath before the reporting particle と.
+      // Keep that extra pause out of both the printed and timed kana.
+      const guide=s=>spokenForm(written(s).replace(/？」と/g,'、と'));
+      const marked=kana(written(text));
+      const quote=marked.match(/「([^」]+)」/);
+      const cue=quote||last.wait?{
+        from:quote?.index,to:quote&&quote.index+spokenForm(quote[1]).length,
+        question:quote?.[1].endsWith('？'),reply:last.replyFollows,wait:last.wait,
+        pauseIndex:quote?marked.slice(0,quote.index+quote[0].length).split('、').length-1:0
+      }:null;
       const parts=last.chunks.flatMap(c=>c.parts);
       let skip=last.text.length-text.length;
       while(skip&&parts.length){
         if(skip<parts[0].length){parts[0]=parts[0].slice(skip);break}
         skip-=parts.shift().length;
       }
-      return {topic:last.id,parts,reading:text,guide,display:s=>typeset(guide(s))};
+      return {topic:last.id,subject:last.subject,shop:last.shop,parts,reading:text,guide,cue,
+        kanaDisplay:quote?s=>kana(written(s)):null,display:s=>typeset(written(s))};
     };
     return next;
   }
-  return {generator,flexible};
+  return {generator,flexible,chooseNumber,preview};
 })();
 if(typeof module!=='undefined')module.exports=LongForm;

@@ -145,9 +145,34 @@ function softenLoudSyllables(wave,rate){
     }
   }
 }
+// Keep a reply close to its question. Let a delayed sound take an extra
+// beat. Work on the silence token so the lips finish before the pause.
+function dialogueTiming(timing,cue){
+  return (sentence,symbols,frames,ms)=>{
+    const out=timing(sentence,symbols,frames,ms);
+    const end=symbols.lastIndexOf('<eos>');
+    if(cue.question){
+      let pauses=0;
+      for(let i=0;i<end;i++){
+        if(symbols[i]!=='_'||pauses++!==cue.pauseIndex)continue;
+        out[i]=Math.min(out[i],Math.round(205/ms));
+        // In 「…？」と、 avoid a second long pause a single mora later.
+        if(symbols[i+1]==='t'&&symbols[i+2]==='o'&&symbols[i+3]==='_'){
+          out[i+3]=Math.min(out[i+3],Math.round(110/ms));
+        }
+        break;
+      }
+    }
+    if(end>=0&&sentence.endsWith('。')){
+      if(cue.wait)out[end]+=Math.round(160/ms);
+      else if(cue.reply)out[end]=Math.max(Math.round(310/ms),out[end]-Math.round(165/ms));
+    }
+    return out;
+  };
+}
 // Let a statement settle over its final three morae. Keep questions open.
 // Retain 24 kHz and remap both reading and mouth timestamps.
-function storyCadence(part,ratio=null,calm=false){
+function storyCadence(part,ratio=null,calm=false,cue=null){
   const {wave,rate,marks,text}=part;
   if(!marks?.length||wave.length<4)return part;
   const falling=(calm||ratio==null)&&text.endsWith('。')&&!/(?:です|ます|ません|ました|でしょう|なの|だろう)か。$/.test(text);
@@ -158,6 +183,12 @@ function storyCadence(part,ratio=null,calm=false){
   const output=new Float32Array(Math.ceil(wave.length/minRate)+1);
   const aligned=[],phones=[];
   const cues=part.phones??[];
+  const onset=cue?.from==null?Infinity:(marks.find(([i])=>i>=cue.from)?.[1]??Infinity)*rate;
+  let release=Number.isFinite(onset)?(marks.find(([i])=>i>=cue.to)?.[1]??wave.length/rate)*rate:0;
+  if(cue?.question){
+    const breath=cues.filter(([s])=>s==='_')[cue.pauseIndex];
+    if(breath&&breath[1]*rate>onset)release=Math.min(release,breath[1]*rate);
+  }
   let pos=0,n=0;
   while(pos<wave.length){
     while(aligned.length<marks.length&&marks[aligned.length][1]*rate<=pos){
@@ -173,7 +204,14 @@ function storyCadence(part,ratio=null,calm=false){
     const b=wave[i],a=wave[i-1]??b,c=wave[i+1]??b,d=wave[i+2]??c;
     const y=b+.5*f*((c-a)+f*(2*a-5*b+4*c-d+f*(3*(b-c)+d-a)));
     output[n++]=Math.max(-1,Math.min(1,y*(1-.13*ease)));
-    pos+=calm ? (ratio??1)*(1-.018*ease) : ratio??(.976-.033*ease);
+    let speed=calm ? (ratio??1)*(1-.018*ease) : ratio??(.976-.033*ease);
+    if(pos>onset&&pos<release){
+      const left=(pos-onset)/rate,right=(release-pos)/rate;
+      const blend=Math.min(1,left/.085,right/.075);
+      const lift=cue.question ? .06*Math.max(0,1-right/.32) : 0;
+      speed*=1+blend*(.018+lift);
+    }
+    pos+=speed;
   }
   while(aligned.length<marks.length)aligned.push([marks[aligned.length][0],n/rate]);
   const rendered=output.subarray(0,n);

@@ -293,15 +293,32 @@ const openings=[
   'まどを','あさの','あめのおとが','とりのこえが','はるの','まちへ','ねこはまどのそとを','ほしが',
   'よるの','えきへ','うみを','はなの','へやの','もりのなかへ','おおきなふねが','ふたりは'
 ];
-function randomOpening(){
-  let last;
-  try{last=sessionStorage.getItem('komorebi.opening')}catch{}
+function randomOpening(last){
+  try{last??=sessionStorage.getItem('komorebi.opening')}catch{}
   const choices=openings.filter(text=>text!==last);
   const text=choices[Math.floor(Math.random()*choices.length)];
   try{sessionStorage.setItem('komorebi.opening',text)}catch{}
   return text;
 }
-$('seed').value=randomOpening();
+let suggestion=randomOpening(),heardSuggestion=false;
+$('seed').value=suggestion;
+$('seed').oninput=()=>{suggestion=null};
+// Keep only predefined identifiers, never prompts or story text.
+function recentIds(key,limit){
+  let ids=[];
+  try{
+    const stored=JSON.parse(localStorage.getItem(key));
+    if(Array.isArray(stored))ids=stored.filter(s=>typeof s==='string').slice(-limit);
+  }catch{}
+  return {
+    get values(){return ids},
+    heard(id){
+      ids=[...ids.filter(item=>item!==id),id].slice(-limit);
+      try{localStorage.setItem(key,JSON.stringify(ids))}catch{}
+    }
+  };
+}
+const recentShops=recentIds('komorebi.shops',2),recentTopics=recentIds('komorebi.topics',3);
 $('lottery').hidden=$('intro').hidden=$('help').hidden=$('deliveryLabel').hidden=false;
 $('number').oninput=()=>{$('shuffle').checked=false};
 $('next').onclick=()=>{
@@ -407,11 +424,12 @@ function showSentence(s,part,start){
     return;
   }
   const display=(part.display??part.text).split(/(?<=[、。])/);
+  const kana=(part.kanaDisplay??part.text).split(/(?<=[、。])/);
   const times=[];
   let offset=0;
   const spans=part.text.split(/(?<=[、。])/).map((text,i)=>{
     const span=document.createElement('span');
-    setSpelling(span,text,display[i]);
+    setSpelling(span,kana[i],display[i]);
     times.push(part.marks?.find(([index])=>index>=offset)?.[1]??Infinity);
     offset+=text.length;
     return span;
@@ -461,6 +479,11 @@ $('stop').onclick=()=>stop();
 onpagehide=()=>stop();
 onkeydown=e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))stop()};
 $('play').onclick=async()=>{
+  if($('shuffle').checked&&$('mode').value==='flex'&&heardSuggestion&&$('seed').value===suggestion){
+    suggestion=randomOpening(suggestion);
+    $('seed').value=suggestion;
+    heardSuggestion=false;
+  }
   const seed=$('seed').value.normalize('NFC').trim();
   if(location.protocol==='file:')return stop('Web版を開いてください。');
   if(!/^[ぁ-ゖー。、]{1,256}$/.test(seed)||!/[ぁ-ゖ]/.test(seed))return stop('ひらがなを入力してください。');
@@ -498,7 +521,7 @@ $('play').onclick=async()=>{
       if(s.pending){const p=s.pending;s.pending=null;play(p)}
     };
     // Only expose text that has reached the player, never the prefetch.
-    historyParts.push({kana:part.text,display:part.display??part.text});
+    historyParts.push({kana:part.kanaDisplay??part.text,display:part.display??part.text});
     if(historyParts.length>10)historyParts.shift();
     refreshJournal();
     if(s.count){
@@ -523,6 +546,9 @@ $('play').onclick=async()=>{
     $('reading').hidden=false;
     const start=audio.currentTime;
     src.start(start);
+    if(s.mode==='flex'&&seed===suggestion)heardSuggestion=true;
+    if(s.mode==='flex'&&part.subject)recentTopics.heard(part.subject);
+    if(part.shop)recentShops.heard(part.shop);
     // Follow the device's audible position when the browser supplies it.
     lips.play(part,()=>(audio.getOutputTimestamp?.().contextTime||audio.currentTime)-start);
     showSentence(s,part,start);
@@ -538,10 +564,15 @@ $('play').onclick=async()=>{
     worker.onmessage=({data})=>{
       if(session!==s)return;
       if(data.error)return fail(data.error);
+      if(data.number!=null)$('number').value=data.number;
       if(s.src)s.pending=data;
       else play(data);
     };
     const request={seed,number,mode:s.mode,delivery:$('delivery').value};
+    if(s.mode==='flex'&&$('shuffle').checked){
+      request.recentShops=recentShops.values;
+      request.recentTopics=recentTopics.values;
+    }
     if(guided(s.mode))request.tone=$('tone').value;
     worker.postMessage(request);
   }catch(e){fail(e.message)}

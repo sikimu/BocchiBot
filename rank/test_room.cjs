@@ -48,6 +48,7 @@ function testPronunciation(){
 function testTopics(dict){
   assert.ok(openings.length>=32,'Expected at least 32 public openings');
   const completed=[],sentences=20;
+  let quotes=0,questions=0;
   for(const seed of openings){
     const draw=LongForm.flexible(dict,seed,Narration.random(2027));
     const seen=new Set();
@@ -58,12 +59,21 @@ function testTopics(dict){
       assert.match(text,/^[ぁ-ゖー、]+。$/u,label);
       assert.ok(!seen.has(text),label+' repeated: '+text);
       seen.add(text);
-      const {topic,parts,display}=draw.describe(text);
+      const {topic,parts,display,kanaDisplay,guide,cue}=draw.describe(text);
       assert.ok(typeof topic==='string'&&topic.trim(),label+' missing topic');
       assert.ok(Array.isArray(parts)&&parts.every(p=>typeof p==='string'&&p.length),label+' invalid parts');
       assert.equal(parts.join(''),text,label+' incorrect word boundaries');
       assert.equal(typeof display,'function',label+' missing subtitles');
       assert.match(display(text),/^[^。]+。$/u,label+' invalid subtitles');
+      if(display(text).includes('「')){
+        quotes++;
+        if(cue.question)questions++;
+        assert.match(kanaDisplay(text),/「[^」]+」/u);
+        assert.equal(kanaDisplay(text).replace(/[「」？]/g,''),text,label);
+        assert.equal(display(text).split('、').length,text.split('、').length,label);
+        assert.doesNotMatch(guide(text),/[「」？]/);
+        assert.ok(cue.from>=0&&cue.to>cue.from&&cue.to<=text.length);
+      }
       // The final run may continue beyond our sample. Only a change within
       // this story confirms that the previous scene has ended.
       if(length&&topic!==previous){
@@ -78,6 +88,30 @@ function testTopics(dict){
   const mean=completed.reduce((sum,n)=>sum+n,0)/completed.length;
   console.log(completed.length+' complete scenes, mean '+mean.toFixed(2)+' sentences.');
   assert.deepEqual([...new Set(completed)].sort(),[4,5],'Expected four- and five-sentence scenes');
+  assert.ok(quotes>questions&&questions>0,'Expected both statements and questions');
+}
+function testLottery(dict){
+  const seed='みちを',seen=new Set();
+  let recentTopics=[],recentShops=[];
+  for(let number=1;number<=24;number++){
+    const chosen=LongForm.chooseNumber(dict,seed,number,{recentTopics,recentShops});
+    assert.equal(LongForm.chooseNumber(dict,seed,chosen,{}),chosen);
+    const first=LongForm.preview(dict,seed,chosen);
+    const replay=LongForm.flexible(dict,seed,Narration.random(chosen));
+    const subjects=[];
+    for(let i=0;i<11&&subjects.length<3;i++){
+      const text=(i?'':seed)+replay();
+      const {subject}=replay.describe(text);
+      if(subject)subjects.push(subject);
+    }
+    assert.deepEqual(subjects,first.subjects);
+    const shop=subjects[0];
+    assert.ok(!recentShops.includes(shop),shop);
+    seen.add(shop);
+    recentShops=[...recentShops,shop].slice(-2);
+    recentTopics=subjects;
+  }
+  assert.equal(seen.size,5);
 }
 async function test(){
   const {lipKeys,lipPose}=require('./lips.js');
@@ -94,7 +128,29 @@ async function test(){
   }
   testPronunciation();
   // Public openings must all be understood by the default F generator.
-  testTopics(packedDictionary(requireDictionary()));
+  const dict=packedDictionary(requireDictionary());
+  testTopics(dict);
+  testLottery(dict);
+  // Check the actual calm reader, not just the written template.
+  for(const [number,pattern] of [[24,/時計屋.*「もう鳴り.*「ほら、もうひとり」/],[2,/金魚.*「この子の名前は？」.*「まだ」/]]){
+    const shop=LongForm.flexible(dict,'みちを',Narration.random(number));
+    const sample=[];
+    for(let i=0;i<5;i++){
+      const text=(i?'':'みちを')+shop();
+      const detail=shop.describe(text);
+      sample.push(detail.display(text));
+      if(!detail.cue)continue;
+      const timing=dialogueTiming(registerTiming(calmTiming,.89),detail.cue);
+      const part=storyCadence(voiceWithPhones(text,timing,detail.guide),.89,true,detail.cue);
+      assert.equal(part.text,text);
+      assert.ok(part.wave.every(Number.isFinite));
+      if(detail.cue.question)assert.match(detail.guide(text),/名前は、と/);
+      for(const times of [part.marks,part.phones]){
+        assert.ok(times.every(([,t],i)=>t>=0&&t<=part.wave.length/part.rate&&(!i||t>=times[i-1][1])));
+      }
+    }
+    assert.match(sample.join(''),pattern);
+  }
   console.log(openings.length+' openings, subtitles, speech, lip sync and offline files passed.');
 }
 function requireDictionary(){
