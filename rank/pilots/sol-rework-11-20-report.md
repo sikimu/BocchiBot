@@ -25,6 +25,6 @@
 {"structuralPass":true,"editorialApproval":false,"scenes":10,"totalScenes":110,"batches":1,"templates":120,"expandedReadings":182,"duplicateReadings":0,"warnings":[]}
 ```
 
-`scene_baseline.cjs --starts candidate --scenes 10 --seeds 2027 --batch /tmp/sol-rework-11-20.json` も実行し、10入口×10場面の計100場面から474文を生成、全文重複は0件だった。測定実行は0.9798秒。これは短い固定seed試行であり、音声やブラウザーでの視聴評価ではない。実行時の候補SHA-256は `978d9b1339328ebc8390be1b8563ca4267ee0830a729195afa233d9ec3975737`。最後の出口文修正後のJSONとはハッシュが異なるため、この試行は最終版の性能値として扱わない。
+`scene_baseline.cjs --starts candidate --scenes 10 --seeds 2027 --batch /tmp/sol-rework-11-20.json` も実行し、10入口×10場面の計100場面から474文を生成、全文重複は0件だった。最終コミットのJSONで再実行した測定時間は1.4523秒。これは短い固定seed試行であり、音声やブラウザーでの視聴評価ではない。候補SHA-256は `978d9b1339328ebc8390be1b8563ca4267ee0830a729195afa233d9ec3975737`。
 
 採用候補率は10/10。ただしパイプラインの `editorialApproval:false` は仕様上の固定値で、編集判定を自動承認するものではない。朗読室の実際の音声再生、字幕、ページめくりは未検証。統合前に人の通読とブラウザー試聴が必要。
