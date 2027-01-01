@@ -1,0 +1,13 @@
+{
+  "model": "GPT-6 (Astra / Codex)",
+  "startedUTC": "2027-01-01T16:21:55+00:00",
+  "measurementCutoffUTC": "2027-01-01T16:33:54.237883+00:00",
+  "observedWallSeconds": 719.2,
+  "scope": "This QA/integration turn; includes tool latency and reporting, not model-only production time. Final publication follows this cutoff.",
+  "tokens": null,
+  "cost": null,
+  "paidExternalAPICalls": 0,
+  "gpuTrainingRuns": 0,
+  "cpuOnly": true,
+  "main": "a3d15f803ffa49c139e1df1c6751d84462dbe770"
+}

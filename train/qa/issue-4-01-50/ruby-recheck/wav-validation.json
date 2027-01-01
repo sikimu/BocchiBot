@@ -1,0 +1,9 @@
+{
+  "channels": 1,
+  "sampleWidth": 2,
+  "rate": 24000,
+  "frames": 114688,
+  "decodedBytes": 229376,
+  "sha256": "f07ce9ec99d39337a63fd2ef250494d42632fe257602152e247063c0119bb2f4",
+  "listened": false
+}

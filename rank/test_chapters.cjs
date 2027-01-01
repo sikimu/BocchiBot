@@ -4,10 +4,14 @@ const assert=require('node:assert/strict');
 const {links,byId,bySeed}=require('./paths.js');
 const original=new Set('空 雨 鳥 風 花 道 坂 猫 川 夜 本 駅 海 手紙 雪 二人'.split(' '));
 const chapters=['garden','town','home','journey'].flatMap(name=>require('./'+name+'.js'));
-assert.equal(chapters.length,84);
+assert.equal(chapters.length,84); // Preserve the original chapters.
+const production=require('./production.js');
+assert.deepEqual(production,require('../train/qa/issue-4-01-50/accepted.json'));
+assert.equal(production.scenes.length,9);
+chapters.push(...production.scenes);
 assert.equal(byId.size,chapters.length);
 assert.equal(bySeed.size,chapters.length);
-assert.equal(links.size,100);
+assert.equal(links.size,109);
 
 const language=require('./phrasing.js');
 const stats=require('./phrasing-data.js');
