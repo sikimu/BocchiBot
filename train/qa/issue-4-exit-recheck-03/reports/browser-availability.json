@@ -1,0 +1,10 @@
+{
+  "chromiumWrapperExists": true,
+  "chromiumBinaryExists": false,
+  "chromeBinaryExists": false,
+  "playwrightCacheExists": false,
+  "bundledBrowserFiles": [],
+  "downloadRetried": false,
+  "realBrowserVerified": false,
+  "blocker": "No usable local browser binary found; wrapper exists but its Chromium binary is absent. Prior cloud localhost404 and official download403 are historical; neither was retried."
+}
