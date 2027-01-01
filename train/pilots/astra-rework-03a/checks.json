@@ -1,0 +1,29 @@
+[
+  {
+    "command": [
+      "node",
+      "train/scene_pipeline.cjs",
+      "train/pilots/astra-rework-03a/scenes.json"
+    ],
+    "seconds": 0.1047,
+    "exitCode": 0,
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "train/scene_baseline.cjs",
+      "--batch",
+      "train/pilots/astra-rework-03a/scenes.json",
+      "--starts",
+      "candidate",
+      "--scenes",
+      "20",
+      "--seeds",
+      "2027,42,17"
+    ],
+    "seconds": 1.6302,
+    "exitCode": 0,
+    "stderr": ""
+  }
+]

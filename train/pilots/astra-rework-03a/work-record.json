@@ -1,0 +1,25 @@
+{
+  "model": "GPT-6 Astra",
+  "sourceCommit": "87a91ac",
+  "sourceNumbers": [
+    21,
+    22,
+    23,
+    24,
+    25
+  ],
+  "baseCommit": "c80660a",
+  "startedAt": "2027-01-01T15:28:37+00:00",
+  "recordedAt": "2027-01-01T15:32:28.889210+00:00",
+  "elapsedSeconds": 231.9,
+  "scope": "editing,self-review,checks; excludes commit/publication",
+  "submitted": 5,
+  "structuralPassed": 5,
+  "selfReviewed": 5,
+  "independentApproved": 0,
+  "productionAdopted": 0,
+  "tokens": null,
+  "cost": null,
+  "gpuUsed": false,
+  "paidApiUsed": false
+}
