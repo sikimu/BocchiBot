@@ -54,10 +54,12 @@ function narrator(model,seed,guide){
       return {...part,seed:true};
     }
     // Already drawn carry is in tokens. Never feed it a second time.
-    while(!carry.endsWith('。')){
+    // A complete prompt may need only a full stop. Keep that stop in
+    // the model history and continue to the next speakable sentence.
+    for(let remaining=1000-carry.length;remaining>0&&!carry.endsWith('。');remaining--){
       if(carry.length>=224&&carry.length%32===0&&!self.fitsVoice(carry))break;
       carry+=draw();
-      if(carry.length>=1000)break; // fail-safe for unreadable sequences
+      if(carry.endsWith('。')&&!/[ぁ-ゖ]/.test(carry))carry='';
     }
     const part=self.voicePart(carry);
     carry=carry.slice(part.text.length);

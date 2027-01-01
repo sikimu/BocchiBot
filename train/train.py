@@ -123,6 +123,36 @@ def model_bytes(p,alphabet):
     header=json.dumps(meta,ensure_ascii=False).encode()
     return b'TRF2'+struct.pack('<I',len(header))+header+flat.tobytes()
 
+def load_model(path,alphabet,*,layers,width):
+    """Read TRF2 weights for a fresh optimizer, preserving the exact character IDs."""
+    raw=path.read_bytes()
+    if len(raw)<8 or raw[:4]!=b'TRF2':
+        raise ValueError('Expected a TRF2 model')
+    end=8+struct.unpack_from('<I',raw,4)[0]
+    if end>len(raw):
+        raise ValueError('Truncated TRF2 header')
+    meta=json.loads(raw[8:end].decode('utf8'))
+    if (not isinstance(meta,dict) or not isinstance(alphabet,str) or meta.get('chars')!=alphabet or
+            not re.fullmatch('[ぁ-ゖー。、]+',alphabet) or len(set(alphabet))!=len(alphabet)):
+        raise ValueError('TRF2 alphabet mismatch')
+    depth=meta.get('layers',1)
+    if (meta.get('context')!=tf.T or meta.get('h')!=width or type(width) is not int or
+            width not in (192,256) or type(depth) is not int or depth not in (1,2) or depth!=layers):
+        raise ValueError('TRF2 architecture mismatch')
+    n=len(alphabet)+1
+    block=[(width,3*width),(width,width),(width,4*width),(4*width,width)]
+    shapes=[(n,width)]+block*depth+[(width,n)]
+    if len(raw)!=end+4*sum(m*k for m,k in shapes):
+        raise ValueError('Invalid TRF2 weight count')
+    flat=np.frombuffer(raw,dtype='<f4',offset=end).astype(np.float32)
+    if not np.isfinite(flat).all():
+        raise ValueError('Non-finite TRF2 weights')
+    weights=[]
+    for m,k in shapes:
+        weights.append(flat[:m*k].reshape(m,k))
+        flat=flat[m*k:]
+    return weights,hashlib.sha256(raw).hexdigest()
+
 if __name__=='__main__':
     books=corpus()
     alphabet=''.join(sorted(set(''.join(books))))

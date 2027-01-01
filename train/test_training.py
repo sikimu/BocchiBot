@@ -22,6 +22,56 @@ except ImportError:
 
 
 class TrainingTest(unittest.TestCase):
+    @unittest.skipUnless(torch is not None and torch.cuda.is_available(), 'CUDA unavailable')
+    def test_graph_updates(self):
+        # Compare real losses (including the first replay) after several
+        # replays, interleaved with inputs using the ordinary update path.
+        rows = torch.randint(0, 3, (40, 257), generator=torch.Generator().manual_seed(42))
+        position = torch.as_tensor(tf.positions(192), device='cuda')
+        params = tf.init(3, 42, layers=2, width=192)
+
+        def train_batches(fast):
+            weights = [torch.tensor(w, device='cuda', requires_grad=True) for w in params]
+            optimizer = torch.optim.Adam(weights, lr=.001, fused=True, capturable=fast)
+            step = epochs.cuda_train.training_step(weights, position, optimizer, graph_batch=4 if fast else None)
+            batches = rows.to('cuda', dtype=torch.uint8 if fast else torch.long).split(4)
+            losses = []
+            for i, batch in enumerate(batches):
+                if i == 5:
+                    batch = batch[:, :65]
+                if i == 8:
+                    batch = batch[:1]
+                losses.append(step(batch))
+            for state in optimizer.state.values():
+                self.assertEqual(state['step'].item(), len(batches))
+            return torch.stack(losses), weights
+
+        expected, reference = train_batches(False)
+        losses, weights = train_batches(True)
+        torch.testing.assert_close(losses, expected, atol=1e-5, rtol=1e-5)
+        for a, b in zip(reference, weights, strict=True):
+            torch.testing.assert_close(a, b, atol=1e-5, rtol=1e-4)
+
+    @unittest.skipUnless(torch is not None and torch.cuda.is_available(), 'CUDA unavailable')
+    def test_fine_tune_resume(self):
+        ids, bounds = ndl.encode_docs(['あいう'*100]*40, 'あいう')
+        options = dict(layers=2, width=192, bucket=True, fast=True, last_block_only=True, lr=.0003)
+        with tempfile.TemporaryDirectory() as tmp:
+            model, output = Path(tmp)/'start.bin', Path(tmp)/'run'
+            initial = tf.init(3, 7, layers=2, width=192)
+            model.write_bytes(train.model_bytes(initial, 'あいう'))
+            epochs.run(ids, bounds, 'あいう', output, 1, init_from=model, stop_step=6, **options)
+            model.unlink()  # latest.pt must be sufficient to continue
+            with self.assertRaises(ValueError):
+                epochs.run(ids, bounds, 'あいう', output, 1, resume=True, **{**options, 'last_block_only': False})
+            epochs.run(ids, bounds, 'あいう', output, 1, resume=True, **options)
+            state = torch.load(output/'latest.pt', map_location='cpu', weights_only=True)
+            self.assertEqual(len(state['adam']['state']), 5)
+            for s in state['adam']['state'].values():
+                self.assertEqual(s['step'].item(), state['config']['steps'])
+            for i, (w, x) in enumerate(zip(state['weights'], initial, strict=True)):
+                self.assertEqual(np.array_equal(w.numpy(), x), i < 5)
+
     def test_batch_plan(self):
         counts = np.tile(np.arange(1, 257), 5)
         for bucket in (False, True):
@@ -163,6 +213,36 @@ class TrainingTest(unittest.TestCase):
             weights = np.frombuffer(data[end:], dtype='<f4')
             self.assertTrue(np.isfinite(weights).all())
             self.assertEqual(weights.size, sum(w.size for w in tf.init(3, 42)))
+
+    def test_load_model(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/'model.bin'
+            for layers, width in [(1, 256), (2, 192)]:
+                expected = tf.init(3, 123, layers=layers, width=width)
+                data = train.model_bytes(expected, 'あいう')
+                path.write_bytes(data)
+                actual, digest = train.load_model(path, 'あいう', layers=layers, width=width)
+                self.assertEqual(digest, hashlib.sha256(data).hexdigest())
+                for a, b in zip(actual, expected, strict=True):
+                    self.assertEqual(a.dtype, np.float32)
+                    np.testing.assert_array_equal(a, b)
+                self.assertEqual(train.model_bytes(actual, 'あいう'), data)
+
+    def test_invalid_model(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/'model.bin'
+            data = train.model_bytes(tf.init(3, 42, layers=2, width=192), 'あいう')
+            path.write_bytes(data)
+            for chars, layers, width in [('いうあ', 2, 192), ('あいう', 1, 192), ('あいう', 2, 256)]:
+                with self.assertRaises(ValueError):
+                    train.load_model(path, chars, layers=layers, width=width)
+            for invalid in (b'TRF2', b'TRF1'+data[4:], data[:10], data[:8]+b'!'+data[9:], data[:-4],
+                            data+b'x', data.replace(b'"context": 256', b'"context": 128', 1),
+                            data[:-4]+struct.pack('<f', float('nan'))):
+                path.write_bytes(invalid)
+                with self.assertRaises(ValueError):
+                    train.load_model(path, 'あいう', layers=2, width=192)
 
     @unittest.skipUnless(torch is not None and torch.cuda.is_available(), 'CUDA unavailable')
     def test_cuda(self):

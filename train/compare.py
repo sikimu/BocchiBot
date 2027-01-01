@@ -49,19 +49,17 @@ def context_check(torch, weights, pos, validation, pad):
                     suffix_accuracy=(suffix == sample[:, -8:]).float().mean().item())
 
 
-def compare(root, segments):
+def compare(root, segments, fine_tune=False):
     torch = epochs.cuda_train.require_cuda()
     data, validation = split(segments)
     root.mkdir(parents=True, exist_ok=False)
     results = []
-    for layers, width, batch, bucket in [
-            (1, 256, 4, False), (1, 256, 4, True), (1, 256, 8, True),
-            (2, 192, 4, True), (2, 192, 8, True), (2, 256, 4, True)]:
-        path = root / f'l{layers}-w{width}-b{batch}-bucket{int(bucket)}'
-        epochs.run(*data, path, 1, layers=layers, width=width, batch_size=batch, bucket=bucket)
+    def measure(name, **options):
+        path = root / name
+        epochs.run(*data, path, 1, **options)
         state = torch.load(path/'latest.pt', map_location='cpu', weights_only=True)
         weights = [w.cuda() for w in state['weights']]
-        pos = torch.as_tensor(tf.positions(width), device='cuda')
+        pos = torch.as_tensor(tf.positions(options['width']), device='cuda')
         metrics = epochs.evaluate(torch, weights, pos, validation, len(data[2]))
         progress = json.loads((path/'progress.json').read_text())
         result = dict(model=path.name, segments=segments, targets=progress['targets'],
@@ -70,13 +68,32 @@ def compare(root, segments):
         results.append(result)
         print(json.dumps(result), flush=True)
         epochs.write_json(root/'comparison.json', results)
+        return path/'epoch-001.bin'
+
+    if fine_tune:
+        # Train a common starting point *without* the held-out books.
+        # The distributed v12 weights have already seen them.
+        options = dict(layers=2, width=192, bucket=True)
+        model = measure('base', **options, batch_size=4)
+        for batch, fast, last_only in [(4, False, False), (8, True, False),
+                                       (8, False, True), (8, True, True), (16, True, True)]:
+            name = ('last' if last_only else 'all') + f'-b{batch}' + ('-fast' if fast else '')
+            measure(name, **options, batch_size=batch, fast=fast, lr=.0003,
+                    init_from=model, last_block_only=last_only)
+        return
+    for layers, width, batch, bucket in [
+            (1, 256, 4, False), (1, 256, 4, True), (1, 256, 8, True),
+            (2, 192, 4, True), (2, 192, 8, True), (2, 256, 4, True)]:
+        measure(f'l{layers}-w{width}-b{batch}-bucket{int(bucket)}',
+                layers=layers, width=width, batch_size=batch, bucket=bucket)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--segments', type=int, default=4000)
+    parser.add_argument('--fine-tune', action='store_true', help='Compare updates from a common trained model')
     args = parser.parse_args()
     if args.segments < 1:
         parser.error('--segments must be positive')
-    compare(args.out, args.segments)
+    compare(args.out, args.segments, args.fine_tune)

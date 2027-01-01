@@ -40,6 +40,54 @@ def objective(params, batch, position):
                            ignore_index=params[0].size(0)-1)
 
 
+def training_step(weights, position, optimizer, *, graph_batch=None):
+    """Return one Adam update. Inputs here are [batch, time+1]."""
+    import torch
+
+    def update(rows):
+        optimizer.zero_grad(set_to_none=True)
+        loss = objective(weights, rows.T, position)
+        loss.backward()
+        optimizer.step()
+        return loss.detach()
+
+    if graph_batch is None:
+        return update
+
+    # Capture only the common shape. Short buckets and the last partial
+    # batch still use their exact shapes and share the same Adam state.
+    fixed = torch.empty((graph_batch, tf.T+1), dtype=torch.long, device='cuda')
+    stream = torch.cuda.Stream()
+    graph = None
+    warmup = 3
+    result = None
+
+    def replay(rows):
+        nonlocal graph, warmup, result
+        if rows.shape != fixed.shape:
+            return update(rows.long())
+        fixed.copy_(rows)
+        if warmup:
+            # These are real updates, including after a checkpoint restore.
+            current = torch.cuda.current_stream()
+            stream.wait_stream(current)
+            with torch.cuda.stream(stream):
+                loss = update(fixed)
+            current.wait_stream(stream)
+            warmup -= 1
+            return loss
+        if graph is None:
+            graph = torch.cuda.CUDAGraph()
+            with torch.cuda.graph(graph, stream=stream):
+                result = update(fixed)
+        # Capture records operations without executing the update. Replay
+        # even on the first call, and preserve the loss before it is reused.
+        graph.replay()
+        return result.clone()
+
+    return replay
+
+
 def fit_cuda(params, batches, lr, report):
     torch = require_cuda()
     print('CUDA:', torch.cuda.get_device_name(), 'PyTorch', torch.__version__, flush=True)

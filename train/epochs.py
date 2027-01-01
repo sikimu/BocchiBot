@@ -96,9 +96,15 @@ def evaluate(torch, weights, pos, rows, pad):
 
 
 def run(tokens, bounds, alphabet, root, epochs, resume=False, *, stop_step=None,
-        layers=1, width=tf.D, batch_size=BATCH, bucket=False):
-    if layers not in (1, 2) or width not in (192, 256) or batch_size < 1:
+        layers=1, width=tf.D, batch_size=BATCH, bucket=False, fast=False, lr=LR,
+        init_from=None, last_block_only=False):
+    if (layers not in (1, 2) or width not in (192, 256) or batch_size < 1
+            or not np.isfinite(lr) or lr <= 0):
         raise ValueError('Invalid training configuration')
+    if resume and init_from is not None:
+        raise ValueError('Use --init-from only on the first run, not with --resume')
+    if last_block_only and (layers != 2 or (init_from is None and not resume)):
+        raise ValueError('--last-block-only requires a trained two-layer model')
     torch = cuda_train.require_cuda()
     pad = len(alphabet)
     rows, counts = chunks(tokens, bounds, pad)
@@ -108,26 +114,37 @@ def run(tokens, bounds, alphabet, root, epochs, resume=False, *, stop_step=None,
     digest = hashlib.sha256(tokens)
     digest.update(bounds.tobytes())
     config = dict(version=1, alphabet=alphabet, dataset=digest.hexdigest(), context=tf.T,
-                  width=width, seed=train.SEED, batch=batch_size, lr=LR, steps=steps, targets=pairs,
+                  width=width, seed=train.SEED, batch=batch_size, lr=lr, steps=steps, targets=pairs,
                   chunks=len(rows), torch=str(torch.__version__), numpy=np.__version__)
     if layers != 1 or bucket:
         config.update(version=2, layers=layers, bucket=bucket)
+    if fast:
+        config.update(version=3, fast=True)
     state_path = root / 'latest.pt'
     root.mkdir(parents=True, exist_ok=True)
     if not resume and any(root.iterdir()):
         raise FileExistsError(f'Use --resume or choose a new output directory: {root}')
-    pos = torch.as_tensor(tf.positions(width), device='cuda')
-    weights = [torch.tensor(w, device='cuda', requires_grad=True)
-               for w in tf.init(pad, train.SEED, layers=layers, width=width)]
-    optimizer = torch.optim.Adam(weights, lr=LR, fused=True)
-    epoch, cursor, seen, loss_sum, history = 1, 0, 0, 0., []
     if resume:
         saved = torch.load(state_path, map_location='cpu', weights_only=True)
-        if saved['config'] != config:
-            raise ValueError('Dataset, software or training configuration changed')
-        with torch.no_grad():
-            for dst, src in zip(weights, saved['weights'], strict=True):
-                dst.copy_(src)
+        initial = saved['weights']
+        source = saved['config'].get('init_sha256')
+    elif init_from is not None:
+        initial, source = train.load_model(init_from, alphabet, layers=layers, width=width)
+    else:
+        initial, source = tf.init(pad, train.SEED, layers=layers, width=width), None
+    if source:
+        config.update(version=3, init_sha256=source, last_block_only=last_block_only)
+    if resume and (saved['config'] != config or (last_block_only and not source)):
+        raise ValueError('Dataset, software or training configuration changed')
+    pos = torch.as_tensor(tf.positions(width), device='cuda')
+    # E and the first four matrices form a frozen prefix when fine-tuning.
+    # No gradients, Adam state or backward pass are needed for that prefix.
+    first = 5 if last_block_only else 0
+    weights = [torch.as_tensor(w, device='cuda').requires_grad_(i >= first)
+               for i, w in enumerate(initial)]
+    optimizer = torch.optim.Adam(weights[first:], lr=lr, fused=True, capturable=fast)
+    epoch, cursor, seen, loss_sum, history = 1, 0, 0, 0., []
+    if resume:
         optimizer.load_state_dict(saved['adam'])
         torch.set_rng_state(saved['cpu_rng'])
         torch.cuda.set_rng_state(saved['cuda_rng'])
@@ -142,6 +159,7 @@ def run(tokens, bounds, alphabet, root, epochs, resume=False, *, stop_step=None,
         write_json(root/'config.json', config)
     print(torch.cuda.get_device_name(), 'epoch', epoch, 'batch', cursor, 'target', epochs,
           'steps/epoch', steps, 'targets/epoch', pairs, flush=True)
+    update = cuda_train.training_step(weights, pos, optimizer, graph_batch=batch_size if fast else None)
     started = perf_counter()
     initial_step = (epoch-1)*steps + cursor
     while epoch <= epochs:
@@ -149,17 +167,21 @@ def run(tokens, bounds, alphabet, root, epochs, resume=False, *, stop_step=None,
         if seen != counts[order[:offsets[cursor]]].sum():
             raise ValueError('Checkpoint target count mismatch')
         batch_counts = np.add.reduceat(counts[order], offsets[:-1])
+        # Stage a shuffled epoch once as uint8 (~67 MB for NDL). Slice on
+        # device, widening to long only for the current update.
+        if fast:
+            staged = torch.from_numpy(rows[order]).to('cuda')
         losses = []
         sizes = []
         for step in range(cursor + 1, steps + 1):
-            indices = order[offsets[step-1]:offsets[step]]
-            batch = torch.from_numpy(rows[indices, :lengths[step-1]+1].T).to(
-                'cuda', dtype=torch.long, non_blocking=True)
-            optimizer.zero_grad(set_to_none=True)
-            loss = cuda_train.objective(weights, batch, pos)
-            loss.backward()
-            optimizer.step()
-            losses.append(loss.detach())
+            span = slice(offsets[step-1], offsets[step])
+            end = lengths[step-1]+1
+            if fast:
+                batch = staged[span, :end]
+            else:
+                batch = torch.from_numpy(rows[order[span], :end]).to(
+                    'cuda', dtype=torch.long, non_blocking=True)
+            losses.append(update(batch))
             sizes.append(batch_counts[step-1])
             global_step = (epoch-1)*steps + step
             done = step == steps
@@ -201,6 +223,8 @@ def run(tokens, bounds, alphabet, root, epochs, resume=False, *, stop_step=None,
             print(json.dumps(status), flush=True)
             if stop_step == global_step:
                 return
+        if fast:
+            del batch, staged
         epoch, cursor, seen, loss_sum = epoch+1, 0, 0, 0.
 
 
@@ -213,8 +237,13 @@ if __name__ == '__main__':
     parser.add_argument('--width', type=int, choices=(192, 256), default=tf.D)
     parser.add_argument('--batch-size', type=int, default=BATCH)
     parser.add_argument('--bucket', action='store_true', help='Group rows by length in 32-character bins')
+    parser.add_argument('--fast', action='store_true', help='Stage rows on GPU and replay full batches with CUDA Graphs')
+    parser.add_argument('--lr', type=float, default=LR, help='Adam learning rate (default: 0.001)')
+    parser.add_argument('--init-from', type=Path, help='Start from a compatible TRF2 model with fresh Adam state')
+    parser.add_argument('--last-block-only', action='store_true', help='Fine-tune only block 2 and the output matrix')
     args = parser.parse_args()
     if args.epochs < 1:
         parser.error('--epochs must be positive')
     run(*ndl.dataset(), args.out, args.epochs, args.resume, layers=args.layers,
-        width=args.width, batch_size=args.batch_size, bucket=args.bucket)
+        width=args.width, batch_size=args.batch_size, bucket=args.bucket, fast=args.fast, lr=args.lr,
+        init_from=args.init_from, last_block_only=args.last_block_only)
