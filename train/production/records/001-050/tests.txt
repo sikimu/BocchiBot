@@ -1,0 +1,6 @@
+rank/test_chapters exit 0
+train/test_playback exit 0
+rank/test_replay exit 0
+rank/test_room exit 0
+train/test_scene_pipeline exit 0
+train/test_story exit 0
