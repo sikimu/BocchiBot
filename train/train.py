@@ -42,16 +42,22 @@ def encode(text,alphabet):
 
 def batches(docs,vocab,steps):
     # Each possible 256-character input window has equal sampling probability.
-    offsets=np.cumsum([0]+[max(1,len(doc)-tf.T) for doc in docs])
+    lengths=np.fromiter(map(len,docs),dtype=np.int64,count=len(docs))
+    offsets=np.cumsum(np.insert(np.maximum(1,lengths-tf.T),0,0))
     rng=np.random.default_rng(SEED)
-    for _ in range(steps):
-        batch=np.full((tf.T+1,4),vocab)
-        for col,start in enumerate(rng.integers(offsets[-1],size=4)):
-            i=np.searchsorted(offsets,start,side='right')-1
-            j=start-offsets[i]
-            chunk=docs[i][j:j+tf.T+1]
-            batch[:len(chunk),col]=chunk
-        yield batch
+    template=np.full((tf.T+1,4),vocab)
+    # Resolve windows in bounded blocks, retaining the original four draws
+    # per step in row-major order. Only materialize one batch at a time.
+    for start in range(0,steps,256):
+        sampled=rng.integers(offsets[-1],size=(min(256,steps-start),4))
+        indices=np.searchsorted(offsets[1:],sampled,side='right')
+        positions=sampled-offsets[indices]
+        for ids,starts in zip(indices.tolist(),positions.tolist()):
+            batch=template.copy()
+            for col,(i,j) in enumerate(zip(ids,starts)):
+                chunk=docs[i][j:j+tf.T+1]
+                batch[:len(chunk),col]=chunk
+            yield batch
 
 def fit(p,steps,lr,docs,vocab,report=None):
     m,v=[list(map(np.zeros_like,p)) for _ in range(2)]

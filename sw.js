@@ -1,6 +1,6 @@
 // 配信ファイルを変更したらindex.html の表示と下のバージョンを一緒に更新する。
 const prefix = 'BocchiBot-' + self.registration.scope + '-';
-const version = prefix + '13';
+const version = prefix + '14.1';
 const files = ['./', './index.html', './transformer.js', './story.js', './transformer.bin?v=13', './voice/voice.js?v=10.1',
                './bunsetsu.js','./bunsetsu-data.js',
                './voice/tts.wasm','./voice/relaxed.wasm','./voice/tts.gguf','./voice/lexibit.wasm','./voice/dictionary.lyx?v=10.1','./voice/lexibit-yomi-standard.lbq?v=10.1',
