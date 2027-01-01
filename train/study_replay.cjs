@@ -1,11 +1,14 @@
 // node train/study_replay.cjs [same]   Compare successive plays of F.
 'use strict';
-const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const vm=require('node:vm'),assert=require('node:assert/strict');
+const {execFileSync}=require('node:child_process');
+const snapshot=file=>execFileSync('git',['show','e25cbd3:'+file],{cwd:__dirname+'/..',encoding:'utf8'});
 global.self=global;
 require('../bunsetsu-data.js');
 const dict=require('../rank/packed.js')(self.kanaPhrases);
-const {preview,chooseNumber}=require('../rank/long.js');
-const html=fs.readFileSync(require.resolve('../index.html'),'utf8');
+const load=new Function('module','require',snapshot('rank/long.js')+'\nreturn module.exports;');
+const {preview,chooseNumber}=load({},require('node:module').createRequire(require.resolve('../rank/long.js')));
+const html=snapshot('index.html');
 const starts=vm.runInNewContext(html.match(/const openings=(\[[\s\S]*?\]);/)[1]);
 let state=20270101;
 function draw(){

@@ -6,6 +6,8 @@
 const LongForm=(()=>{
   const scene=typeof module==='undefined'?Scene:require('./scene.js');
   const plan=typeof module==='undefined'?Narration:require('./plan.js');
+  const chapters=typeof module==='undefined'?
+    (typeof RoomPaths==='undefined'?null:RoomPaths):require('./paths.js');
   const list=s=>s.split(' ');
   const scenes=new Map();
   const add=(id,starts,find,change,reactions,next)=>{
@@ -472,7 +474,10 @@ const LongForm=(()=>{
     readings.set(word,kana);
   }
   const words=new RegExp([...readings.keys()].sort((a,b)=>b.length-a.length).join('|'),'gu');
-  const kana=s=>s.replace(/向こう岸/g,'むこうぎし').replace(/出(?=[しすせそさ])/g,'だ').replace(/入れ/g,'いれ').replace(/気に入/g,'気にい').replace(/鳴き声/g,'なきごえ')
+  // Local readings in a chapter take precedence over the shared dictionary.
+  const ruby=/([一-龯々ァ-ヺ][一-龯々ァ-ヺー]*)\(([ぁ-ゖー]+)\)/gu;
+  const surface=s=>s.replace(ruby,'$1');
+  const kana=s=>s.replace(ruby,'$2').replace(/向こう岸/g,'むこうぎし').replace(/出(?=[しすせそさ])/g,'だ').replace(/入れ/g,'いれ').replace(/気に入/g,'気にい').replace(/鳴き声/g,'なきごえ')
     .replace(/光って/g,'ひかって').replace(/光る/g,'ひかる').replace(/立ち止/g,'たちど').replace(/落ち葉/g,'おちば').replace(words,w=>readings.get(w));
   const written=new Map(list('父と 母と 姉と 兄と 弟と 妹と 友達と 先生と 白い 黒い 大きな 灰色の 薄い 冷たい 強い 暖かい').map(w=>[kana(w),w]));
   // These are spelling choices for known scene phrases only. A spelling
@@ -752,6 +757,8 @@ const LongForm=(()=>{
     const visits=flex?shopOrder(key):[];
     let visit=0;
     const rng=plan.random(key);
+    const language=flex&&(typeof module==='undefined'?RoomLanguage:require('./phrasing.js'));
+    const narrate=flex&&language.narrator(plan.random(key^0x51f15e));
     const base=scene.generator(dict,seed,rng),vocab=scene.vocabulary(dict);
     const pick=a=>a[Math.floor(rng()*a.length)];
     const slots={
@@ -813,7 +820,10 @@ const LongForm=(()=>{
     const openings=[];
     const starter=['今日は','私は','僕は','彼は','そのとき'].find(w=>kana(w)===prefix);
     const initial=prefix?null:topic(seed);
+    const startChapter=flex&&chapters?.bySeed.get(prefix);
+    if(startChapter)openings.push([startChapter.id,startChapter.open]);
     for(const [id,row] of scenes){
+      if(startChapter)break;
       if(prefix&&!starter){
         for(const pattern of [...row.starts,...list(extras[id]||'').filter(Boolean)]){
           for(let i=0;i<12;i++){
@@ -827,6 +837,12 @@ const LongForm=(()=>{
           if(starter&&(/^(ふたり|猫は|夜の|しずかな夜|星が|友だちと|さくらが|さくらの|春の)/.test(a)||id==='二人'))continue;
           openings.push([id,(starter||'')+a]);
         }
+      }
+    }
+    if(flex&&prefix&&!openings.length){
+      for(const row of chapters.byId.values()){
+        const form=expand(row.open);
+        if((kana(form)+'、').startsWith(prefix))openings.push([row.id,form]);
       }
     }
     // Independent clause support in v13. Cache by written clause, including
@@ -876,7 +892,8 @@ const LongForm=(()=>{
       const event=[first,first.continuation].filter(Boolean)
         .flatMap(line=>line.chunks.map(c=>c.form)).join('');
       let pair,best=-Infinity;
-      for(const option of [...developments[subject],...(memories[subject]??[])]){
+      const options=chapters.byId.get(id)?.developments??developments[subject];
+      for(const option of [...options,...(memories[subject]??[])]){
         const [cue]=option;
         const memory=typeof cue==='string';
         if(memory){
@@ -898,6 +915,7 @@ const LongForm=(()=>{
       lastUsed.set(pair,position);
       lastDiscovery.set(subject,pair);
       visited.set(subject,sceneNumber);
+      visited.set(id,sceneNumber);
       if(typeof pair[0]==='string')lastMemory=sceneNumber;
       const setup=end.continuation=freshLine(id,pair[1]);
       const answer=setup.continuation=freshLine(id,pair[2]);
@@ -908,8 +926,21 @@ const LongForm=(()=>{
     function bridgeTo(destination){
       const {id}=last;
       const shop=id==='道'?shops[visits[(visit-1)%visits.length]]:null;
-      const pattern=shop?.[destination]??bridges[id][destination];
+      const pattern=chapters.links.get(id)?.[destination]??shop?.[destination]??bridges[id][destination];
       return freshLine(id,pattern);
+    }
+    // Choose the destination before scoring sentence length. Otherwise the
+    // longer clauses in the original scenes crowd out short new openings.
+    function destinations(id){
+      const original=Object.entries(scenes.get(id)?.next??{});
+      const links=Object.keys(chapters.links.get(id)??{}).map(to=>[to,chapters.byId.get(to)?.open]);
+      const all=original.concat(links);
+      const fresh=all.filter(([to])=>!visited.has(to));
+      const rested=all.filter(([to])=>lastExit.get(id)!==to&&sceneNumber-(visited.get(to)??-Infinity)>=6);
+      const pool=fresh.length&&rng()<.85?fresh:rested.length?rested:all;
+      const weights=pool.map(([to])=>1+language.affinity(id,to));
+      let ticket=rng()*weights.reduce((a,b)=>a+b,0);
+      return [pool.find((_,i)=>(ticket-=weights[i])<0)??pool.at(-1)];
     }
     function pace(){
       const n=last?last.text.length-1:70;
@@ -924,12 +955,23 @@ const LongForm=(()=>{
       const lead=prefix;
       prefix='';
       if(last?.continuation){
+        const before=kana(last.chunks.map(c=>c.form).join('').slice(0,-1));
         last=last.continuation;
+        // Only vary the two discovery lines and the optional second line.
+        // The bridge and the next opening already form a matched pair.
+        if(!last.subject){
+          const form=last.chunks.map(c=>c.form).join('').slice(0,-1);
+          const change=narrate(form,kana(form),before,position);
+          if(change){
+            const line=sentence(last.id,change.form.split('、'));
+            if(line.text.length<=106&&!spoken.has(line.text))Object.assign(last,line);
+          }
+        }
         remember(last);
         return last.text;
       }
       let choices=openings;
-      if(last?.chunks)choices=Object.entries(scenes.get(last.id).next);
+      if(last?.chunks)choices=flex?destinations(last.id):Object.entries(scenes.get(last.id).next);
       else if(last){
         // A free continuation from D need not contain a known scene. Use
         // a fresh opening instead of repeating D or alluding to unseen events.
@@ -940,10 +982,14 @@ const LongForm=(()=>{
       const {kind,target}=flex?pace():{target:127+Math.floor(19*rng())};
       for(let i=0;choices.length&&i<36;i++){
         const [id,first]=pick(choices),row=scenes.get(id);
-        const opening=expand(first).split('、');
+        const chapter=flex&&chapters.byId.get(id);
+        const opening=expand(first??pick(row.starts)).split('、');
         let forms,after;
         const shop=flex&&id==='道'?visits[visit%visits.length]:null;
-        if(shop&&shops[shop].find){
+        if(chapter){
+          forms=opening;
+          if(kind==='pair')after=expand(chapter.extra).split('、');
+        }else if(shop&&shops[shop].find){
           forms=[...opening,...expand(shops[shop].find).split('、')];
           if(kind==='pair'&&i<30)after=expand(shops[shop].look).split('、');
         }else if(flex){
@@ -954,11 +1000,13 @@ const LongForm=(()=>{
           forms=[...opening,expand(pick(row.change)),...reaction.map(a=>expand(pick(a)))];
         }
         const {text,chunks}=sentence(id,forms);
-        if(spoken.has(text)||text.length>(flex?106:178))continue;
+        if((spoken.has(text)&&!chapter&&i<35)||text.length>(flex?106:178))continue;
         const continuation=after&&sentence(id,after);
-        if(continuation&&(spoken.has(continuation.text)||continuation.text.length>106))continue;
+        if(continuation&&((spoken.has(continuation.text)&&!chapter&&i<35)||continuation.text.length>106))continue;
         let score=-.13*Math.abs(text.length-1-target)+chunks.reduce((n,c)=>n+.7*c.support,0);
         if(flex){
+          if(spoken.has(text))score-=20;
+          if(continuation&&spoken.has(continuation.text))score-=20;
           score-=repetition(chunks);
           if(lastExit.get(last?.id)===id)score-=3;
           const previous=moves.get(last?.id+'>'+id);
@@ -980,6 +1028,7 @@ const LongForm=(()=>{
         }
         score-=.82*Math.log(-Math.log(Math.max(1e-12,rng())));
         if(score>best){winner={text,id,subject:shop??id,shop,chunks,continuation};best=score}
+        if(chapter&&i>=5)break;
       }
       if(!winner){
         // Preserve unfamiliar prompts verbatim, using D for this sentence.
@@ -1006,7 +1055,7 @@ const LongForm=(()=>{
       const written=s=>s.replace(/[^、。]+/g,chunk=>forms.get(chunk)??chunk);
       // A question needs a breath before the reporting particle と.
       // Keep that extra pause out of both the printed and timed kana.
-      const guide=s=>spokenForm(written(s).replace(/？」と/g,'、と'));
+      const guide=s=>spokenForm(surface(written(s)).replace(/？」と/g,'、と'));
       const marked=kana(written(text));
       const quote=marked.match(/「([^」]+)」/);
       const cue=quote||last.wait?{
@@ -1021,7 +1070,7 @@ const LongForm=(()=>{
         skip-=parts.shift().length;
       }
       return {topic:last.id,subject:last.subject,shop:last.shop,parts,reading:text,guide,cue,
-        kanaDisplay:quote?s=>kana(written(s)):null,display:s=>typeset(written(s))};
+        kanaDisplay:quote?s=>kana(written(s)):null,display:s=>typeset(surface(written(s)))};
     };
     return next;
   }

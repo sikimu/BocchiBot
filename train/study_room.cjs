@@ -1,7 +1,7 @@
 // node train/study_room.cjs [2027 42 17 ...]    (Node 24, no audio/network)
-// Compare the published F revision to the local variants with identical inputs.
+// Reproduce the comparison in rank/REPETITION.md, including its original prompts.
 'use strict';
-const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const path=require('node:path'),vm=require('node:vm');
 const {execFileSync}=require('node:child_process');
 const assert=require('node:assert/strict');
 process.chdir(path.join(__dirname,'..'));
@@ -9,9 +9,10 @@ global.self=global;
 require('../bunsetsu-data.js');
 const dict=require('../rank/packed.js')(self.kanaPhrases);
 const {random}=require('../rank/plan.js');
-const starts=vm.runInNewContext(fs.readFileSync('index.html','utf8').match(/const openings=(\[[\s\S]*?\]);/)[1]);
+const snapshot=file=>execFileSync('git',['show','e25cbd3:'+file],{encoding:'utf8'});
+const starts=vm.runInNewContext(snapshot('index.html').match(/const openings=(\[[\s\S]*?\]);/)[1]);
 const seeds=process.argv.length>2?process.argv.slice(2).map(Number):[2027,42,17];
-const source=fs.readFileSync('rank/long.js','utf8');
+const source=snapshot('rank/long.js');
 const published=execFileSync('git',['show','63773b9:rank/long.js'],{encoding:'utf8'});
 function change(src,a,b){
   assert.equal(src.split(a).length,2,'Check the study hook: '+a);

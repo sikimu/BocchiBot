@@ -12,7 +12,10 @@ self.onmessage=async({data})=>{
         data.delivery==='story'?storyTiming:undefined;
       ratio=guided&&data.tone==='warm' ? .89 : guided&&data.tone==='deep' ? .84 : null;
       if(ratio)timing=registerTiming(timing,ratio);
-      importScripts('./bunsetsu-data.js','./rank/packed.js','./rank/plan.js','./rank/flow.js','./rank/topic-data.js','./rank/scene.js','./rank/long.js');
+      importScripts('./bunsetsu-data.js','./rank/packed.js','./rank/plan.js','./rank/flow.js','./rank/topic-data.js','./rank/scene.js');
+      if(mode==='flex')importScripts('./rank/garden.js','./rank/town.js','./rank/home.js','./rank/journey.js','./rank/paths.js',
+        './rank/phrasing-data.js','./rank/phrasing.js');
+      importScripts('./rank/long.js');
       const dict=packedDictionary(self.kanaPhrases);
       self.kanaPhrases=null;
       number=mode==='flex'?LongForm.chooseNumber(dict,seed,data.number,data):data.number;

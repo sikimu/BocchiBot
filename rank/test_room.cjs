@@ -46,7 +46,8 @@ function testPronunciation(){
   }
 }
 function testTopics(dict){
-  assert.ok(openings.length>=32,'Expected at least 32 public openings');
+  assert.equal(openings.length,116);
+  for(const seed of RoomPaths.bySeed.keys())assert.ok(openings.includes(seed),seed);
   const completed=[],sentences=20;
   let quotes=0,questions=0;
   for(const seed of openings){
@@ -65,6 +66,8 @@ function testTopics(dict){
       assert.equal(parts.join(''),text,label+' incorrect word boundaries');
       assert.equal(typeof display,'function',label+' missing subtitles');
       assert.match(display(text),/^[^。]+。$/u,label+' invalid subtitles');
+      assert.doesNotMatch(display(text),/[()\[\]|]|ふ時が|言われて見|考えて見/u,label);
+      assert.doesNotMatch(guide(text),/[()\[\]|]/u,label);
       if(display(text).includes('「')){
         quotes++;
         if(cue.question)questions++;
