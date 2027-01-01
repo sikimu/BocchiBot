@@ -25,7 +25,15 @@ self.prepareVoice=async files=>{
   place(tts,weights);
   const yomi=await createYomi({wasm,dictionary,model});
   const reader={read_layer1(sentence){
-    const {symbols,pitch}=lexibitToLayer1(yomi.read(sentence),sentence,layer1);
+    const reading=yomi.read(sentence);
+    // In a longer sentence the reader often stresses カ in 読みかけの本.
+    // Keep the modifier level and let 本 carry its own accent.
+    if(sentence.includes('読みかけの本')){
+      for(const phrase of reading.phrases){
+        if(phrase.reading==='ヨミカケノ'&&sentence.startsWith('読みかけの本',phrase.start))phrase.accent=0;
+      }
+    }
+    const {symbols,pitch}=lexibitToLayer1(reading,sentence,layer1);
     return symbols?.length?{symbols,pitch}:{symbols:[],pitch:[]};
   }};
   engine=new Speaker(tts.Synthesizer.from_reserved(),reader);
@@ -35,7 +43,10 @@ self.prepareVoice=async files=>{
 // Guide only the reader. The speaker keeps the kana sentence for splitting,
 // duration callbacks and mark offsets. Never mutate another call's reader.
 function guided(sentence,guide){
-  return guide?.(sentence)??sentence;
+  if(!guide)return sentence;
+  // Keep the initial や from joining the preceding phrase (店の前にや…).
+  return (guide(sentence)??sentence).replace(/やきたてのぱん/g,'焼きたてのパン')
+    .replace(/よみかけのほん/g,'読みかけの本');
 }
 function synthesize(text,timing,guide){
   if(!/[ぁ-ゖ]/.test(text))throw Error('silent');

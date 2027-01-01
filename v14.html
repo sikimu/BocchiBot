@@ -185,7 +185,7 @@ function loadScript(src){
 let guide;
 function getEngine(){
   if(!enginePromise)enginePromise=Promise.all([
-    loadScript('./voice/voice.js?v=room1'),loadScript('./bunsetsu.js'),loadScript('./bunsetsu-data.js')
+    loadScript('./voice/voice.js?v=room2'),loadScript('./bunsetsu.js'),loadScript('./bunsetsu-data.js')
   ]).then(()=>{
     guide=readBunsetsu(self.kanaPhrases);
     return window.prepareVoice(localVoice);

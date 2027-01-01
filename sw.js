@@ -1,11 +1,11 @@
 // 朗読室と従来版の配信ファイルを変更したらキャッシュの版を更新する。
 const prefix = 'BocchiBot-' + self.registration.scope + '-';
-const version = prefix + 'room-1';
+const version = prefix + 'room-2';
 const files = ['./', './index.html', './sharing.js', './rank-worker.js',
                './rank/reader.png', './rank/turn-lift.png', './rank/turn-rise.png', './rank/turn-between.png', './rank/turn-fall.png',
                './rank/lips.js', './rank/turn.js', './rank/prosody.js', './rank/rank.js', './rank/packed.js',
                './rank/plan.js', './rank/flow.js', './rank/topic-data.js', './rank/scene.js', './rank/long.js',
-               './v14.html', './transformer.js', './story.js', './transformer.bin?v=13', './voice/voice.js?v=room1',
+               './v14.html', './transformer.js', './story.js', './transformer.bin?v=13', './voice/voice.js?v=room2',
                './voice/LICENSE', './voice/NOTICE.txt',
                './bunsetsu.js','./bunsetsu-data.js',
                './voice/tts.wasm','./voice/relaxed.wasm','./voice/tts.gguf','./voice/lexibit.wasm','./voice/dictionary.lyx?v=10.1','./voice/lexibit-yomi-standard.lbq?v=10.1',

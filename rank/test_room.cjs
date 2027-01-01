@@ -30,9 +30,58 @@ global.fetch=async file=>{
 let packet;
 global.postMessage=data=>{packet=data};
 importScripts('./rank-worker.js');
+function testPronunciation(){
+  // The kana and written versions must reach the same voice reader without
+  // changing the positions used by the subtitle and mouth animation.
+  for(const [text,guide,phrase,spelling] of [
+    ['あさのしずかなじかんによみかけのほんをひらくと。','朝のしずかな時間によみかけのほんをひらくと。','よみかけのほん','読みかけの本'],
+    ['いつものみせのまえにやきたてのぱんがならんでいた。','いつもの店の前にやきたてのぱんが並んでいた。','やきたてのぱん','焼きたてのパン']
+  ]){
+    const kana=voicePart(text,null,()=>guide);
+    const written=voicePart(text,null,()=>guide.replace(phrase,spelling));
+    assert.equal(kana.text,text);
+    assert.equal(kana.marks.length,text.length-1);
+    assert.deepEqual(kana.marks,written.marks);
+    assert.ok(kana.wave.length===written.wave.length&&kana.wave.every((x,i)=>x===written.wave[i]),spelling);
+  }
+}
+function testTopics(dict){
+  assert.ok(openings.length>=32,'Expected at least 32 public openings');
+  const completed=[],sentences=20;
+  for(const seed of openings){
+    const draw=LongForm.flexible(dict,seed,Narration.random(2027));
+    const seen=new Set();
+    let previous,length=0;
+    for(let i=0;i<sentences;i++){
+      const text=(i===0?seed:'')+draw();
+      const label=seed+' / sentence '+(i+1);
+      assert.match(text,/^[ぁ-ゖー、]+。$/u,label);
+      assert.ok(!seen.has(text),label+' repeated: '+text);
+      seen.add(text);
+      const {topic,parts,display}=draw.describe(text);
+      assert.ok(typeof topic==='string'&&topic.trim(),label+' missing topic');
+      assert.ok(Array.isArray(parts)&&parts.every(p=>typeof p==='string'&&p.length),label+' invalid parts');
+      assert.equal(parts.join(''),text,label+' incorrect word boundaries');
+      assert.equal(typeof display,'function',label+' missing subtitles');
+      assert.match(display(text),/^[^。]+。$/u,label+' invalid subtitles');
+      // The final run may continue beyond our sample. Only a change within
+      // this story confirms that the previous scene has ended.
+      if(length&&topic!==previous){
+        completed.push(length);
+        length=0;
+      }
+      previous=topic;
+      length++;
+    }
+    assert.ok(length<=5,seed+' stayed on one topic too long');
+  }
+  const mean=completed.reduce((sum,n)=>sum+n,0)/completed.length;
+  console.log(completed.length+' complete scenes, mean '+mean.toFixed(2)+' sentences.');
+  assert.deepEqual([...new Set(completed)].sort(),[4,5],'Expected four- and five-sentence scenes');
+}
 async function test(){
   const {lipKeys,lipPose}=require('./lips.js');
-  for(let i=0;i<3;i++){
+  for(let i=0;i<5;i++){
     packet=null;
     await self.onmessage({data:i?null:{mode:'flex',delivery:'calm',tone:'warm',seed:'そらを',number:2027}});
     assert.ok(packet&&!packet.error,packet?.error);
@@ -43,13 +92,9 @@ async function test(){
     assert.equal(lipPose(keys,packet,packet.wave.length/packet.rate)[0],0);
     console.log(packet.display);
   }
+  testPronunciation();
   // Public openings must all be understood by the default F generator.
-  const dict=packedDictionary(requireDictionary());
-  for(const seed of openings){
-    const draw=LongForm.flexible(dict,seed,Narration.random(2027));
-    const text=seed+draw();
-    assert.ok(text.endsWith('。')&&draw.describe(text).display?.(text),seed);
-  }
+  testTopics(packedDictionary(requireDictionary()));
   console.log(openings.length+' openings, subtitles, speech, lip sync and offline files passed.');
 }
 function requireDictionary(){

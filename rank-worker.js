@@ -1,5 +1,5 @@
 'use strict';
-importScripts('./rank/rank.js','./voice/voice.js?v=room1','./rank/prosody.js');
+importScripts('./rank/rank.js','./voice/voice.js?v=room2','./rank/prosody.js');
 let draw,timing,ratio,calm,guided,carry='';
 self.onmessage=async({data})=>{
   try{

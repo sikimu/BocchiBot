@@ -226,7 +226,7 @@ details p{margin-top:.6rem}
 </div>
 <dialog id="settings" aria-labelledby="settingsTitle">
   <div class="dialogHead"><h2 id="settingsTitle">朗読の設定</h2><button id="closeSettings" aria-label="設定を閉じる">×</button></div>
-  <p id="intro" hidden>F は場面に合わせて文の長さを変えます。設定の変更は朗読を停止してから行えます。</p>
+  <p id="intro" hidden>F はひとつの場面を4〜5文で描き、最後の一文から次の話へ移ります。設定の変更は朗読を停止してから行えます。</p>
   <div class="setup">
     <label>最初のひとこと<input id="seed" maxlength="256" value="きょうは" autocomplete="off" spellcheck="false" aria-describedby="inputHint"></label>
     <p id="inputHint">ページを開くたびに書き出しを選びます。ひらがな、長音「ー」、句読点「、。」で変更できます。</p>
@@ -308,7 +308,7 @@ $('next').onclick=()=>{
   $('shuffle').checked=false;
   $('number').value=(Number($('number').value)+1)>>>0;
 };
-$('mode').add(new Option('F　文の長さに変化をつける','flex'));
+$('mode').add(new Option('F　ひとつの場面を4〜5文で語る','flex'));
 $('mode').add(new Option('E　長い文で語る','long'));
 $('mode').add(new Option('D　話をつなぐ','scene'));
 $('mode').add(new Option('C　話題をつなぐ','flow'));
