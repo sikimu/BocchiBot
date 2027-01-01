@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "structuralPass": true,
+  "editorialApproval": false,
+  "scenes": 191,
+  "totalScenes": 300,
+  "batches": 20,
+  "templates": 2292,
+  "expandedReadings": 3483,
+  "duplicateReadings": 0,
+  "warnings": [],
+  "warningsTruncated": false,
+  "note": "Structural diagnostic only: baseline original100+accepted9, plus remaining191 from recorded source snapshots. No runtime install and no editorial approval."
+}
