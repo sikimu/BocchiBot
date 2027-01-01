@@ -1,8 +1,8 @@
 {
  "candidate": {
-  "revision": "d94c97af4e822ead676bcb362fe63ccc62ae2f4f",
+  "revision": "b0b0e635a2bdcdc45b275ba1bc3c555b33cd752c",
   "node": "v22.24.0",
-  "seconds": 21.8797,
+  "seconds": 14.6604,
   "settings": {
    "mode": "F",
    "startSet": "candidate",
@@ -17,22 +17,22 @@
    "audio": false
   },
   "generatorSha256": "d414bbc138f9cd69e700343e7883a4c6e7ea28cf7aceda442c0d1b0141fa73ce",
-  "outputSha256": "00662d669b508b231adf1178fcd53917aabfb30a326d83742863315e0cf586d4",
+  "outputSha256": "59562ef18ec9656012112b8f9a0424712fc8993fe13979d4117f67b30160fc4e",
   "metrics": {
    "runs": 150,
    "scenes": 3000,
    "sentences": 14047,
-   "kanaCharacters": 420479,
-   "quotedSentences": 998,
+   "kanaCharacters": 419791,
+   "quotedSentences": 1002,
    "duplicateSentences": 13,
-   "revisitedScenes": 29,
+   "revisitedScenes": 28,
    "samePairAsPreviousVisit": 0,
    "previouslyUsedPairs": 0,
    "sameExitAsPreviousVisit": 0,
-   "memoryScenes": 12,
-   "meanKanaLength": 29.9337,
+   "memoryScenes": 13,
+   "meanKanaLength": 29.8847,
    "medianKanaLength": 26,
-   "quotedSentencePct": 7.1047,
+   "quotedSentencePct": 7.1332,
    "duplicateSentencePct": 0.0925,
    "repeatedPairPct": 0
   },
@@ -101,9 +101,9 @@
   ]
  },
  "published": {
-  "revision": "d94c97af4e822ead676bcb362fe63ccc62ae2f4f",
+  "revision": "b0b0e635a2bdcdc45b275ba1bc3c555b33cd752c",
   "node": "v22.24.0",
-  "seconds": 34.5386,
+  "seconds": 20.8437,
   "settings": {
    "mode": "F",
    "startSet": "published",
@@ -118,27 +118,45 @@
    "audio": false
   },
   "generatorSha256": "d414bbc138f9cd69e700343e7883a4c6e7ea28cf7aceda442c0d1b0141fa73ce",
-  "outputSha256": "990c38e0f2f2dc75cc8f21ba0a8c0821a66767efd563e8f69f525d2982bbcefb",
+  "outputSha256": "46aba2708d1e897904b0a08c1af2fe3d2fe72fce47941022b850bd99c6c6c158",
   "metrics": {
    "runs": 348,
    "scenes": 6960,
-   "sentences": 32615,
-   "kanaCharacters": 968076,
-   "quotedSentences": 2153,
-   "duplicateSentences": 22,
-   "revisitedScenes": 53,
+   "sentences": 32605,
+   "kanaCharacters": 967197,
+   "quotedSentences": 2172,
+   "duplicateSentences": 25,
+   "revisitedScenes": 55,
    "samePairAsPreviousVisit": 0,
    "previouslyUsedPairs": 0,
    "sameExitAsPreviousVisit": 0,
-   "memoryScenes": 30,
-   "meanKanaLength": 29.6819,
+   "memoryScenes": 33,
+   "meanKanaLength": 29.6641,
    "medianKanaLength": 26,
-   "quotedSentencePct": 6.6013,
-   "duplicateSentencePct": 0.0675,
+   "quotedSentencePct": 6.6616,
+   "duplicateSentencePct": 0.0767,
    "repeatedPairPct": 0
   },
   "unvisited": [],
   "duplicates": [
+   {
+    "seed": "ねこが",
+    "number": 2027,
+    "scene": 14,
+    "text": "校庭の隅に、白い線で大きな丸が描いてあった。"
+   },
+   {
+    "seed": "ねこが",
+    "number": 2027,
+    "scene": 19,
+    "text": "古本屋の店先で、木箱の中をのぞきこんだ。"
+   },
+   {
+    "seed": "ねこが",
+    "number": 2027,
+    "scene": 19,
+    "text": "手書きの札に、どれでも百円とある。"
+   },
    {
     "seed": "はるの",
     "number": 42,
@@ -180,24 +198,6 @@
     "number": 2027,
     "scene": 12,
     "text": "水車の回る音が、小屋の壁に響いていた。"
-   },
-   {
-    "seed": "せんとうの",
-    "number": 2027,
-    "scene": 15,
-    "text": "こたつの真ん中に、みかんのかごを置いた。"
-   },
-   {
-    "seed": "せんとうの",
-    "number": 2027,
-    "scene": 15,
-    "text": "足の先から、じんわりと温まってきた。"
-   },
-   {
-    "seed": "しょうてんがいの",
-    "number": 17,
-    "scene": 11,
-    "text": "床屋の大きな鏡の前で、椅子が少し高くなった。"
    }
   ]
  }

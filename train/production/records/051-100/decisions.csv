@@ -12,7 +12,7 @@ batch,id,author_model,editor_model,revision,status,reading,causality,transition,
 07,初日の出,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,土手にいるため「家に入る」を「帰る」に直した
 07,書き初め,claude-opus-5-6,claude-opus-5-6(自己推敲),1,候補,pass,pass,pass,pass,12,初稿のまま通読合格
 07,節分,claude-opus-5-6,claude-opus-5-6(自己推敲),1,候補,pass,pass,pass,pass,12,初稿のまま通読合格
-07,雛人形,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,語順と読みを調整し、「小さな」を削減／誤った読みを修正
+07,雛人形,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,語順と読みを調整し、「小さな」を削減／誤った読みを修正／独立QAの指摘で出口を鯉のぼりからアルバムへ変更
 07,鯉のぼり,claude-opus-5-6,claude-opus-5-6(自己推敲),1,候補,pass,pass,pass,pass,12,初稿のまま通読合格
 07,田植え,claude-opus-5-6,claude-opus-5-6(自己推敲),1,候補,pass,pass,pass,pass,12,初稿のまま通読合格
 07,蛙の合唱,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,読みを「かえる」に統一／自動前置きと「ところが」が重なる接続を修正

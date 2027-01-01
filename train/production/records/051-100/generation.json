@@ -1,8 +1,8 @@
 {
  "candidate": {
-  "revision": "d94c97af4e822ead676bcb362fe63ccc62ae2f4f",
+  "revision": "b0b0e635a2bdcdc45b275ba1bc3c555b33cd752c",
   "node": "v22.24.0",
-  "seconds": 23.9169,
+  "seconds": 15.7872,
   "settings": {
    "mode": "F",
    "startSet": "candidate",
@@ -17,23 +17,23 @@
    "audio": false
   },
   "generatorSha256": "d414bbc138f9cd69e700343e7883a4c6e7ea28cf7aceda442c0d1b0141fa73ce",
-  "outputSha256": "2c760dcd8a2be5282513093ab22a67be91fdb28cad0e0c5edf340da4b6ea7674",
+  "outputSha256": "1defed6715ead89fe1fe4c7c5ff29c26a0c1b9d607083c004326a7f59f9809d8",
   "metrics": {
    "runs": 150,
    "scenes": 3000,
-   "sentences": 14058,
-   "kanaCharacters": 422466,
-   "quotedSentences": 937,
-   "duplicateSentences": 17,
-   "revisitedScenes": 23,
+   "sentences": 14060,
+   "kanaCharacters": 422425,
+   "quotedSentences": 936,
+   "duplicateSentences": 16,
+   "revisitedScenes": 22,
    "samePairAsPreviousVisit": 0,
    "previouslyUsedPairs": 0,
    "sameExitAsPreviousVisit": 0,
    "memoryScenes": 12,
-   "meanKanaLength": 30.0516,
+   "meanKanaLength": 30.0445,
    "medianKanaLength": 26,
-   "quotedSentencePct": 6.6652,
-   "duplicateSentencePct": 0.1209,
+   "quotedSentencePct": 6.6572,
+   "duplicateSentencePct": 0.1138,
    "repeatedPairPct": 0
   },
   "unvisited": [],
@@ -93,17 +93,17 @@
     "text": "月が屋根の上に出て、道が青くなった。"
    },
    {
-    "seed": "すなどけいを",
+    "seed": "わきみずを",
     "number": 42,
-    "scene": 19,
-    "text": "雛人形の箱を開けると、薄い紙の中から順に目を覚ました。"
+    "scene": 20,
+    "text": "霜の降りた朝、庭の草が一本ずつ白くなっていた。"
    }
   ]
  },
  "published": {
-  "revision": "d94c97af4e822ead676bcb362fe63ccc62ae2f4f",
+  "revision": "b0b0e635a2bdcdc45b275ba1bc3c555b33cd752c",
   "node": "v22.24.0",
-  "seconds": 34.4778,
+  "seconds": 21.5703,
   "settings": {
    "mode": "F",
    "startSet": "published",
@@ -118,23 +118,23 @@
    "audio": false
   },
   "generatorSha256": "d414bbc138f9cd69e700343e7883a4c6e7ea28cf7aceda442c0d1b0141fa73ce",
-  "outputSha256": "607ae22cd3dd06ffbf365b7e558eb26c87f567f0bc304407e61fea5d1c84d34f",
+  "outputSha256": "20c8627ce71fa8fb1e06b6a96daf7cdb53d7e86ad2f431f9fb6da3f2b3d1b327",
   "metrics": {
    "runs": 348,
    "scenes": 6960,
-   "sentences": 32631,
-   "kanaCharacters": 977734,
-   "quotedSentences": 2123,
-   "duplicateSentences": 34,
-   "revisitedScenes": 55,
+   "sentences": 32628,
+   "kanaCharacters": 978069,
+   "quotedSentences": 2126,
+   "duplicateSentences": 31,
+   "revisitedScenes": 53,
    "samePairAsPreviousVisit": 0,
    "previouslyUsedPairs": 0,
    "sameExitAsPreviousVisit": 0,
    "memoryScenes": 33,
-   "meanKanaLength": 29.9633,
+   "meanKanaLength": 29.9764,
    "medianKanaLength": 26,
-   "quotedSentencePct": 6.5061,
-   "duplicateSentencePct": 0.1042,
+   "quotedSentencePct": 6.5159,
+   "duplicateSentencePct": 0.095,
    "repeatedPairPct": 0
   },
   "unvisited": [],
