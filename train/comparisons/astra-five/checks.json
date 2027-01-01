@@ -1,0 +1,29 @@
+[
+  {
+    "command": [
+      "node",
+      "train/scene_pipeline.cjs",
+      "train/comparisons/astra-five/scenes.json"
+    ],
+    "seconds": 0.1255,
+    "exitCode": 0,
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "train/scene_baseline.cjs",
+      "--batch",
+      "train/comparisons/astra-five/scenes.json",
+      "--starts",
+      "candidate",
+      "--scenes",
+      "20",
+      "--seeds",
+      "2027,42,17"
+    ],
+    "seconds": 1.7384,
+    "exitCode": 0,
+    "stderr": ""
+  }
+]
