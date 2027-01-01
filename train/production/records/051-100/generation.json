@@ -1,0 +1,204 @@
+{
+ "candidate": {
+  "revision": "d58eefc6f0b15b9bd91ae8bbab9f87090aaebdda",
+  "node": "v22.24.0",
+  "seconds": 10.6811,
+  "settings": {
+   "mode": "F",
+   "startSet": "candidate",
+   "starts": 50,
+   "numbers": [
+    2027,
+    42,
+    17
+   ],
+   "scenesPerRun": 20,
+   "selectionAcrossReplays": false,
+   "audio": false
+  },
+  "generatorSha256": "d414bbc138f9cd69e700343e7883a4c6e7ea28cf7aceda442c0d1b0141fa73ce",
+  "outputSha256": "e86dc6b86b82da8ec37269e985b3014a95ebf155ce02b2e65ed90a685c19feb4",
+  "metrics": {
+   "runs": 150,
+   "scenes": 3000,
+   "sentences": 14058,
+   "kanaCharacters": 422470,
+   "quotedSentences": 937,
+   "duplicateSentences": 17,
+   "revisitedScenes": 23,
+   "samePairAsPreviousVisit": 0,
+   "previouslyUsedPairs": 0,
+   "sameExitAsPreviousVisit": 0,
+   "memoryScenes": 12,
+   "meanKanaLength": 30.0519,
+   "medianKanaLength": 26,
+   "quotedSentencePct": 6.6652,
+   "duplicateSentencePct": 0.1209,
+   "repeatedPairPct": 0
+  },
+  "unvisited": [],
+  "duplicates": [
+   {
+    "seed": "ぎゅうにゅう",
+    "number": 42,
+    "scene": 11,
+    "text": "台所で、卵をひとつ白いお皿に割った。"
+   },
+   {
+    "seed": "はとどけいの",
+    "number": 17,
+    "scene": 8,
+    "text": "鳩時計の小さな扉が開くのを、椅子に座って待っていた。"
+   },
+   {
+    "seed": "かつじを",
+    "number": 2027,
+    "scene": 12,
+    "text": "図書館の窓際に、背の低い本棚がある。"
+   },
+   {
+    "seed": "かつじを",
+    "number": 2027,
+    "scene": 13,
+    "text": "古本屋の店先で、木箱の中をのぞきこんだ。"
+   },
+   {
+    "seed": "かつじを",
+    "number": 2027,
+    "scene": 13,
+    "text": "手書きの札に、どれでも百円とある。"
+   },
+   {
+    "seed": "はんこやの",
+    "number": 17,
+    "scene": 13,
+    "text": "折り紙を一枚、角と角を合わせて折った。"
+   },
+   {
+    "seed": "はんこやの",
+    "number": 17,
+    "scene": 13,
+    "text": "爪の先でしごくと、きれいに筋がついた。"
+   },
+   {
+    "seed": "ばんごうふだ",
+    "number": 2027,
+    "scene": 18,
+    "text": "花屋の軒先で、店の人が花束を作っていた。"
+   },
+   {
+    "seed": "かえるのこえ",
+    "number": 17,
+    "scene": 16,
+    "text": "月が屋根の上に出て、道が青くなった。"
+   },
+   {
+    "seed": "すなどけいを",
+    "number": 42,
+    "scene": 19,
+    "text": "雛人形の箱を開けると、薄い紙の中から順に目を覚ました。"
+   }
+  ]
+ },
+ "published": {
+  "revision": "d58eefc6f0b15b9bd91ae8bbab9f87090aaebdda",
+  "node": "v22.24.0",
+  "seconds": 18.5598,
+  "settings": {
+   "mode": "F",
+   "startSet": "published",
+   "starts": 116,
+   "numbers": [
+    2027,
+    42,
+    17
+   ],
+   "scenesPerRun": 20,
+   "selectionAcrossReplays": false,
+   "audio": false
+  },
+  "generatorSha256": "d414bbc138f9cd69e700343e7883a4c6e7ea28cf7aceda442c0d1b0141fa73ce",
+  "outputSha256": "543263a872b810e0ad12f9809b454e083230108e31bdd9e82a403983db1b0c40",
+  "metrics": {
+   "runs": 348,
+   "scenes": 6960,
+   "sentences": 32631,
+   "kanaCharacters": 977730,
+   "quotedSentences": 2123,
+   "duplicateSentences": 34,
+   "revisitedScenes": 55,
+   "samePairAsPreviousVisit": 0,
+   "previouslyUsedPairs": 0,
+   "sameExitAsPreviousVisit": 0,
+   "memoryScenes": 33,
+   "meanKanaLength": 29.9632,
+   "medianKanaLength": 26,
+   "quotedSentencePct": 6.5061,
+   "duplicateSentencePct": 0.1042,
+   "repeatedPairPct": 0
+  },
+  "unvisited": [],
+  "duplicates": [
+   {
+    "seed": "まどを",
+    "number": 2027,
+    "scene": 19,
+    "text": "シャボン玉を吹こうと、風のやんだ庭に出た。"
+   },
+   {
+    "seed": "まちへ",
+    "number": 17,
+    "scene": 20,
+    "text": "路地の奥まで、家と家の間を縫うように歩いた。"
+   },
+   {
+    "seed": "うみを",
+    "number": 17,
+    "scene": 18,
+    "text": "月が屋根の上に出て、道が青くなった。"
+   },
+   {
+    "seed": "いけの",
+    "number": 2027,
+    "scene": 17,
+    "text": "池のほとりで、赤いうきがひとつ上下していた。"
+   },
+   {
+    "seed": "ちくりんの",
+    "number": 42,
+    "scene": 17,
+    "text": "竹林の細道に、緑の光が満ちていた。"
+   },
+   {
+    "seed": "ちくりんの",
+    "number": 42,
+    "scene": 17,
+    "text": "見上げると、竹の先がずっと高いところで交わっていた。"
+   },
+   {
+    "seed": "ほたるの",
+    "number": 2027,
+    "scene": 20,
+    "text": "月が屋根の上に出て、道が青くなった。"
+   },
+   {
+    "seed": "ほたるの",
+    "number": 42,
+    "scene": 17,
+    "text": "台所で、卵をひとつ白いお皿に割った。"
+   },
+   {
+    "seed": "しもの",
+    "number": 17,
+    "scene": 12,
+    "text": "湯気で曇った窓に、指で小さな丸を描いた。"
+   },
+   {
+    "seed": "しもの",
+    "number": 17,
+    "scene": 12,
+    "text": "丸の下に、水のしずくがひとつできた。"
+   }
+  ]
+ }
+}
