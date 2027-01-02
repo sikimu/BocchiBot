@@ -5,7 +5,7 @@ batch,id,author_model,editor_model,revision,status,reading,causality,transition,
 06,人形師,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,「小さな」を削減／自動前置きと「すると」の重複を修正／独立QAの指摘で山へ向かう経緯を明示
 06,活版印刷,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,季節と注文の関係が通る字に変更
 06,はんこ屋,claude-opus-5-6,claude-opus-5-6(自己推敲),1,候補,pass,pass,pass,pass,12,初稿のまま通読合格
-06,銀行の列,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,既存の郵便局の文と似すぎた出口を変更／独立QAの指摘でどの組み合わせでも通る文に変更／雨の宛先は家の窓辺なので、帰宅を補う
+06,銀行の列,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,既存の郵便局の文と似すぎた出口を変更／独立QAの指摘でどの組み合わせでも通る文に変更／雨の宛先は家の窓辺なので、帰宅を補う／帰宅から雨までの時間を入れた
 06,靴磨き,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,砂の粒から歩いた先を当てる落ちが公開場面と重なるため、行き先を聞かれる展開へ変更
 06,質屋,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,独立QAの指摘で道具に合わない説明を変更
 06,紙芝居,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,既存の洗濯物の文と似た出口を変更し、「小さな」を削減
@@ -32,7 +32,7 @@ batch,id,author_model,editor_model,revision,status,reading,causality,transition,
 09,ロープウェイ,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,聞いてわかりやすい語に変更
 09,湧き水,claude-opus-5-6,claude-opus-5-6(自己推敲),1,候補,pass,pass,pass,pass,12,初稿のまま通読合格
 09,峠の茶屋,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,片付ける理由がわかるように修正
-09,道しるべ,claude-opus-5-6,claude-opus-5-6(自己推敲),1,候補,pass,pass,pass,pass,12,初稿のまま通読合格
+09,道しるべ,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,駅へ行って乗る経過を入れ、二人の視点と地図の位置を決めつけないようにした
 09,一両電車,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,既存の麦畑・吊り橋の文型との重なりを避けた／誤った読みを修正／下車して陸から海を眺めるまでを補う
 09,夕焼け,claude-opus-5-6,claude-opus-5-6(自己推敲),1,候補,pass,pass,pass,pass,12,初稿のまま通読合格
 09,貸しボート,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,独立QAの指摘でしずくと波紋の因果を修正

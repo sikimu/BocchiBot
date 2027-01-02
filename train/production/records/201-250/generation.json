@@ -1,8 +1,8 @@
 {
  "candidate": {
-  "revision": "430d793f4ca828069c3c2f0edd4091ade530a2cf",
+  "revision": "2eff887e0cbb688d76e06772e8eb3688fdd90255",
   "node": "v22.24.0",
-  "seconds": 8.139,
+  "seconds": 9.5945,
   "settings": {
    "mode": "F",
    "startSet": "candidate",
@@ -17,12 +17,12 @@
    "audio": false
   },
   "generatorSha256": "d414bbc138f9cd69e700343e7883a4c6e7ea28cf7aceda442c0d1b0141fa73ce",
-  "outputSha256": "3b3b590c6e93b07f97a4ba2040717aa720db35505989039bdf8c58c89f637c6d",
+  "outputSha256": "fd154a9adc180096c3fffbfe09dbd9f35b1a4fef5f0cc8c9227aa28700dceaa6",
   "metrics": {
    "runs": 150,
    "scenes": 3000,
    "sentences": 14086,
-   "kanaCharacters": 419867,
+   "kanaCharacters": 420198,
    "quotedSentences": 936,
    "duplicateSentences": 6,
    "revisitedScenes": 25,
@@ -30,7 +30,7 @@
    "previouslyUsedPairs": 0,
    "sameExitAsPreviousVisit": 0,
    "memoryScenes": 10,
-   "meanKanaLength": 29.8074,
+   "meanKanaLength": 29.8309,
    "medianKanaLength": 26,
    "quotedSentencePct": 6.6449,
    "duplicateSentencePct": 0.0426,
@@ -77,9 +77,9 @@
   ]
  },
  "published": {
-  "revision": "430d793f4ca828069c3c2f0edd4091ade530a2cf",
+  "revision": "2eff887e0cbb688d76e06772e8eb3688fdd90255",
   "node": "v22.24.0",
-  "seconds": 13.7628,
+  "seconds": 15.7645,
   "settings": {
    "mode": "F",
    "startSet": "published",
@@ -94,12 +94,12 @@
    "audio": false
   },
   "generatorSha256": "d414bbc138f9cd69e700343e7883a4c6e7ea28cf7aceda442c0d1b0141fa73ce",
-  "outputSha256": "6d683d11e7808511164c4e37cea3deac6c33023ebc137c9b4ae0f2fff085c305",
+  "outputSha256": "cbb850e7ea5cfb638caf857213bff630dfac514c9dedd0cc7f74163384718900",
   "metrics": {
    "runs": 348,
    "scenes": 6960,
    "sentences": 32614,
-   "kanaCharacters": 972046,
+   "kanaCharacters": 972707,
    "quotedSentences": 2141,
    "duplicateSentences": 30,
    "revisitedScenes": 56,
@@ -107,7 +107,7 @@
    "previouslyUsedPairs": 0,
    "sameExitAsPreviousVisit": 0,
    "memoryScenes": 25,
-   "meanKanaLength": 29.8046,
+   "meanKanaLength": 29.8248,
    "medianKanaLength": 26,
    "quotedSentencePct": 6.5647,
    "duplicateSentencePct": 0.092,

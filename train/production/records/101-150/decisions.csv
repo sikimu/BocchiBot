@@ -6,7 +6,7 @@ batch,id,author_model,editor_model,revision,status,reading,causality,transition,
 11,交番,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,独立QAの指摘で山から下りたことを明示
 11,消防署,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,独立QAの指摘で昼に訪ねたことを明示
 11,郵便屋,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,書き出しの照合文字を修正
-11,果物屋,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,雪の道から入った場合に雨の夜と矛盾したため修正／誤った読みを修正／独立QAの指摘で食べる日への飛びを解消／果物の籠と、宛先の音の鳴る贈り物を区別する
+11,果物屋,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,雪の道から入った場合に雨の夜と矛盾したため修正／誤った読みを修正／独立QAの指摘で食べる日への飛びを解消／果物の籠と、宛先の音の鳴る贈り物を区別する／夜道の雨をやめ、帰宅と翌日への経過を入れた。贈り物も帰宅してからにした
 11,洋服屋,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,主客のねじれた会話文を修正
 11,珈琲豆屋,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,音の前置きが不自然に付くため修正／誤った読みを修正／独立QAの指摘で根拠のない推理と日の飛びを解消
 12,竹馬,claude-opus-5-6,claude-opus-5-6(自己推敲),1,候補,pass,pass,pass,pass,12,初稿のまま通読合格
@@ -20,7 +20,7 @@ batch,id,author_model,editor_model,revision,status,reading,causality,transition,
 12,しりとり,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,聞いてわかりにくい引用を直し、雪の日から夜へつながるようにした／明かりを消した部屋から宛先までの時間を補う／車内から歩行者用の入口へ移る矛盾を解消
 12,あやとり,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,独立QAの指摘で糸がほどけても通る出口に変更
 13,流れ星,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,意味の曖昧な結びを具体的にした／誤った読みを修正
-13,月食,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,屋上の宛先は昼の眺めなので、翌日にする
+13,月食,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,屋上の宛先は昼の眺めなので、翌日にする／彼岸花を翌日の昼に移した
 13,彼岸花,claude-opus-5-6,claude-opus-5-6(自己推敲),1,候補,pass,pass,pass,pass,12,初稿のまま通読合格
 13,すすき,claude-opus-5-6,claude-opus-5-6(自己推敲),1,候補,pass,pass,pass,pass,12,初稿のまま通読合格
 13,金木犀,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,独立QAの指摘でどの組み合わせでも通る文に変更／不自然な前置きを招く形を解消
@@ -33,7 +33,7 @@ batch,id,author_model,editor_model,revision,status,reading,causality,transition,
 14,とんぼ,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,「空の虫籠」の読みを「から」に直した
 14,てんとう虫,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,生成器の表記変換で「テントう虫」になるため書き出しを漢字表記に変更
 14,雀,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,独立QAの指摘で次の朝になったことを明示／宛先の駅のホームまでの移動を補う
-14,鳩,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,見送った鳩が元のホームで待つ矛盾を解消／見送った鳩が元のホームで待つ矛盾を解消し、連れの続柄を決めない
+14,鳩,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,見送った鳩が元のホームで待つ矛盾を解消／見送った鳩が元のホームで待つ矛盾を解消し、連れの続柄を決めない／乗って去った鳩を追わず、駅を出てから別の鳩や水辺に会うようにした
 14,鴨,claude-opus-5-6,claude-opus-5-6(自己推敲),1,候補,pass,pass,pass,pass,12,初稿のまま通読合格
 14,蟹,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,既存の蝶の文と似た表現を変更
 14,海月,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,未提出になりうる候補への出口を既存場面へ変更
