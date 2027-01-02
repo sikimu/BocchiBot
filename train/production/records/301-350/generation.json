@@ -1,8 +1,8 @@
 {
  "candidate": {
-  "revision": "e262650a2fc6cc02d9cb05471b796baa8d65bc11",
+  "revision": "39de0a49ef2e7664a2640fb8b27f911094a0c154",
   "node": "v22.24.0",
-  "seconds": 7.3429,
+  "seconds": 14.8388,
   "settings": {
    "mode": "F",
    "startSet": "candidate",
@@ -17,22 +17,22 @@
    "audio": false
   },
   "generatorSha256": "d414bbc138f9cd69e700343e7883a4c6e7ea28cf7aceda442c0d1b0141fa73ce",
-  "outputSha256": "09a11185de5796eb66641df7e2950222f1150654b77f89dd1caa12d9a61ea35c",
+  "outputSha256": "db83789d4382fddc7ac90c10d608a6f52b1de2c67efa9a333b8f8c5d486cce7a",
   "metrics": {
    "runs": 150,
    "scenes": 3000,
-   "sentences": 14114,
-   "kanaCharacters": 420877,
-   "quotedSentences": 944,
+   "sentences": 14113,
+   "kanaCharacters": 421246,
+   "quotedSentences": 943,
    "duplicateSentences": 6,
    "revisitedScenes": 16,
    "samePairAsPreviousVisit": 0,
    "previouslyUsedPairs": 0,
    "sameExitAsPreviousVisit": 0,
    "memoryScenes": 13,
-   "meanKanaLength": 29.8198,
+   "meanKanaLength": 29.8481,
    "medianKanaLength": 26,
-   "quotedSentencePct": 6.6884,
+   "quotedSentencePct": 6.6818,
    "duplicateSentencePct": 0.0425,
    "repeatedPairPct": 0
   },
@@ -77,9 +77,9 @@
   ]
  },
  "published": {
-  "revision": "e262650a2fc6cc02d9cb05471b796baa8d65bc11",
+  "revision": "39de0a49ef2e7664a2640fb8b27f911094a0c154",
   "node": "v22.24.0",
-  "seconds": 13.9641,
+  "seconds": 23.1201,
   "settings": {
    "mode": "F",
    "startSet": "published",
@@ -94,12 +94,12 @@
    "audio": false
   },
   "generatorSha256": "d414bbc138f9cd69e700343e7883a4c6e7ea28cf7aceda442c0d1b0141fa73ce",
-  "outputSha256": "6da2b8a0a5ee6d6aa2db6b3523fa38fe4f73585b38ac598dcde05653d902e9b0",
+  "outputSha256": "935a74f8a85743c67bf5b56d0a159e5287e61f94ebf22b49dfa6827ae3759b60",
   "metrics": {
    "runs": 348,
    "scenes": 6960,
    "sentences": 32610,
-   "kanaCharacters": 970277,
+   "kanaCharacters": 970806,
    "quotedSentences": 2149,
    "duplicateSentences": 26,
    "revisitedScenes": 45,
@@ -107,7 +107,7 @@
    "previouslyUsedPairs": 0,
    "sameExitAsPreviousVisit": 0,
    "memoryScenes": 29,
-   "meanKanaLength": 29.754,
+   "meanKanaLength": 29.7702,
    "medianKanaLength": 26,
    "quotedSentencePct": 6.59,
    "duplicateSentencePct": 0.0797,

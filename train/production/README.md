@@ -45,5 +45,6 @@ python3 records.py 001-050 01 02 03 04 05 # 採否CSVと修正差分
 - `recheck.py`: 比較元コミットからの変更一覧・閉包の試算・前後の実生成を作る。`records/recheck-02/` はこれで作った。
 - `records/recheck-03/`: 1〜250番の要修正28件の記録。`connections.md` は、直した出口から宛先の場面の終わりまでの実生成。
 - `records/recheck-04/`: 251〜300番の要修正22件の記録。中身は recheck-03 と同じ。比較元は `f51e2b5`。`changes.csv` と `closure.json` の判定欄では、先に直した28件も再検査前なので要修正のまま数えている。
+- `records/recheck-05/`: 301〜350番の要修正25件（と、つながりのため直した鴎）の記録。比較元は `39de0a4`。判定欄の数え方は recheck-04 と同じ。
 - `cumulative.py`: 全バッチの固定seed生成・閉包の試算・全経路の結果を `records/` にまとめる。
 - [HANDOFF.md](HANDOFF.md): 制作を引き継ぐときの手順と、旧16場面へつなぐときの注意。
