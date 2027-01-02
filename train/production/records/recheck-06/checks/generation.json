@@ -1,12 +1,12 @@
 {
  "candidate": {
-  "revision": "cb59084690ed97882a87f30c56062e6aa63e0ef7",
+  "revision": "fad80d89c2dd965e1462ff754b9e4dd4652ddb5c",
   "node": "v22.24.0",
-  "seconds": 13.4481,
+  "seconds": 14.4534,
   "settings": {
    "mode": "F",
    "startSet": "candidate",
-   "starts": 50,
+   "starts": 40,
    "numbers": [
     2027,
     42,
@@ -17,93 +17,63 @@
    "audio": false
   },
   "generatorSha256": "d414bbc138f9cd69e700343e7883a4c6e7ea28cf7aceda442c0d1b0141fa73ce",
-  "outputSha256": "922b37dfda4cb22c5a48b78587dac0551df9fe29d738ad0813894c389d5c9135",
+  "outputSha256": "debbf25455121e7db19ea68a40e78b60ada1bb3471a1a1ffe9d0f4dd6d90d296",
   "metrics": {
-   "runs": 150,
-   "scenes": 3000,
-   "sentences": 14060,
-   "kanaCharacters": 427139,
-   "quotedSentences": 938,
-   "duplicateSentences": 15,
-   "revisitedScenes": 31,
+   "runs": 120,
+   "scenes": 2400,
+   "sentences": 11217,
+   "kanaCharacters": 338995,
+   "quotedSentences": 758,
+   "duplicateSentences": 5,
+   "revisitedScenes": 17,
    "samePairAsPreviousVisit": 0,
    "previouslyUsedPairs": 0,
    "sameExitAsPreviousVisit": 0,
-   "memoryScenes": 16,
-   "meanKanaLength": 30.3797,
+   "memoryScenes": 12,
+   "meanKanaLength": 30.2215,
    "medianKanaLength": 26,
-   "quotedSentencePct": 6.6714,
-   "duplicateSentencePct": 0.1067,
+   "quotedSentencePct": 6.7576,
+   "duplicateSentencePct": 0.0446,
    "repeatedPairPct": 0
   },
   "unvisited": [],
   "duplicates": [
    {
-    "seed": "こくばんの",
+    "seed": "きゅうすの",
+    "number": 17,
+    "scene": 18,
+    "text": "裁縫箱を開けると、ボタンがひとつ転がり出た。"
+   },
+   {
+    "seed": "きゅうすの",
+    "number": 17,
+    "scene": 19,
+    "text": "隠れんぼで鬼になったので、柱に顔をつけて数えた。"
+   },
+   {
+    "seed": "たんじょう",
+    "number": 17,
+    "scene": 14,
+    "text": "誕生日のケーキの火を、吹き消す前に弟がほとんど消してしまった。"
+   },
+   {
+    "seed": "そめものや",
     "number": 42,
     "scene": 14,
-    "text": "路地の奥まで、家と家の間を縫うように歩いた。"
+    "text": "梅の香りが、閉まった門の向こうから流れてきた。"
    },
    {
-    "seed": "こくばんの",
+    "seed": "ちょうちん",
     "number": 42,
-    "scene": 14,
-    "text": "両手を広げたら、両側の壁に届きそうだ。"
-   },
-   {
-    "seed": "こくばんの",
-    "number": 17,
-    "scene": 18,
-    "text": "台所で、卵をひとつ白いお皿に割った。"
-   },
-   {
-    "seed": "こくばんの",
-    "number": 17,
-    "scene": 18,
-    "text": "殻のかけらをひとつ、指の先ですくいあげた。"
-   },
-   {
-    "seed": "てんこうせい",
-    "number": 17,
     "scene": 17,
-    "text": "森の入口で、くつの音がふっと小さくなった。"
-   },
-   {
-    "seed": "なかなおり",
-    "number": 42,
-    "scene": 12,
-    "text": "折り紙を一枚、角と角を合わせて折った。"
-   },
-   {
-    "seed": "せいざいし",
-    "number": 17,
-    "scene": 16,
-    "text": "ふくらはぎのあたりで、小さな泡がいくつもはじけた。"
-   },
-   {
-    "seed": "ろくろのう",
-    "number": 17,
-    "scene": 17,
-    "text": "折り紙を一枚、角と角を合わせて折った。"
-   },
-   {
-    "seed": "ろくろのう",
-    "number": 17,
-    "scene": 18,
-    "text": "アルバムの最初のページに、家族が並んでいる。"
-   },
-   {
-    "seed": "ろくろのう",
-    "number": 17,
-    "scene": 18,
-    "text": "みんなよそゆきの服を着て、少し緊張している。"
+    "text": "積み木を床いっぱいに広げて、町を作りはじめた。"
    }
   ]
  },
  "published": {
-  "revision": "cb59084690ed97882a87f30c56062e6aa63e0ef7",
+  "revision": "fad80d89c2dd965e1462ff754b9e4dd4652ddb5c",
   "node": "v22.24.0",
-  "seconds": 22.1397,
+  "seconds": 28.2175,
   "settings": {
    "mode": "F",
    "startSet": "published",
@@ -118,56 +88,50 @@
    "audio": false
   },
   "generatorSha256": "d414bbc138f9cd69e700343e7883a4c6e7ea28cf7aceda442c0d1b0141fa73ce",
-  "outputSha256": "6fa7ad56061e004993e1fcb40e48c311670965a6a0e5ae9c07810f474b3b8065",
+  "outputSha256": "141970139d93ea5d89f99bfc290f117515b12ac19a595a28cc4509278005d4f3",
   "metrics": {
    "runs": 348,
    "scenes": 6960,
-   "sentences": 32619,
-   "kanaCharacters": 980943,
+   "sentences": 32650,
+   "kanaCharacters": 976632,
    "quotedSentences": 2140,
-   "duplicateSentences": 25,
-   "revisitedScenes": 52,
+   "duplicateSentences": 31,
+   "revisitedScenes": 61,
    "samePairAsPreviousVisit": 0,
    "previouslyUsedPairs": 0,
    "sameExitAsPreviousVisit": 0,
-   "memoryScenes": 37,
-   "meanKanaLength": 30.0727,
-   "medianKanaLength": 26,
-   "quotedSentencePct": 6.5606,
-   "duplicateSentencePct": 0.0766,
+   "memoryScenes": 39,
+   "meanKanaLength": 29.9122,
+   "medianKanaLength": 25,
+   "quotedSentencePct": 6.5544,
+   "duplicateSentencePct": 0.0949,
    "repeatedPairPct": 0
   },
   "unvisited": [],
   "duplicates": [
    {
-    "seed": "そらを",
+    "seed": "きのえだの",
     "number": 42,
-    "scene": 19,
-    "text": "窓辺の椅子に座っているうちに、膝に日が差してきた。"
-   },
-   {
-    "seed": "あめのおとが",
-    "number": 42,
-    "scene": 18,
-    "text": "屋根裏へのはしごを上ると、乾いた木の匂いがした。"
-   },
-   {
-    "seed": "うみを",
-    "number": 2027,
     "scene": 17,
-    "text": "博物館で、昔の町を丸ごと作った模型を見た。"
+    "text": "交差点で、向こう側の人たちと信号を待っていた。"
    },
    {
-    "seed": "へやの",
+    "seed": "えきの",
     "number": 2027,
-    "scene": 16,
-    "text": "落ち葉を踏むと、足の下で乾いた音がはじけた。"
+    "scene": 7,
+    "text": "積み木を床いっぱいに広げて、町を作りはじめた。"
    },
    {
-    "seed": "へやの",
+    "seed": "えきの",
     "number": 2027,
-    "scene": 16,
-    "text": "歩くのをやめると、あたりは急に静かになった。"
+    "scene": 7,
+    "text": "真ん中には、広い道を一本あけておく。"
+   },
+   {
+    "seed": "ゆきが",
+    "number": 17,
+    "scene": 17,
+    "text": "霜の降りた朝、庭の草が一本ずつ白くなっていた。"
    },
    {
     "seed": "もりのなかへ",
@@ -176,28 +140,34 @@
     "text": "裁縫箱を開けると、ボタンがひとつ転がり出た。"
    },
    {
-    "seed": "おおきなふねが",
+    "seed": "いけの",
     "number": 17,
-    "scene": 20,
-    "text": "折り紙を一枚、角と角を合わせて折った。"
+    "scene": 17,
+    "text": "風鈴をひとつ、軒下につるした。"
    },
    {
-    "seed": "おおきなふねが",
+    "seed": "いけの",
     "number": 17,
-    "scene": 20,
-    "text": "爪の先でしごくと、きれいに筋がついた。"
+    "scene": 17,
+    "text": "青いガラスに、赤い金魚が描いてある。"
    },
    {
-    "seed": "つきが",
+    "seed": "ちょうが",
     "number": 42,
     "scene": 19,
-    "text": "裁縫箱を開けると、ボタンがひとつ転がり出た。"
+    "text": "日記帳を開いて、今日の日付を書いた。"
    },
    {
-    "seed": "うめの",
+    "seed": "ちょうが",
+    "number": 42,
+    "scene": 19,
+    "text": "新しい鉛筆の、木の匂いがする。"
+   },
+   {
+    "seed": "こうさてんで",
     "number": 17,
-    "scene": 13,
-    "text": "屋根裏へのはしごを上ると、乾いた木の匂いがした。"
+    "scene": 8,
+    "text": "交差点で、向こう側の人たちと信号を待っていた。"
    }
   ]
  }

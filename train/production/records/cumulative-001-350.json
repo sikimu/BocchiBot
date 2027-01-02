@@ -13,9 +13,9 @@
   "warningsTruncated": false
  },
  "candidate": {
-  "revision": "cb59084690ed97882a87f30c56062e6aa63e0ef7",
+  "revision": "fad80d89c2dd965e1462ff754b9e4dd4652ddb5c",
   "node": "v22.24.0",
-  "seconds": 46.0652,
+  "seconds": 49.7346,
   "settings": {
    "mode": "F",
    "startSet": "candidate",
@@ -114,9 +114,9 @@
   ]
  },
  "published": {
-  "revision": "cb59084690ed97882a87f30c56062e6aa63e0ef7",
+  "revision": "fad80d89c2dd965e1462ff754b9e4dd4652ddb5c",
   "node": "v22.24.0",
-  "seconds": 23.4674,
+  "seconds": 26.8394,
   "settings": {
    "mode": "F",
    "startSet": "published",
