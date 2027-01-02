@@ -1,0 +1,9 @@
+{
+  "seconds": 19.591416344000002,
+  "sceneStarts": 300,
+  "covered": 5400,
+  "expected": 5400,
+  "draws": 26277,
+  "missing": [],
+  "note": "Fixed numbers 1..256 per candidate start; all 3 pairs × 3 exits × generated extra on/off. Source lexical Cartesian is separately enumerated. Narrator remains enabled; instrumentation observes only pair identity."
+}
