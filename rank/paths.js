@@ -3,8 +3,8 @@
 // of the source scene, so it must work before any version of the next one.
 const RoomPaths=(()=>{
   const groups=typeof module==='undefined'?
-    [GardenChapters,TownChapters,HomeChapters,JourneyChapters]:
-    [require('./garden.js'),require('./town.js'),require('./home.js'),require('./journey.js')];
+    [GardenChapters,TownChapters,HomeChapters,JourneyChapters,ProductionBatch.scenes]:
+    [require('./garden.js'),require('./town.js'),require('./home.js'),require('./journey.js'),require('./production.js').scenes];
   const exits={
     空:{
       虹:'雲(くも)のふちに、ほんの少(すこ)し色(いろ)がついているように見(み)えた',
@@ -130,6 +130,8 @@ const RoomPaths=(()=>{
     byId.set(row.id,chapter);
     links.set(row.id,row.out);
   }
+  const production=typeof module==='undefined'?ProductionBatch:require('./production.js');
+  for(const entry of production.entries)links.get(entry.from)[entry.to]=entry.text;
   return {links,bySeed,byId};
 })();
 if(typeof module!=='undefined')module.exports=RoomPaths;
