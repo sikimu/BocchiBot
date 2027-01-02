@@ -1000,6 +1000,8 @@ const LongForm=(()=>{
           forms=[...opening,expand(pick(row.change)),...reaction.map(a=>expand(pick(a)))];
         }
         const {text,chunks}=sentence(id,forms);
+        // The time of day and the errand are drawn separately on this walk.
+        if(flex&&id==='道'&&text.includes('ゆうがたのかいもの')&&text.includes('おひるにしよう'))continue;
         if((spoken.has(text)&&!chapter&&i<35)||text.length>(flex?106:178))continue;
         const continuation=after&&sentence(id,after);
         if(continuation&&((spoken.has(continuation.text)&&!chapter&&i<35)||continuation.text.length>106))continue;

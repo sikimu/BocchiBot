@@ -4,10 +4,16 @@ const assert=require('node:assert/strict');
 const {links,byId,bySeed}=require('./paths.js');
 const original=new Set('空 雨 鳥 風 花 道 坂 猫 川 夜 本 駅 海 手紙 雪 二人'.split(' '));
 const chapters=['garden','town','home','journey'].flatMap(name=>require('./'+name+'.js'));
-assert.equal(chapters.length,84);
+assert.equal(chapters.length,84); // Preserve the original chapters.
+const production=require('./production.js');
+assert.equal(production.scenes.length,350);
+assert.equal(production.entries.length,350);
+// Lock the order and text that passed the independent review.
+assert.equal(require('node:crypto').createHash('sha256').update(JSON.stringify(production)).digest('hex'),'af844c34e6ca87fcc706c4841c9619d9d1661e9e2c1a786b513d05ea4027b7d5');
+chapters.push(...production.scenes);
 assert.equal(byId.size,chapters.length);
 assert.equal(bySeed.size,chapters.length);
-assert.equal(links.size,100);
+assert.equal(links.size,450);
 
 const language=require('./phrasing.js');
 const stats=require('./phrasing-data.js');
@@ -25,6 +31,13 @@ assert.equal(speak(ask,ask,'',1),undefined);
 assert.equal(speak(ask,ask,'',8),undefined);
 assert.notEqual(speak(ask,ask,'',9).phrase,line.phrase);
 assert.equal(speak(ask,ask,'',55).phrase,line.phrase);
+
+// Do not stack a second gloss on a line that already opens with one.
+for(const first of ['きがつけば、','よくみれば、','きがつくと、']){
+  const kana=first+'みせのおくにねこがねていた',bare=language.narrator(()=>.5);
+  assert.ok(!bare(kana,kana,'',0)?.form.endsWith('、'+kana),first);
+}
+assert.ok(language.narrator(()=>.5)('みせのおくにねこがいた','みせのおくにねこがねていた','',0));
 
 // Check explicit readings before long.js can supply a missing one from its dictionary.
 const ruby=/([一-龯々ァ-ヺ][一-龯々ァ-ヺー]*)\(([ぁ-ゖー]+)\)/gu;
