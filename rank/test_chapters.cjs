@@ -4,10 +4,16 @@ const assert=require('node:assert/strict');
 const {links,byId,bySeed}=require('./paths.js');
 const original=new Set('空 雨 鳥 風 花 道 坂 猫 川 夜 本 駅 海 手紙 雪 二人'.split(' '));
 const chapters=['garden','town','home','journey'].flatMap(name=>require('./'+name+'.js'));
-assert.equal(chapters.length,84);
+assert.equal(chapters.length,84); // Preserve the original chapters.
+const production=require('./production.js');
+assert.equal(production.scenes.length,137);
+assert.equal(production.entries.length,137);
+// Lock PR 11 order and text with the one approved reading correction.
+assert.equal(require('node:crypto').createHash('sha256').update(JSON.stringify(production)).digest('hex'),'e9efff46d5a4a7eaed4c286b978e590dc5a7fe535ff9339582e7e150817ae443');
+chapters.push(...production.scenes);
 assert.equal(byId.size,chapters.length);
 assert.equal(bySeed.size,chapters.length);
-assert.equal(links.size,100);
+assert.equal(links.size,237);
 
 const language=require('./phrasing.js');
 const stats=require('./phrasing-data.js');

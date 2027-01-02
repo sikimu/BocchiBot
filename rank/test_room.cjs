@@ -46,7 +46,7 @@ function testPronunciation(){
   }
 }
 function testTopics(dict){
-  assert.equal(openings.length,116);
+  assert.equal(openings.length,253);
   for(const seed of RoomPaths.bySeed.keys())assert.ok(openings.includes(seed),seed);
   const completed=[],sentences=20;
   let quotes=0,questions=0;
@@ -116,7 +116,35 @@ function testLottery(dict){
   }
   assert.equal(seen.size,5);
 }
+async function testOfflineCache(){
+  const scope='http://localhost/BocchiBot/',prefix='BocchiBot-'+scope+'-';
+  const stores=new Map([[prefix+'room-5',new Map()],[prefix+'room-6',new Map()],[prefix+'room-7',new Map()],[prefix+'room-8',new Map()],['another-app-cache',new Map()]]),handlers={};
+  let claimed=false;
+  const caches={
+    async open(key){
+      if(!stores.has(key))stores.set(key,new Map());
+      const items=stores.get(key);
+      return {
+        async addAll(requests){for(const req of requests){assert.equal(req.cache,'reload');const rel=new URL(req.url).pathname.slice('/BocchiBot/'.length);const file=rel||'index.html';assert.ok(fs.existsSync(file),file);items.set(req.url,file)}},
+        async match(req){const file=items.get(req.url);return file?new Response(fs.readFileSync(file)):undefined}
+      };
+    },
+    async keys(){return [...stores.keys()]},
+    async delete(key){return stores.delete(key)}
+  };
+  vm.runInNewContext(read('sw.js'),{self:{registration:{scope},clients:{async claim(){claimed=true}},addEventListener(name,fn){handlers[name]=fn}},caches,URL,Request:class extends Request{constructor(url,options){super(new URL(url,scope),options)}},fetch(){throw Error('network unavailable')}});
+  let pending;
+  handlers.install({waitUntil(p){pending=p}});await pending;
+  handlers.activate({waitUntil(p){pending=p}});await pending;
+  assert.ok(claimed&&!stores.has(prefix+'room-5')&&!stores.has(prefix+'room-6')&&!stores.has(prefix+'room-7')&&!stores.has(prefix+'room-8')&&stores.has('another-app-cache'));
+  for(const file of ['index.html','rank-worker.js','rank/production.js','v14.html']){
+    handlers.fetch({request:new Request(scope+file),respondWith(p){pending=p}});
+    assert.equal(await (await pending).text(),read(file),file+' offline cache');
+  }
+  console.log('Service-worker install, scoped cache upgrade and offline room/worker/production/legacy responses passed (simulated cache API).');
+}
 async function test(){
+  await testOfflineCache();
   const {lipKeys,lipPose}=require('./lips.js');
   for(let i=0;i<5;i++){
     packet=null;
@@ -154,6 +182,22 @@ async function test(){
     }
     assert.match(sample.join(''),pattern);
   }
+  // Synthesize each newly published opening through the same local voice and cadence.
+  let productionUtterances=0;
+  for(const row of require('./production.js').scenes){
+    const story=LongForm.flexible(dict,row.seed,Narration.random(2027));
+    for(let i=0;i<5;i++){
+      const text=(i?'':row.seed)+story(),detail=story.describe(text);
+      const timing=detail.cue?dialogueTiming(registerTiming(calmTiming,.89),detail.cue):registerTiming(calmTiming,.89);
+      const part=storyCadence(voiceWithPhones(text,timing,detail.guide),.89,true,detail.cue);
+      assert.equal(part.text,text);
+      assert.ok(part.wave.length&&part.wave.every(Number.isFinite),row.id);
+      for(const times of [part.marks,part.phones])assert.ok(times.every(([,t],j)=>t>=0&&t<=part.wave.length/part.rate&&(!j||t>=times[j-1][1])),row.id);
+      assert.equal(lipPose(lipKeys(part),part,part.wave.length/part.rate)[0],0,row.id);
+      productionUtterances++;
+    }
+  }
+  console.log(productionUtterances+' new-opening utterances synthesized locally; timings and final mouth closure passed.');
   console.log(openings.length+' openings, subtitles, speech, lip sync and offline files passed.');
 }
 function requireDictionary(){
