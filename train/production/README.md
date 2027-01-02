@@ -44,5 +44,6 @@ python3 records.py 001-050 01 02 03 04 05 # 採否CSVと修正差分
 - `routes.cjs 出力の接頭辞 [--only 場面,…] batch…`: 各場面の全3対×3出口×補足有無（18通り）を実生成し、再現番号（json）と全文（txt）を残す。出口の文は、これを読んで宛先の側まで確かめる。
 - `recheck.py`: 比較元コミットからの変更一覧・閉包の試算・前後の実生成を作る。`records/recheck-02/` はこれで作った。
 - `records/recheck-03/`: 1〜250番の要修正28件の記録。`connections.md` は、直した出口から宛先の場面の終わりまでの実生成。
+- `records/recheck-04/`: 251〜300番の要修正22件の記録。中身は recheck-03 と同じ。比較元は `f51e2b5`。`changes.csv` と `closure.json` の判定欄では、先に直した28件も再検査前なので要修正のまま数えている。
 - `cumulative.py`: 全バッチの固定seed生成・閉包の試算・全経路の結果を `records/` にまとめる。
 - [HANDOFF.md](HANDOFF.md): 制作を引き継ぐときの手順と、旧16場面へつなぐときの注意。
