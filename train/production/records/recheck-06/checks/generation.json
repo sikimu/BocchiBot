@@ -1,0 +1,204 @@
+{
+ "candidate": {
+  "revision": "cb59084690ed97882a87f30c56062e6aa63e0ef7",
+  "node": "v22.24.0",
+  "seconds": 13.4481,
+  "settings": {
+   "mode": "F",
+   "startSet": "candidate",
+   "starts": 50,
+   "numbers": [
+    2027,
+    42,
+    17
+   ],
+   "scenesPerRun": 20,
+   "selectionAcrossReplays": false,
+   "audio": false
+  },
+  "generatorSha256": "d414bbc138f9cd69e700343e7883a4c6e7ea28cf7aceda442c0d1b0141fa73ce",
+  "outputSha256": "922b37dfda4cb22c5a48b78587dac0551df9fe29d738ad0813894c389d5c9135",
+  "metrics": {
+   "runs": 150,
+   "scenes": 3000,
+   "sentences": 14060,
+   "kanaCharacters": 427139,
+   "quotedSentences": 938,
+   "duplicateSentences": 15,
+   "revisitedScenes": 31,
+   "samePairAsPreviousVisit": 0,
+   "previouslyUsedPairs": 0,
+   "sameExitAsPreviousVisit": 0,
+   "memoryScenes": 16,
+   "meanKanaLength": 30.3797,
+   "medianKanaLength": 26,
+   "quotedSentencePct": 6.6714,
+   "duplicateSentencePct": 0.1067,
+   "repeatedPairPct": 0
+  },
+  "unvisited": [],
+  "duplicates": [
+   {
+    "seed": "こくばんの",
+    "number": 42,
+    "scene": 14,
+    "text": "路地の奥まで、家と家の間を縫うように歩いた。"
+   },
+   {
+    "seed": "こくばんの",
+    "number": 42,
+    "scene": 14,
+    "text": "両手を広げたら、両側の壁に届きそうだ。"
+   },
+   {
+    "seed": "こくばんの",
+    "number": 17,
+    "scene": 18,
+    "text": "台所で、卵をひとつ白いお皿に割った。"
+   },
+   {
+    "seed": "こくばんの",
+    "number": 17,
+    "scene": 18,
+    "text": "殻のかけらをひとつ、指の先ですくいあげた。"
+   },
+   {
+    "seed": "てんこうせい",
+    "number": 17,
+    "scene": 17,
+    "text": "森の入口で、くつの音がふっと小さくなった。"
+   },
+   {
+    "seed": "なかなおり",
+    "number": 42,
+    "scene": 12,
+    "text": "折り紙を一枚、角と角を合わせて折った。"
+   },
+   {
+    "seed": "せいざいし",
+    "number": 17,
+    "scene": 16,
+    "text": "ふくらはぎのあたりで、小さな泡がいくつもはじけた。"
+   },
+   {
+    "seed": "ろくろのう",
+    "number": 17,
+    "scene": 17,
+    "text": "折り紙を一枚、角と角を合わせて折った。"
+   },
+   {
+    "seed": "ろくろのう",
+    "number": 17,
+    "scene": 18,
+    "text": "アルバムの最初のページに、家族が並んでいる。"
+   },
+   {
+    "seed": "ろくろのう",
+    "number": 17,
+    "scene": 18,
+    "text": "みんなよそゆきの服を着て、少し緊張している。"
+   }
+  ]
+ },
+ "published": {
+  "revision": "cb59084690ed97882a87f30c56062e6aa63e0ef7",
+  "node": "v22.24.0",
+  "seconds": 22.1397,
+  "settings": {
+   "mode": "F",
+   "startSet": "published",
+   "starts": 116,
+   "numbers": [
+    2027,
+    42,
+    17
+   ],
+   "scenesPerRun": 20,
+   "selectionAcrossReplays": false,
+   "audio": false
+  },
+  "generatorSha256": "d414bbc138f9cd69e700343e7883a4c6e7ea28cf7aceda442c0d1b0141fa73ce",
+  "outputSha256": "6fa7ad56061e004993e1fcb40e48c311670965a6a0e5ae9c07810f474b3b8065",
+  "metrics": {
+   "runs": 348,
+   "scenes": 6960,
+   "sentences": 32619,
+   "kanaCharacters": 980943,
+   "quotedSentences": 2140,
+   "duplicateSentences": 25,
+   "revisitedScenes": 52,
+   "samePairAsPreviousVisit": 0,
+   "previouslyUsedPairs": 0,
+   "sameExitAsPreviousVisit": 0,
+   "memoryScenes": 37,
+   "meanKanaLength": 30.0727,
+   "medianKanaLength": 26,
+   "quotedSentencePct": 6.5606,
+   "duplicateSentencePct": 0.0766,
+   "repeatedPairPct": 0
+  },
+  "unvisited": [],
+  "duplicates": [
+   {
+    "seed": "そらを",
+    "number": 42,
+    "scene": 19,
+    "text": "窓辺の椅子に座っているうちに、膝に日が差してきた。"
+   },
+   {
+    "seed": "あめのおとが",
+    "number": 42,
+    "scene": 18,
+    "text": "屋根裏へのはしごを上ると、乾いた木の匂いがした。"
+   },
+   {
+    "seed": "うみを",
+    "number": 2027,
+    "scene": 17,
+    "text": "博物館で、昔の町を丸ごと作った模型を見た。"
+   },
+   {
+    "seed": "へやの",
+    "number": 2027,
+    "scene": 16,
+    "text": "落ち葉を踏むと、足の下で乾いた音がはじけた。"
+   },
+   {
+    "seed": "へやの",
+    "number": 2027,
+    "scene": 16,
+    "text": "歩くのをやめると、あたりは急に静かになった。"
+   },
+   {
+    "seed": "もりのなかへ",
+    "number": 2027,
+    "scene": 19,
+    "text": "裁縫箱を開けると、ボタンがひとつ転がり出た。"
+   },
+   {
+    "seed": "おおきなふねが",
+    "number": 17,
+    "scene": 20,
+    "text": "折り紙を一枚、角と角を合わせて折った。"
+   },
+   {
+    "seed": "おおきなふねが",
+    "number": 17,
+    "scene": 20,
+    "text": "爪の先でしごくと、きれいに筋がついた。"
+   },
+   {
+    "seed": "つきが",
+    "number": 42,
+    "scene": 19,
+    "text": "裁縫箱を開けると、ボタンがひとつ転がり出た。"
+   },
+   {
+    "seed": "うめの",
+    "number": 17,
+    "scene": 13,
+    "text": "屋根裏へのはしごを上ると、乾いた木の匂いがした。"
+   }
+  ]
+ }
+}
