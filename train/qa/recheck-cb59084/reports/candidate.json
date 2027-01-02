@@ -1,0 +1,87 @@
+{
+ "settings": {
+  "mode": "F",
+  "startSet": "published",
+  "starts": 446,
+  "numbers": [
+   2027,
+   42,
+   17
+  ],
+  "scenesPerRun": 100,
+  "selectionAcrossReplays": false,
+  "audio": false
+ },
+ "outputSha256": {
+  "2027": "c5d8187327ce547b50a69dbdf741d8dd611f7f6126db06c42cb3c60889b3378d",
+  "42": "dcc873cd4c85f322740fee69d865bf2187cde8a0c6e281c18d7c272445d1ab9e",
+  "17": "4ef4b9363ec7bec9978b68305ba0ea14ae31b8b35db73efec91a3d91d91e92d6"
+ },
+ "metrics": {
+  "runs": 1338,
+  "scenes": 133800,
+  "sentences": 628649,
+  "kanaCharacters": 18242738,
+  "quotedSentences": 43578,
+  "duplicateSentences": 6004,
+  "revisitedScenes": 10632,
+  "samePairAsPreviousVisit": 0,
+  "previouslyUsedPairs": 94,
+  "sameExitAsPreviousVisit": 16,
+  "memoryScenes": 343
+ },
+ "meanKanaLength": 29.019,
+ "medianBySeed": [
+  26,
+  26,
+  26
+ ],
+ "quotedSentencePct": 6.932,
+ "duplicateSentencePct": 0.9551,
+ "unvisited": [],
+ "topics": 430,
+ "leastVisited": [
+  [
+   "毛糸",
+   41
+  ],
+  [
+   "金魚",
+   48
+  ],
+  [
+   "ろうそく",
+   56
+  ],
+  [
+   "エレベーター",
+   56
+  ],
+  [
+   "けん玉",
+   58
+  ]
+ ],
+ "mostVisited": [
+  [
+   "鳥",
+   1924
+  ],
+  [
+   "駅",
+   1770
+  ],
+  [
+   "夜",
+   1743
+  ],
+  [
+   "手紙",
+   1726
+  ],
+  [
+   "風",
+   1665
+  ]
+ ]
+}

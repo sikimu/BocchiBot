@@ -1,0 +1,18 @@
+{
+  "topics": 220,
+  "variants": 8475,
+  "families": {
+    "look": 4592,
+    "notice": 2296,
+    "pass": 376,
+    "sudden": 270,
+    "noticed": 615,
+    "listen": 180,
+    "recall": 54,
+    "reply": 60,
+    "ask": 20,
+    "voice": 8,
+    "impression": 4
+  },
+  "hash": "94c18eac903142bb566bdecbbfa284c190fc28e157fa48f741fa38b2061d5159"
+}
