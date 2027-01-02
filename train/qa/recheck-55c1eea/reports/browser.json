@@ -1,0 +1,107 @@
+{
+ "steps": [
+  {
+   "name": "旧mainを保存",
+   "controller": "http://localhost:41861/BocchiBot/sw.js",
+   "caches": [
+    "BocchiBot-http://localhost:41861/BocchiBot/-room-5"
+   ],
+   "openings": 116
+  },
+  {
+   "name": "更新中：旧タブは旧版のまま、新版が待機",
+   "controller": "http://localhost:41861/BocchiBot/sw.js",
+   "caches": [
+    "BocchiBot-http://localhost:41861/BocchiBot/-room-5",
+    "BocchiBot-http://localhost:41861/BocchiBot/-room-10"
+   ],
+   "openings": 116
+  },
+  {
+   "name": "開き直し：新版だけが残る",
+   "controller": "http://localhost:41861/BocchiBot/sw.js",
+   "caches": [
+    "BocchiBot-http://localhost:41861/BocchiBot/-room-10"
+   ],
+   "openings": 456
+  },
+  {
+   "name": "ネットを切って起動",
+   "offline": "オフラインでも起動できます。"
+  },
+  {
+   "name": "ネットなしで新しい書き出しを再生（字幕・下線・口・ページ・一時停止）",
+   "phase": "再生中",
+   "turns": "2",
+   "lips": 84,
+   "clauses": [
+    "植木鉢の土から、",
+    "頼んだ覚えのない芽が出てきた。",
+    "受け皿の水に、",
+    "丸い空が映る。",
+    "名札がないので、"
+   ],
+   "leafFrames": 26,
+   "now": [
+    "植木鉢の土から、頼んだ覚えのない芽が出てきた。",
+    "受け皿の水に、丸い空が映る。",
+    "名札がないので、朝ごはんのたびに名前を予想した。"
+   ],
+   "audio": "running",
+   "time": 10.32126984126984
+  },
+  {
+   "name": "2つ目の書き出し",
+   "phase": "再生中",
+   "turns": "1",
+   "lips": 60,
+   "clauses": [
+    "長電話の姉は、",
+    "いつのまにか廊下の床に座りこんでいる。",
+    "切ったあとで、",
+    "何の用だったのかと聞かれて姉は考えこんだ。"
+   ],
+   "leafFrames": 14,
+   "now": [
+    "長電話の姉は、いつのまにか廊下の床に座りこんでいる。",
+    "切ったあとで、何の用だったのかと聞かれて姉は考えこんだ。"
+   ],
+   "audio": "running",
+   "time": 18.102857142857143
+  },
+  {
+   "name": "ネットなしで従来版を表示",
+   "title": "ボッチボット",
+   "btn": [
+    [
+     "play",
+     "読み上げ開始"
+    ],
+    [
+     "stop",
+     "停止"
+    ],
+    [
+     "clip",
+     "一節を抜き出す"
+    ],
+    [
+     "copy",
+     "履歴をコピー"
+    ],
+    [
+     "refreshHistory",
+     "最新の履歴に戻る"
+    ],
+    [
+     "tweet",
+     "Xの投稿画面を開く"
+    ]
+   ]
+  },
+  {
+   "name": "ページのエラー0、サーバーへの通信0"
+  }
+ ],
+ "browser": "159.0.8154.112"
+}

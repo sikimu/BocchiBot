@@ -1,0 +1,87 @@
+{
+ "settings": {
+  "mode": "F",
+  "startSet": "published",
+  "starts": 456,
+  "numbers": [
+   2027,
+   42,
+   17
+  ],
+  "scenesPerRun": 100,
+  "selectionAcrossReplays": false,
+  "audio": false
+ },
+ "outputSha256": {
+  "2027": "fefc184c539266fe7db524a3d983cd16e1a145ed8f39c2c122d89111f7919b89",
+  "42": "3e28f52ac94402fd4597dc1c64f094d3a4531dca10df029e99b59db6eb82551d",
+  "17": "50a000f9c2967ce3a0d849fd020cff2d4fa01fb72276e8dcb8cb4337a0c68e0b"
+ },
+ "metrics": {
+  "runs": 1368,
+  "scenes": 136800,
+  "sentences": 642874,
+  "kanaCharacters": 18676989,
+  "quotedSentences": 44699,
+  "duplicateSentences": 6131,
+  "revisitedScenes": 10749,
+  "samePairAsPreviousVisit": 0,
+  "previouslyUsedPairs": 105,
+  "sameExitAsPreviousVisit": 20,
+  "memoryScenes": 335
+ },
+ "meanKanaLength": 29.0523,
+ "medianBySeed": [
+  26,
+  26,
+  26
+ ],
+ "quotedSentencePct": 6.953,
+ "duplicateSentencePct": 0.9537,
+ "unvisited": [],
+ "topics": 440,
+ "leastVisited": [
+  [
+   "けん玉",
+   41
+  ],
+  [
+   "ろうそく",
+   46
+  ],
+  [
+   "エレベーター",
+   48
+  ],
+  [
+   "毛糸",
+   49
+  ],
+  [
+   "傘屋",
+   50
+  ]
+ ],
+ "mostVisited": [
+  [
+   "鳥",
+   1947
+  ],
+  [
+   "夜",
+   1828
+  ],
+  [
+   "駅",
+   1788
+  ],
+  [
+   "手紙",
+   1754
+  ],
+  [
+   "風",
+   1752
+  ]
+ ]
+}
