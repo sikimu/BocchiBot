@@ -1,0 +1,91 @@
+{
+ "steps": [
+  {
+   "name": "旧mainを保存",
+   "controller": "http://localhost:38159/BocchiBot/sw.js",
+   "caches": [
+    "BocchiBot-http://localhost:38159/BocchiBot/-room-5"
+   ],
+   "openings": 116
+  },
+  {
+   "name": "更新中：旧タブは旧版のまま、新版が待機",
+   "controller": "http://localhost:38159/BocchiBot/sw.js",
+   "caches": [
+    "BocchiBot-http://localhost:38159/BocchiBot/-room-5",
+    "BocchiBot-http://localhost:38159/BocchiBot/-room-11"
+   ],
+   "openings": 116
+  },
+  {
+   "name": "開き直し：新版だけが残る",
+   "controller": "http://localhost:38159/BocchiBot/sw.js",
+   "caches": [
+    "BocchiBot-http://localhost:38159/BocchiBot/-room-11"
+   ],
+   "openings": 466
+  },
+  {
+   "name": "ネットを切って起動",
+   "offline": "オフラインでも起動できます。"
+  },
+  {
+   "name": "ネットなしで新しい書き出しを再生（字幕・下線・口・ページ・一時停止）",
+   "phase": "再生中",
+   "turns": "2",
+   "lips": 88,
+   "clauses": [
+    "植木鉢の土から、",
+    "頼んだ覚えのない芽が出てきた。",
+    "受け皿の水に、",
+    "丸い空が映る。",
+    "名札がないので、",
+    "朝ごはんのたびに名前を予想した。"
+   ],
+   "leafFrames": 28,
+   "now": [
+    "植木鉢の土から、頼んだ覚えのない芽が出てきた。",
+    "受け皿の水に、丸い空が映る。",
+    "名札がないので、朝ごはんのたびに名前を予想した。"
+   ],
+   "audio": "running",
+   "time": 10.28063492063492
+  },
+  {
+   "name": "2つ目の書き出し（今回直した昼寝）",
+   "phase": "再生中",
+   "turns": "2",
+   "lips": 82,
+   "clauses": [
+    "昼寝のあとは、",
+    "今日が二回あったような気がする。",
+    "目が覚めると、",
+    "せんべいがなくなっていた。",
+    "皿から枕もとまで続くかけらで、"
+   ],
+   "leafFrames": 28,
+   "now": [
+    "昼寝のあとは、今日が二回あったような気がする。",
+    "目が覚めると、せんべいがなくなっていた。",
+    "皿から枕もとまで続くかけらで、起こす気の弱さもすぐにわかった。"
+   ],
+   "audio": "running",
+   "time": 20.430657596371883
+  },
+  {
+   "name": "ネットなしで従来版の音声を再生",
+   "title": "ボッチボット",
+   "phase": "読み上げ中　続き 1",
+   "now": "きょうはまたそのためにもうしあげておきたいことがある。それはかのじょがじぶんのかおをみるとそのしたにお",
+   "history": "きょうはまたそのためにもうしあげておきたいことがある。",
+   "starts": 2,
+   "peak": 0.9187858700752258,
+   "audio": "running",
+   "time": 3.0418140589569163
+  },
+  {
+   "name": "ページのエラー0、サーバーへの通信0"
+  }
+ ],
+ "browser": "159.0.8154.112"
+}
