@@ -1,0 +1,10 @@
+{
+  "chromiumCommand": "/usr/bin/chromium",
+  "chromiumBinaryPresent": false,
+  "chromePresent": false,
+  "playwrightCachePresent": false,
+  "downloadAttempted": false,
+  "browserExecution": false,
+  "listeningEvaluation": false,
+  "reason": "既知のChromiumラッパーのみ。実バイナリーなし。以前403だった配布元の再取得は実施しない。"
+}

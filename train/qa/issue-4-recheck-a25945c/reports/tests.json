@@ -1,0 +1,32 @@
+[
+  {
+    "test": "rank/test_chapters.cjs",
+    "exit": 0,
+    "seconds": 0.16134741000041686
+  },
+  {
+    "test": "rank/test_room.cjs",
+    "exit": 0,
+    "seconds": 95.69600676299979
+  },
+  {
+    "test": "rank/test_replay.cjs",
+    "exit": 0,
+    "seconds": 0.0704467420000583
+  },
+  {
+    "test": "train/test_playback.cjs",
+    "exit": 0,
+    "seconds": 0.08709192399965104
+  },
+  {
+    "test": "train/test_story.cjs",
+    "exit": 0,
+    "seconds": 3.656979336999939
+  },
+  {
+    "test": "train/test_scene_pipeline.cjs",
+    "exit": 0,
+    "seconds": 0.8822457179994672
+  }
+]
