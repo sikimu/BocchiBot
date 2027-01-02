@@ -13,9 +13,9 @@
   "warningsTruncated": false
  },
  "candidate": {
-  "revision": "a25945c18e3e1b7b242e36d4c60f74561d83b86c",
+  "revision": "20591ac70ab28f9c1ead9530799a6159c4e7ecaf",
   "node": "v22.24.0",
-  "seconds": 20.2549,
+  "seconds": 18.7665,
   "settings": {
    "mode": "F",
    "startSet": "candidate",
@@ -30,12 +30,12 @@
    "audio": false
   },
   "generatorSha256": "d414bbc138f9cd69e700343e7883a4c6e7ea28cf7aceda442c0d1b0141fa73ce",
-  "outputSha256": "5171ec7fa90d0db3b9ede1a3cc67128449d5458e7b11bc35749315fefda7df4a",
+  "outputSha256": "6173de9a1e14b39a09a5af8c7ed1eed5b546c4d71b266060fe077948346563b5",
   "metrics": {
    "runs": 600,
    "scenes": 12000,
    "sentences": 56178,
-   "kanaCharacters": 1691953,
+   "kanaCharacters": 1691949,
    "quotedSentences": 3909,
    "duplicateSentences": 12,
    "revisitedScenes": 60,
@@ -43,7 +43,7 @@
    "previouslyUsedPairs": 0,
    "sameExitAsPreviousVisit": 0,
    "memoryScenes": 47,
-   "meanKanaLength": 30.1177,
+   "meanKanaLength": 30.1176,
    "medianKanaLength": 26,
    "quotedSentencePct": 6.9582,
    "duplicateSentencePct": 0.0214,
@@ -52,9 +52,9 @@
   "unvisited": []
  },
  "published": {
-  "revision": "a25945c18e3e1b7b242e36d4c60f74561d83b86c",
+  "revision": "20591ac70ab28f9c1ead9530799a6159c4e7ecaf",
   "node": "v22.24.0",
-  "seconds": 12.9399,
+  "seconds": 11.9802,
   "settings": {
    "mode": "F",
    "startSet": "published",
@@ -69,7 +69,7 @@
    "audio": false
   },
   "generatorSha256": "d414bbc138f9cd69e700343e7883a4c6e7ea28cf7aceda442c0d1b0141fa73ce",
-  "outputSha256": "0cd841d460267d8418d218533cacf773deb05e5ca33a938960c6d264dcffabec",
+  "outputSha256": "59f1376acc932d6a4560ab8259163fa2aafa425ea40488e736dff3dade1c05f3",
   "metrics": {
    "runs": 348,
    "scenes": 6960,

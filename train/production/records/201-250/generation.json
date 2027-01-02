@@ -1,0 +1,180 @@
+{
+ "candidate": {
+  "revision": "20591ac70ab28f9c1ead9530799a6159c4e7ecaf",
+  "node": "v22.24.0",
+  "seconds": 16.4673,
+  "settings": {
+   "mode": "F",
+   "startSet": "candidate",
+   "starts": 50,
+   "numbers": [
+    2027,
+    42,
+    17
+   ],
+   "scenesPerRun": 20,
+   "selectionAcrossReplays": false,
+   "audio": false
+  },
+  "generatorSha256": "d414bbc138f9cd69e700343e7883a4c6e7ea28cf7aceda442c0d1b0141fa73ce",
+  "outputSha256": "82dadfbf526822b70bc31ef6a3e5f53a69d2344a579f5833cd77fb119926690c",
+  "metrics": {
+   "runs": 150,
+   "scenes": 3000,
+   "sentences": 14086,
+   "kanaCharacters": 419870,
+   "quotedSentences": 936,
+   "duplicateSentences": 6,
+   "revisitedScenes": 25,
+   "samePairAsPreviousVisit": 0,
+   "previouslyUsedPairs": 0,
+   "sameExitAsPreviousVisit": 0,
+   "memoryScenes": 10,
+   "meanKanaLength": 29.8076,
+   "medianKanaLength": 26,
+   "quotedSentencePct": 6.6449,
+   "duplicateSentencePct": 0.0426,
+   "repeatedPairPct": 0
+  },
+  "unvisited": [],
+  "duplicates": [
+   {
+    "seed": "おけやのみ",
+    "number": 42,
+    "scene": 20,
+    "text": "郵便局の窓口で、切手を一枚買うことにした。"
+   },
+   {
+    "seed": "だんごをま",
+    "number": 42,
+    "scene": 17,
+    "text": "アルバムの最初のページに、家族が並んでいる。"
+   },
+   {
+    "seed": "あまがえる",
+    "number": 42,
+    "scene": 15,
+    "text": "贈り物を包もうと、机の上に小さな箱を置いた。"
+   },
+   {
+    "seed": "はくちょう",
+    "number": 17,
+    "scene": 20,
+    "text": "床屋の大きな鏡の前で、椅子が少し高くなった。"
+   },
+   {
+    "seed": "はくちょう",
+    "number": 17,
+    "scene": 20,
+    "text": "首のまわりに白い布がふわりと巻かれた。"
+   },
+   {
+    "seed": "えんぴつけ",
+    "number": 42,
+    "scene": 19,
+    "text": "銭湯ののれんをくぐると、せっけんの匂いがした。"
+   }
+  ]
+ },
+ "published": {
+  "revision": "20591ac70ab28f9c1ead9530799a6159c4e7ecaf",
+  "node": "v22.24.0",
+  "seconds": 23.217,
+  "settings": {
+   "mode": "F",
+   "startSet": "published",
+   "starts": 116,
+   "numbers": [
+    2027,
+    42,
+    17
+   ],
+   "scenesPerRun": 20,
+   "selectionAcrossReplays": false,
+   "audio": false
+  },
+  "generatorSha256": "d414bbc138f9cd69e700343e7883a4c6e7ea28cf7aceda442c0d1b0141fa73ce",
+  "outputSha256": "6d2ec3392237aaf2eef9d4ba156a834b720ad23b5393d7f024ebba8c500e845b",
+  "metrics": {
+   "runs": 348,
+   "scenes": 6960,
+   "sentences": 32614,
+   "kanaCharacters": 972052,
+   "quotedSentences": 2141,
+   "duplicateSentences": 30,
+   "revisitedScenes": 56,
+   "samePairAsPreviousVisit": 0,
+   "previouslyUsedPairs": 0,
+   "sameExitAsPreviousVisit": 0,
+   "memoryScenes": 25,
+   "meanKanaLength": 29.8047,
+   "medianKanaLength": 26,
+   "quotedSentencePct": 6.5647,
+   "duplicateSentencePct": 0.092,
+   "repeatedPairPct": 0
+  },
+  "unvisited": [],
+  "duplicates": [
+   {
+    "seed": "あめが",
+    "number": 17,
+    "scene": 16,
+    "text": "蝉の声が、一本の木から降ってくる。"
+   },
+   {
+    "seed": "えきの",
+    "number": 42,
+    "scene": 17,
+    "text": "裁縫箱を開けると、ボタンがひとつ転がり出た。"
+   },
+   {
+    "seed": "えきの",
+    "number": 42,
+    "scene": 18,
+    "text": "贈り物を包もうと、机の上に小さな箱を置いた。"
+   },
+   {
+    "seed": "えきの",
+    "number": 42,
+    "scene": 18,
+    "text": "明日は、遠くに住んでいる友達に会える。"
+   },
+   {
+    "seed": "よるの",
+    "number": 2027,
+    "scene": 19,
+    "text": "お祭りの通りに、赤いちょうちんがともり始めた。"
+   },
+   {
+    "seed": "うみを",
+    "number": 42,
+    "scene": 16,
+    "text": "台所で、卵をひとつ白いお皿に割った。"
+   },
+   {
+    "seed": "うみを",
+    "number": 42,
+    "scene": 16,
+    "text": "殻のかけらをひとつ、指の先ですくいあげた。"
+   },
+   {
+    "seed": "はなの",
+    "number": 2027,
+    "scene": 18,
+    "text": "石けんをぬらして、両手の中でころころ転がした。"
+   },
+   {
+    "seed": "はなの",
+    "number": 2027,
+    "scene": 18,
+    "text": "角がとれて、川原の石みたいに丸くなっている。"
+   },
+   {
+    "seed": "おちばを",
+    "number": 42,
+    "scene": 17,
+    "text": "森の入口で、くつの音がふっと小さくなった。"
+   }
+  ]
+ }
+}

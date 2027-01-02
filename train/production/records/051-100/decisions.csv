@@ -18,7 +18,7 @@ batch,id,author_model,editor_model,revision,status,reading,causality,transition,
 07,蛙の合唱,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,読みを「かえる」に統一／自動前置きと「ところが」が重なる接続を修正／独立QAの指摘で町へ移る時間の飛びを解消／不自然な前置きを招く形を解消
 07,花火,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,翌年へ飛ぶ出口を翌日に変更／誤った読みを修正／前後の時刻と場所のつながりを明示
 07,七夕,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,前後の場所と季節のつながりを明示
-07,虫の声,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,風の宛先は昼なので、翌朝にする
+07,虫の声,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,風の宛先は昼なので、翌朝にする／風の宛先は昼に外へ出るところから始まるので、朝の家にする
 08,砂時計,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,落ちる前の一粒に焦点を合わせ、意味の曖昧な結びを修正／独立QAの指摘で読みと時間の経過を修正
 08,万華鏡,claude-opus-5-6,claude-opus-5-6(自己推敲),1,候補,pass,pass,pass,pass,12,初稿のまま通読合格
 08,鏡台,claude-opus-5-6,claude-opus-5-6(自己推敲),1,候補,pass,pass,pass,pass,12,初稿のまま通読合格
