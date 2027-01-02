@@ -4,10 +4,17 @@ const assert=require('node:assert/strict');
 const {links,byId,bySeed}=require('./paths.js');
 const original=new Set('空 雨 鳥 風 花 道 坂 猫 川 夜 本 駅 海 手紙 雪 二人'.split(' '));
 const chapters=['garden','town','home','journey'].flatMap(name=>require('./'+name+'.js'));
-assert.equal(chapters.length,84);
+assert.equal(chapters.length,84); // Preserve the original chapters.
+const production=require('./production.js');
+assert.equal(production.scenes.length,137);
+assert.equal(production.entries.length,137);
+// Preserve all 106 reviewed scenes and inbound links from PR #10, including readings.
+const prior={version:1,scenes:production.scenes.slice(0,106),entries:production.entries.slice(0,106)};
+assert.equal(require('node:crypto').createHash('sha256').update(JSON.stringify(prior)).digest('hex'),'7329132945e6381df202d43d5cd62ca213270b3d301a5275b716020ad215c03c');
+chapters.push(...production.scenes);
 assert.equal(byId.size,chapters.length);
 assert.equal(bySeed.size,chapters.length);
-assert.equal(links.size,100);
+assert.equal(links.size,237);
 
 const language=require('./phrasing.js');
 const stats=require('./phrasing-data.js');
