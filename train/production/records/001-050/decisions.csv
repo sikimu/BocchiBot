@@ -8,7 +8,7 @@ batch,id,author_model,editor_model,revision,status,reading,causality,transition,
 01,自転車,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,書き出しを公開116種と区別できる形に変更
 01,工事現場,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,独立QAの指摘で出口をエレベーターから屋上へ変更
 01,エレベーター,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,独立QAの指摘で再び上る動きを明示
-01,和菓子屋,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,独立QAの指摘で菓子を買う動作を明示
+01,和菓子屋,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,独立QAの指摘で菓子を買う動作を明示／買った菓子と、宛先の音の鳴る贈り物を区別する
 02,霧,claude-opus-5-6,claude-opus-5-6(自己推敲),1,候補,pass,pass,pass,pass,12,初稿のまま通読合格
 02,雷,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,回数を重ねて数える動作に直し、重複した「そう言って」を削除／誤った読みを修正／独立QAの指摘で家に戻る動きを明示
 02,山びこ,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,「その時突然、返ってきた声は」となる不整合を修正
@@ -41,7 +41,7 @@ batch,id,author_model,editor_model,revision,status,reading,causality,transition,
 04,凧,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,状態文の自動変形を避けた
 05,動物園,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,「お父さん」の読みを直した
 05,水族館,claude-opus-5-6,claude-opus-5-6(自己推敲),1,候補,pass,pass,pass,pass,12,初稿のまま通読合格
-05,夜行バス,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,「すみません」と起きた、の不自然な接続を修正
+05,夜行バス,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,「すみません」と起きた、の不自然な接続を修正／朝の到着と夕方の入室を分ける
 05,地図,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,独立QAの指摘で地図を持って出かける動きを明示
 05,オルゴール,claude-opus-5-6,claude-opus-5-6(自己推敲),1,候補,pass,pass,pass,pass,12,初稿のまま通読合格
 05,合唱,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,自動前置きとの重なりを避けた／独立QAの指摘で練習に参加する立場を明示
