@@ -1,0 +1,221 @@
+{
+ "intake": {
+  "version": 1,
+  "structuralPass": true,
+  "editorialApproval": false,
+  "scenes": 350,
+  "totalScenes": 450,
+  "batches": 35,
+  "templates": 4200,
+  "expandedReadings": 6350,
+  "duplicateReadings": 0,
+  "warnings": [],
+  "warningsTruncated": false
+ },
+ "candidate": {
+  "revision": "e262650a2fc6cc02d9cb05471b796baa8d65bc11",
+  "node": "v22.24.0",
+  "seconds": 32.4893,
+  "settings": {
+   "mode": "F",
+   "startSet": "candidate",
+   "starts": 350,
+   "numbers": [
+    2027,
+    42,
+    17
+   ],
+   "scenesPerRun": 20,
+   "selectionAcrossReplays": false,
+   "audio": false
+  },
+  "generatorSha256": "d414bbc138f9cd69e700343e7883a4c6e7ea28cf7aceda442c0d1b0141fa73ce",
+  "outputSha256": "50ec1031bcef6a1d6a39c3e4f61e6d46f1bd20b2e22927237f4db8aa8816739c",
+  "metrics": {
+   "runs": 1050,
+   "scenes": 21000,
+   "sentences": 98367,
+   "kanaCharacters": 2958080,
+   "quotedSentences": 6917,
+   "duplicateSentences": 36,
+   "revisitedScenes": 101,
+   "samePairAsPreviousVisit": 0,
+   "previouslyUsedPairs": 0,
+   "sameExitAsPreviousVisit": 0,
+   "memoryScenes": 93,
+   "meanKanaLength": 30.0719,
+   "medianKanaLength": 27,
+   "quotedSentencePct": 7.0318,
+   "duplicateSentencePct": 0.0366,
+   "repeatedPairPct": 0
+  },
+  "unvisited": [],
+  "duplicates": [
+   {
+    "seed": "やまびこに",
+    "number": 2027,
+    "scene": 16,
+    "text": "写真館の飾り窓に、町の昔の写真が並んでいた。"
+   },
+   {
+    "seed": "こけのむした",
+    "number": 17,
+    "scene": 19,
+    "text": "喫茶店で窓に面した席に腰を下ろした。"
+   },
+   {
+    "seed": "ちょきんばこの",
+    "number": 17,
+    "scene": 19,
+    "text": "お祭りの通りに、赤いちょうちんがともり始めた。"
+   },
+   {
+    "seed": "やもりが",
+    "number": 42,
+    "scene": 14,
+    "text": "湯気で曇った窓に、指で小さな丸を描いた。"
+   },
+   {
+    "seed": "たなばたの",
+    "number": 42,
+    "scene": 14,
+    "text": "神社の石段を上りきって、大きな木の下で息をついた。"
+   },
+   {
+    "seed": "なぞなぞの",
+    "number": 2027,
+    "scene": 19,
+    "text": "路地の奥まで、家と家の間を縫うように歩いた。"
+   },
+   {
+    "seed": "なぞなぞの",
+    "number": 2027,
+    "scene": 19,
+    "text": "両手を広げたら、両側の壁に届きそうだ。"
+   },
+   {
+    "seed": "ながれぼし",
+    "number": 42,
+    "scene": 20,
+    "text": "月が屋根の上に出て、道が青くなった。"
+   },
+   {
+    "seed": "すすきのは",
+    "number": 42,
+    "scene": 16,
+    "text": "博物館で、昔の町を丸ごと作った模型を見た。"
+   },
+   {
+    "seed": "つくしがどて",
+    "number": 17,
+    "scene": 14,
+    "text": "たんぽぽの花のそばに、丸い綿毛が並んでいた。"
+   }
+  ]
+ },
+ "published": {
+  "revision": "e262650a2fc6cc02d9cb05471b796baa8d65bc11",
+  "node": "v22.24.0",
+  "seconds": 12.3265,
+  "settings": {
+   "mode": "F",
+   "startSet": "published",
+   "starts": 116,
+   "numbers": [
+    2027,
+    42,
+    17
+   ],
+   "scenesPerRun": 20,
+   "selectionAcrossReplays": false,
+   "audio": false
+  },
+  "generatorSha256": "d414bbc138f9cd69e700343e7883a4c6e7ea28cf7aceda442c0d1b0141fa73ce",
+  "outputSha256": "e7bf99586bd601ab94abf129bc9ca814423228952ebd66a45740ef96cdf434f2",
+  "metrics": {
+   "runs": 348,
+   "scenes": 6960,
+   "sentences": 32671,
+   "kanaCharacters": 979635,
+   "quotedSentences": 2218,
+   "duplicateSentences": 10,
+   "revisitedScenes": 31,
+   "samePairAsPreviousVisit": 0,
+   "previouslyUsedPairs": 0,
+   "sameExitAsPreviousVisit": 0,
+   "memoryScenes": 30,
+   "meanKanaLength": 29.9848,
+   "medianKanaLength": 26,
+   "quotedSentencePct": 6.7889,
+   "duplicateSentencePct": 0.0306,
+   "repeatedPairPct": 0
+  },
+  "unvisited": [
+   "けん玉",
+   "水族館",
+   "雪解け"
+  ],
+  "duplicates": [
+   {
+    "seed": "まどを",
+    "number": 17,
+    "scene": 11,
+    "text": "校庭の隅に、白い線で大きな丸が描いてあった。"
+   },
+   {
+    "seed": "まどを",
+    "number": 17,
+    "scene": 11,
+    "text": "授業が終わったばかりで、窓が次々に開いた。"
+   },
+   {
+    "seed": "いけの",
+    "number": 17,
+    "scene": 16,
+    "text": "燕がひらりと身を返して、軒下に飛びこんだ。"
+   },
+   {
+    "seed": "しもの",
+    "number": 17,
+    "scene": 20,
+    "text": "劇場の赤い幕が、下のほうで少し動いた。"
+   },
+   {
+    "seed": "ちょうが",
+    "number": 42,
+    "scene": 17,
+    "text": "池のほとりで、赤いうきがひとつ上下していた。"
+   },
+   {
+    "seed": "さいほうばこを",
+    "number": 2027,
+    "scene": 15,
+    "text": "路地の奥まで、家と家の間を縫うように歩いた。"
+   },
+   {
+    "seed": "さいほうばこを",
+    "number": 2027,
+    "scene": 15,
+    "text": "両手を広げたら、両側の壁に届きそうだ。"
+   },
+   {
+    "seed": "らじおの",
+    "number": 42,
+    "scene": 20,
+    "text": "ラジオのつまみを回すと、遠くの町の声がした。"
+   },
+   {
+    "seed": "らじおの",
+    "number": 42,
+    "scene": 20,
+    "text": "窓際へ持っていくと、声がぐっと近くなった。"
+   },
+   {
+    "seed": "おくりものを",
+    "number": 42,
+    "scene": 18,
+    "text": "屋根裏へのはしごを上ると、乾いた木の匂いがした。"
+   }
+  ]
+ }
+}

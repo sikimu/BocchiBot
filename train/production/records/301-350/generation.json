@@ -1,0 +1,180 @@
+{
+ "candidate": {
+  "revision": "e262650a2fc6cc02d9cb05471b796baa8d65bc11",
+  "node": "v22.24.0",
+  "seconds": 7.3429,
+  "settings": {
+   "mode": "F",
+   "startSet": "candidate",
+   "starts": 50,
+   "numbers": [
+    2027,
+    42,
+    17
+   ],
+   "scenesPerRun": 20,
+   "selectionAcrossReplays": false,
+   "audio": false
+  },
+  "generatorSha256": "d414bbc138f9cd69e700343e7883a4c6e7ea28cf7aceda442c0d1b0141fa73ce",
+  "outputSha256": "09a11185de5796eb66641df7e2950222f1150654b77f89dd1caa12d9a61ea35c",
+  "metrics": {
+   "runs": 150,
+   "scenes": 3000,
+   "sentences": 14114,
+   "kanaCharacters": 420877,
+   "quotedSentences": 944,
+   "duplicateSentences": 6,
+   "revisitedScenes": 16,
+   "samePairAsPreviousVisit": 0,
+   "previouslyUsedPairs": 0,
+   "sameExitAsPreviousVisit": 0,
+   "memoryScenes": 13,
+   "meanKanaLength": 29.8198,
+   "medianKanaLength": 26,
+   "quotedSentencePct": 6.6884,
+   "duplicateSentencePct": 0.0425,
+   "repeatedPairPct": 0
+  },
+  "unvisited": [],
+  "duplicates": [
+   {
+    "seed": "あしおとだ",
+    "number": 42,
+    "scene": 11,
+    "text": "映画館の暗い客席に、最初の音楽が流れた。"
+   },
+   {
+    "seed": "あしおとだ",
+    "number": 17,
+    "scene": 18,
+    "text": "こたつの真ん中に、みかんのかごを置いた。"
+   },
+   {
+    "seed": "いどのそこ",
+    "number": 42,
+    "scene": 14,
+    "text": "あくびがひとつ、向かいの席からこちらへ飛んできた。"
+   },
+   {
+    "seed": "いどのそこ",
+    "number": 42,
+    "scene": 14,
+    "text": "大きく開いた口の奥まで、春の日が差す。"
+   },
+   {
+    "seed": "くらのとを",
+    "number": 42,
+    "scene": 20,
+    "text": "蔵の戸を開けると、去年の夏の涼しさがまだ残っていた。"
+   },
+   {
+    "seed": "ゆずのきの",
+    "number": 17,
+    "scene": 20,
+    "text": "蝉の声が、一本の木から降ってくる。"
+   }
+  ]
+ },
+ "published": {
+  "revision": "e262650a2fc6cc02d9cb05471b796baa8d65bc11",
+  "node": "v22.24.0",
+  "seconds": 13.9641,
+  "settings": {
+   "mode": "F",
+   "startSet": "published",
+   "starts": 116,
+   "numbers": [
+    2027,
+    42,
+    17
+   ],
+   "scenesPerRun": 20,
+   "selectionAcrossReplays": false,
+   "audio": false
+  },
+  "generatorSha256": "d414bbc138f9cd69e700343e7883a4c6e7ea28cf7aceda442c0d1b0141fa73ce",
+  "outputSha256": "6da2b8a0a5ee6d6aa2db6b3523fa38fe4f73585b38ac598dcde05653d902e9b0",
+  "metrics": {
+   "runs": 348,
+   "scenes": 6960,
+   "sentences": 32610,
+   "kanaCharacters": 970277,
+   "quotedSentences": 2149,
+   "duplicateSentences": 26,
+   "revisitedScenes": 45,
+   "samePairAsPreviousVisit": 0,
+   "previouslyUsedPairs": 0,
+   "sameExitAsPreviousVisit": 0,
+   "memoryScenes": 29,
+   "meanKanaLength": 29.754,
+   "medianKanaLength": 26,
+   "quotedSentencePct": 6.59,
+   "duplicateSentencePct": 0.0797,
+   "repeatedPairPct": 0
+  },
+  "unvisited": [],
+  "duplicates": [
+   {
+    "seed": "きのえだの",
+    "number": 17,
+    "scene": 15,
+    "text": "目覚まし時計が鳴るより少し早く、目が覚めた。"
+   },
+   {
+    "seed": "かぜが",
+    "number": 2027,
+    "scene": 8,
+    "text": "図書館の窓際に、背の低い本棚がある。"
+   },
+   {
+    "seed": "さかを",
+    "number": 17,
+    "scene": 16,
+    "text": "神社の石段を上りきって、大きな木の下で息をついた。"
+   },
+   {
+    "seed": "ねこが",
+    "number": 17,
+    "scene": 16,
+    "text": "柿の木に、赤い実がひとつだけ残っていた。"
+   },
+   {
+    "seed": "うみの",
+    "number": 2027,
+    "scene": 17,
+    "text": "お祭りの通りに、赤いちょうちんがともり始めた。"
+   },
+   {
+    "seed": "あめのおとが",
+    "number": 42,
+    "scene": 19,
+    "text": "文房具屋で、試し書きの紙を一枚めくった。"
+   },
+   {
+    "seed": "まちへ",
+    "number": 42,
+    "scene": 14,
+    "text": "竹林の細道に、緑の光が満ちていた。"
+   },
+   {
+    "seed": "まちへ",
+    "number": 42,
+    "scene": 14,
+    "text": "見上げると、竹の先がずっと高いところで交わっていた。"
+   },
+   {
+    "seed": "えきへ",
+    "number": 2027,
+    "scene": 17,
+    "text": "銭湯ののれんをくぐると、せっけんの匂いがした。"
+   },
+   {
+    "seed": "へやの",
+    "number": 42,
+    "scene": 14,
+    "text": "蛍の光が、川岸の草の中でひとつともった。"
+   }
+  ]
+ }
+}
