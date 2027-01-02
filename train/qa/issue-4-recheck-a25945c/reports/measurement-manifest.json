@@ -1,0 +1,24 @@
+{
+  "base": "13b4fce95dd3d3580d887ce5fe85ffc813c66ff7",
+  "measurementRevisionNote": "after reports ran on the uncommitted integration on checkpoint 1eb59b8; these SHA256 values identify the tested sources. index.html whitespace subsequently reformatted; all 222 starts verified identical.",
+  "sha256": {
+    "rank/production.js": "9f56452df03c7d90a07f91a168c20a5123c3cd85f6c197bd553418e75fd11ac7",
+    "rank/long.js": "d414bbc138f9cd69e700343e7883a4c6e7ea28cf7aceda442c0d1b0141fa73ce",
+    "voice/voice.js": "a91ac9fa82398870994ea3ccd4871c24a0c35bdae50225864d4bb6ebb0d62895",
+    "index.html": "99883e716296eb9000eccf7ccae9492e3c4353814685e05810a1b07c753ea0b0",
+    "sw.js": "45174711152f3669304aacd13310178474df257c354a387560cc682cf9002c9b"
+  },
+  "model": "GPT-6 / Codex",
+  "startedUTC": "2027-01-01T23:41:16Z",
+  "reportUTC": "2027-01-01T23:59:36.757909+00:00",
+  "tokenUsage": null,
+  "cost": null,
+  "paidExternalCalls": 0,
+  "GPU": false,
+  "waveDecode": {
+    "channels": 1,
+    "sampleWidth": 2,
+    "sampleRate": 24000,
+    "frames": 451906
+  }
+}

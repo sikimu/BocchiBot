@@ -1,0 +1,4 @@
+'use strict';
+const fs=require('fs'),path=require('path'),assert=require('assert/strict');process.chdir(path.resolve(__dirname,'../../..'));
+const kind=process.argv[2],read=fs.readFileSync,room=read('index.html','utf8'),match=room.match(/const openings=(\[[\s\S]*?\]);/),all=JSON.parse(match[1].replace(/'/g,'"')),batch=require('./accepted-combined.json'),newSeeds=batch.scenes.slice(25).map(r=>r.seed),selected=kind==='new'?newSeeds:all.filter(s=>!newSeeds.includes(s));assert.equal(selected.length,kind==='new'?81:141);
+fs.readFileSync=function(file,...args){if(file==='index.html'){fs.readFileSync=read;return room.replace(match[0],'const openings='+JSON.stringify(selected)+';')}return read.call(this,file,...args)};process.argv=['node','scene_baseline.cjs','--scenes','100','--seeds','2027,42,17'];require('../../scene_baseline.cjs');
