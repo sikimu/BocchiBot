@@ -15,7 +15,7 @@ batch,id,author_model,editor_model,revision,status,reading,causality,transition,
 17,駅弁,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,自動前置きが不自然に付くため修正／独立QAの指摘でトンネルまで歩く動きと読みを修正／不自然な前置きを招く形を解消／下車して水辺へ移る経過を補う
 17,フェリー,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,独立QAの指摘で島に着いたことを明示／海の宛先は陸からの眺めなので、上陸を補う
 17,民宿,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,自動前置きと「聞いてみれば」が重なる文を修正／独立QAの指摘で翌朝への飛びを解消
-17,みやげ物屋,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,補足にしか出ない木彫りへの依存と、宿へ戻る矛盾を修正
+17,みやげ物屋,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,補足にしか出ない木彫りへの依存と、宿へ戻る矛盾を修正、「気に入」の読みの修正
 17,写真屋,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,独立QAの指摘で気球に乗りに行く経緯を明示／二人の山の写真に家族が写る矛盾を解消
 17,気球,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,独立QAの指摘で二度の着陸を解消／不自然な前置きを招く形を解消
 17,車掌さん,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,独立QAの指摘で貸す物と動作を対応／宛先の対にある改札と矛盾するため変更

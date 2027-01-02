@@ -43,7 +43,7 @@ batch,id,author_model,editor_model,revision,status,reading,causality,transition,
 25,竹とんぼ,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,出典コーパスと重なる言い回しを避け、風の宛先の家を出る場面と両立させた
 25,ビー玉,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,自動の回想前置きを避けた
 25,鉛筆削り,claude-opus-5-6,claude-opus-5-6(自己推敲),1,候補,pass,pass,pass,pass,12,初稿のまま通読合格
-25,雑巾がけ,claude-opus-5-6,claude-opus-5-6(自己推敲),1,候補,pass,pass,pass,pass,12,初稿のまま通読合格
+25,雑巾がけ,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,「気に入」の読みの修正
 25,ミシン,claude-opus-5-6,claude-opus-5-6(自己推敲),1,候補,pass,pass,pass,pass,12,初稿のまま通読合格
 25,腕時計,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,読みの修正、駅の連れの続柄を決めない
 25,扇風機,claude-opus-5-6,claude-opus-5-6(自己推敲),2,候補,pass,pass,pass,pass,12,読みの修正、風の宛先の家を出る場面と両立させた

@@ -1,0 +1,217 @@
+{
+ "intake": {
+  "version": 1,
+  "structuralPass": true,
+  "editorialApproval": false,
+  "scenes": 300,
+  "totalScenes": 400,
+  "batches": 30,
+  "templates": 3600,
+  "expandedReadings": 5450,
+  "duplicateReadings": 0,
+  "warnings": [],
+  "warningsTruncated": false
+ },
+ "candidate": {
+  "revision": "430d793f4ca828069c3c2f0edd4091ade530a2cf",
+  "node": "v22.24.0",
+  "seconds": 26.6028,
+  "settings": {
+   "mode": "F",
+   "startSet": "candidate",
+   "starts": 300,
+   "numbers": [
+    2027,
+    42,
+    17
+   ],
+   "scenesPerRun": 20,
+   "selectionAcrossReplays": false,
+   "audio": false
+  },
+  "generatorSha256": "d414bbc138f9cd69e700343e7883a4c6e7ea28cf7aceda442c0d1b0141fa73ce",
+  "outputSha256": "ac50a193c425f65343ecd8583098e18fe2adc38a0adf164fe7f999a75c9cb59c",
+  "metrics": {
+   "runs": 900,
+   "scenes": 18000,
+   "sentences": 84275,
+   "kanaCharacters": 2532163,
+   "quotedSentences": 5921,
+   "duplicateSentences": 37,
+   "revisitedScenes": 75,
+   "samePairAsPreviousVisit": 0,
+   "previouslyUsedPairs": 0,
+   "sameExitAsPreviousVisit": 0,
+   "memoryScenes": 60,
+   "meanKanaLength": 30.0464,
+   "medianKanaLength": 26,
+   "quotedSentencePct": 7.0258,
+   "duplicateSentencePct": 0.0439,
+   "repeatedPairPct": 0
+  },
+  "unvisited": [],
+  "duplicates": [
+   {
+    "seed": "かみなりが",
+    "number": 17,
+    "scene": 17,
+    "text": "森の入口で、くつの音がふっと小さくなった。"
+   },
+   {
+    "seed": "しおだまりの",
+    "number": 17,
+    "scene": 19,
+    "text": "アルバムの最初のページに、家族が並んでいる。"
+   },
+   {
+    "seed": "しおだまりの",
+    "number": 17,
+    "scene": 19,
+    "text": "みんなよそゆきの服を着て、少し緊張している。"
+   },
+   {
+    "seed": "かんらんしゃが",
+    "number": 2027,
+    "scene": 20,
+    "text": "つららの先で、ひとしずくの水が揺れている。"
+   },
+   {
+    "seed": "あじさいの",
+    "number": 42,
+    "scene": 18,
+    "text": "暗い部屋の中で、望遠鏡だけが静かに動いた。"
+   },
+   {
+    "seed": "やおやの",
+    "number": 42,
+    "scene": 18,
+    "text": "石けんをぬらして、両手の中でころころ転がした。"
+   },
+   {
+    "seed": "やおやの",
+    "number": 42,
+    "scene": 18,
+    "text": "角がとれて、川原の石みたいに丸くなっている。"
+   },
+   {
+    "seed": "しりとりは",
+    "number": 42,
+    "scene": 15,
+    "text": "床屋の大きな鏡の前で、椅子が少し高くなった。"
+   },
+   {
+    "seed": "ひがんばな",
+    "number": 17,
+    "scene": 15,
+    "text": "目覚まし時計が鳴るより少し早く、目が覚めた。"
+   },
+   {
+    "seed": "すすきのは",
+    "number": 42,
+    "scene": 16,
+    "text": "博物館で、昔の町を丸ごと作った模型を見た。"
+   }
+  ]
+ },
+ "published": {
+  "revision": "430d793f4ca828069c3c2f0edd4091ade530a2cf",
+  "node": "v22.24.0",
+  "seconds": 12.0486,
+  "settings": {
+   "mode": "F",
+   "startSet": "published",
+   "starts": 116,
+   "numbers": [
+    2027,
+    42,
+    17
+   ],
+   "scenesPerRun": 20,
+   "selectionAcrossReplays": false,
+   "audio": false
+  },
+  "generatorSha256": "d414bbc138f9cd69e700343e7883a4c6e7ea28cf7aceda442c0d1b0141fa73ce",
+  "outputSha256": "e5d9197ffa328c1f9fffa62e574359f61acb077c32d8e4bedb70056b44736061",
+  "metrics": {
+   "runs": 348,
+   "scenes": 6960,
+   "sentences": 32594,
+   "kanaCharacters": 981138,
+   "quotedSentences": 2222,
+   "duplicateSentences": 16,
+   "revisitedScenes": 35,
+   "samePairAsPreviousVisit": 0,
+   "previouslyUsedPairs": 0,
+   "sameExitAsPreviousVisit": 0,
+   "memoryScenes": 18,
+   "meanKanaLength": 30.1018,
+   "medianKanaLength": 26,
+   "quotedSentencePct": 6.8172,
+   "duplicateSentencePct": 0.0491,
+   "repeatedPairPct": 0
+  },
+  "unvisited": [],
+  "duplicates": [
+   {
+    "seed": "さかを",
+    "number": 42,
+    "scene": 16,
+    "text": "縁側の板は、座った人の数だけつやが増えていく。"
+   },
+   {
+    "seed": "ほんを",
+    "number": 42,
+    "scene": 10,
+    "text": "裁縫箱を開けると、ボタンがひとつ転がり出た。"
+   },
+   {
+    "seed": "おおきなふねが",
+    "number": 2027,
+    "scene": 14,
+    "text": "お祭りの通りに、赤いちょうちんがともり始めた。"
+   },
+   {
+    "seed": "もりのいりぐち",
+    "number": 2027,
+    "scene": 18,
+    "text": "森の入口で、くつの音がふっと小さくなった。"
+   },
+   {
+    "seed": "つきが",
+    "number": 17,
+    "scene": 15,
+    "text": "池のほとりで、赤いうきがひとつ上下していた。"
+   },
+   {
+    "seed": "つきが",
+    "number": 17,
+    "scene": 15,
+    "text": "柳の下に、釣りざおを持ったおじいさんがいた。"
+   },
+   {
+    "seed": "むぎばたけの",
+    "number": 42,
+    "scene": 15,
+    "text": "桜並木の下を、花びらが地面すれすれに飛んでいく。"
+   },
+   {
+    "seed": "せんとうの",
+    "number": 17,
+    "scene": 18,
+    "text": "銭湯ののれんをくぐると、せっけんの匂いがした。"
+   },
+   {
+    "seed": "ふるほんやの",
+    "number": 17,
+    "scene": 10,
+    "text": "屋根裏へのはしごを上ると、乾いた木の匂いがした。"
+   },
+   {
+    "seed": "おまつりの",
+    "number": 2027,
+    "scene": 11,
+    "text": "郵便局の窓口で、切手を一枚買うことにした。"
+   }
+  ]
+ }
+}
