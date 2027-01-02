@@ -6,14 +6,14 @@ const original=new Set('空 雨 鳥 風 花 道 坂 猫 川 夜 本 駅 海 手�
 const chapters=['garden','town','home','journey'].flatMap(name=>require('./'+name+'.js'));
 assert.equal(chapters.length,84); // Preserve the original chapters.
 const production=require('./production.js');
-assert.equal(production.scenes.length,340);
-assert.equal(production.entries.length,340);
+assert.equal(production.scenes.length,350);
+assert.equal(production.entries.length,350);
 // Lock the order and text that passed the independent review.
-assert.equal(require('node:crypto').createHash('sha256').update(JSON.stringify(production)).digest('hex'),'6bb708bbcdfdbd6ed292bb3aec71cb88a3af26c7f937a46c44096ec3c65b8a19');
+assert.equal(require('node:crypto').createHash('sha256').update(JSON.stringify(production)).digest('hex'),'af844c34e6ca87fcc706c4841c9619d9d1661e9e2c1a786b513d05ea4027b7d5');
 chapters.push(...production.scenes);
 assert.equal(byId.size,chapters.length);
 assert.equal(bySeed.size,chapters.length);
-assert.equal(links.size,440);
+assert.equal(links.size,450);
 
 const language=require('./phrasing.js');
 const stats=require('./phrasing-data.js');

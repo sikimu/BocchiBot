@@ -1,6 +1,6 @@
 // 朗読室と従来版の配信ファイルを変更したらキャッシュの版を更新する。
 const prefix = 'BocchiBot-' + self.registration.scope + '-';
-const version = prefix + 'room-10';
+const version = prefix + 'room-11';
 const files = ['./', './index.html', './sharing.js', './rank-worker.js',
                './rank/reader.png', './rank/turn-lift.png', './rank/turn-rise.png', './rank/turn-between.png', './rank/turn-fall.png',
                './rank/lips.js', './rank/turn.js', './rank/prosody.js', './rank/rank.js', './rank/packed.js',
